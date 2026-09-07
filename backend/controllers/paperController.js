@@ -1,0 +1,184 @@
+const Paper = require('../models/Paper');
+const { cloudinary } = require('../config/cloudinary');
+const axios = require('axios');
+const path = require('path');
+const fs = require('fs');
+
+// @desc    Upload a new question paper to Cloudinary
+// @route   POST /api/papers
+// @access  Private/Admin
+const uploadPaper = async (req, res) => {
+  try {
+    const { title, subject, semester, categoryId } = req.body;
+
+    if (!req.file) {
+      return res.status(400).json({ message: 'Please upload a PDF or image file' });
+    }
+
+    if (!title || !subject || !semester || !categoryId) {
+      return res.status(400).json({ message: 'Please fill all required fields' });
+    }
+
+    const paper = await Paper.create({
+      title,
+      subject,
+      semester,
+      fileUrl: req.file.path, // Cloudinary secure URL
+      cloudinaryId: req.file.filename, // Cloudinary public_id
+      category: categoryId,
+      uploadedBy: req.user._id,
+    });
+
+    res.status(201).json(paper);
+  } catch (error) {
+    console.error('Error uploading paper to Cloudinary:', error);
+    res.status(500).json({ message: error.message || 'Server error uploading paper' });
+  }
+};
+
+// @desc    Get papers by category or global search across all folders
+// @route   GET /api/papers
+// @access  Private
+const getPapers = async (req, res) => {
+  try {
+    const { categoryId, search } = req.query;
+    
+    let query = {};
+    if (search && search.trim() !== '') {
+      query.$or = [
+        { title: { $regex: search.trim(), $options: 'i' } },
+        { subject: { $regex: search.trim(), $options: 'i' } },
+        { semester: { $regex: search.trim(), $options: 'i' } },
+      ];
+    } else if (categoryId) {
+      query.category = categoryId;
+    } else {
+      // If root level and no search term, don't show papers at root level
+      return res.json([]);
+    }
+
+    const papers = await Paper.find(query)
+      .populate({
+        path: 'category',
+        select: 'name parentCategory',
+        populate: {
+          path: 'parentCategory',
+          select: 'name parentCategory',
+          populate: {
+            path: 'parentCategory',
+            select: 'name',
+          },
+        },
+      })
+      .populate('uploadedBy', 'name username')
+      .sort({ createdAt: -1 });
+
+    res.json(papers);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Download paper file directly from Cloudinary or local
+// @route   GET /api/papers/download/:id
+// @access  Private
+const downloadPaper = async (req, res) => {
+  try {
+    const paper = await Paper.findById(req.params.id);
+
+    if (!paper) {
+      return res.status(404).json({ message: 'Paper not found' });
+    }
+
+    // Check if local file
+    if (paper.fileUrl.includes('localhost') || paper.fileUrl.startsWith('http://127.0.0.1')) {
+      const filePath = path.join(__dirname, '../uploads', paper.cloudinaryId);
+      if (fs.existsSync(filePath)) {
+        const ext = path.extname(paper.cloudinaryId);
+        const downloadName = `${paper.title.replace(/[^a-zA-Z0-9_-]/g, '_')}${ext}`;
+        return res.download(filePath, downloadName);
+      }
+    }
+
+    // Fetch stream from Cloudinary and pipe to client
+    const response = await axios({
+      url: paper.fileUrl,
+      method: 'GET',
+      responseType: 'stream',
+    });
+
+    const ext = paper.fileUrl.substring(paper.fileUrl.lastIndexOf('.'));
+    const downloadName = `${paper.title.replace(/[^a-zA-Z0-9_-]/g, '_')}${ext}`;
+
+    res.setHeader('Content-Disposition', `attachment; filename="${downloadName}"`);
+    res.setHeader('Content-Type', response.headers['content-type'] || 'application/octet-stream');
+    response.data.pipe(res);
+  } catch (error) {
+    console.error('Download error:', error);
+    res.status(500).json({ message: error.message || 'Error downloading file' });
+  }
+};
+
+// @desc    Update a paper details (Rename / Edit title, subject, semester)
+// @route   PUT /api/papers/:id
+// @access  Private/Admin
+const updatePaper = async (req, res) => {
+  try {
+    const { title, subject, semester } = req.body;
+    const paper = await Paper.findById(req.params.id);
+
+    if (!paper) {
+      return res.status(404).json({ message: 'Paper not found' });
+    }
+
+    if (title) paper.title = title;
+    if (subject) paper.subject = subject;
+    if (semester) paper.semester = semester;
+
+    const updatedPaper = await paper.save();
+    res.json(updatedPaper);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Delete a paper from Cloudinary / Local & DB
+// @route   DELETE /api/papers/:id
+// @access  Private/Admin
+const deletePaper = async (req, res) => {
+  try {
+    const paper = await Paper.findById(req.params.id);
+
+    if (!paper) {
+      return res.status(404).json({ message: 'Paper not found' });
+    }
+
+    // Safely attempt Cloudinary or Local deletion
+    if (paper.cloudinaryId) {
+      try {
+        const localPath = path.join(__dirname, '../uploads', paper.cloudinaryId);
+        if (fs.existsSync(localPath)) {
+          fs.unlinkSync(localPath);
+        }
+        await cloudinary.uploader.destroy(paper.cloudinaryId);
+        await cloudinary.uploader.destroy(paper.cloudinaryId, { resource_type: 'raw' });
+      } catch (cloudErr) {
+        console.warn('Cleanup warning (continuing DB delete):', cloudErr.message);
+      }
+    }
+
+    await paper.deleteOne();
+    res.json({ message: 'Paper deleted successfully' });
+  } catch (error) {
+    console.error('Error deleting paper:', error);
+    res.status(500).json({ message: error.message || 'Server error deleting paper' });
+  }
+};
+
+module.exports = {
+  uploadPaper,
+  getPapers,
+  downloadPaper,
+  updatePaper,
+  deletePaper,
+};
