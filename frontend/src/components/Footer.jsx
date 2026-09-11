@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, GraduationCap, HelpCircle, ShieldCheck, FileText, MapPin } from 'lucide-react';
+import { BookOpen, GraduationCap, ShieldCheck, MapPin } from 'lucide-react';
 
-const Footer = ({ onOpenQueryModal }) => {
+const Footer = () => {
   return (
     <footer className="mt-auto border-t border-slate-800/90 bg-slate-950/95 backdrop-blur-xl pt-12 sm:pt-16 pb-10 sm:pb-12 px-5 sm:px-8 lg:px-12 text-slate-300 relative overflow-hidden">
       {/* Subtle Background Glow Orbs */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-32 bg-gradient-to-r from-blue-600/10 via-indigo-600/10 to-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12 mb-10 pb-10 border-b border-slate-800/80">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 mb-10 pb-10 border-b border-slate-800/80 items-start">
           {/* Brand Column */}
           <div className="md:col-span-2 space-y-4">
             <Link to="/dashboard" className="flex items-center gap-3 group w-fit">
@@ -25,7 +25,7 @@ const Footer = ({ onOpenQueryModal }) => {
               </div>
             </Link>
 
-            <p className="text-xs sm:text-sm md:text-base text-slate-400 leading-relaxed max-w-lg">
+            <p className="text-xs sm:text-sm md:text-base text-slate-400 leading-relaxed max-w-xl">
               Official student question paper archives for Jagran Institute of Management, Kanpur. Access class test papers (CT-1 & CT-2) and semester question resources organized folder-wise for seamless exam preparation.
             </p>
 
@@ -37,44 +37,6 @@ const Footer = ({ onOpenQueryModal }) => {
                 <ShieldCheck className="w-4 h-4 shrink-0" /> Verified Question Archives
               </span>
             </div>
-          </div>
-
-          {/* Quick Navigation Column */}
-          <div className="space-y-4">
-            <h4 className="font-bold text-slate-100 text-xs sm:text-sm uppercase tracking-wider border-b border-slate-800 pb-2">
-              Quick Navigation
-            </h4>
-            <ul className="space-y-3 text-xs sm:text-sm font-medium">
-              <li>
-                <Link
-                  to="/dashboard"
-                  className="group flex items-center gap-2 text-slate-300 hover:text-blue-400 transition-colors duration-200 w-fit"
-                >
-                  <FileText className="w-4 h-4 text-blue-400 shrink-0 group-hover:scale-110 transition-transform duration-200" />
-                  <span>Exam Papers Library</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/dashboard?mode=saved"
-                  className="group flex items-center gap-2 text-slate-300 hover:text-amber-400 transition-colors duration-200 w-fit"
-                >
-                  <BookOpen className="w-4 h-4 text-amber-400 shrink-0 group-hover:scale-110 transition-transform duration-200" />
-                  <span>Saved Bookmarks</span>
-                </Link>
-              </li>
-              {onOpenQueryModal && (
-                <li>
-                  <button
-                    onClick={onOpenQueryModal}
-                    className="group flex items-center gap-2 text-slate-300 hover:text-blue-300 transition-colors duration-200 w-fit text-left cursor-pointer"
-                  >
-                    <HelpCircle className="w-4 h-4 text-blue-400 shrink-0 group-hover:scale-110 transition-transform duration-200" />
-                    <span>Ask Query / Request Paper</span>
-                  </button>
-                </li>
-              )}
-            </ul>
           </div>
 
           {/* Institute Location Column */}
