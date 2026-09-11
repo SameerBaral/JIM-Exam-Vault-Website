@@ -4,11 +4,15 @@ const {
   registerUser,
   loginUser,
   getMe,
+  toggleBookmark,
+  getBookmarks,
 } = require('../controllers/authController');
 const { protect } = require('../middlewares/authMiddleware');
 
 router.post('/register', registerUser);
 router.post('/login', loginUser);
 router.get('/me', protect, getMe);
+router.post('/bookmark/:paperId', protect, toggleBookmark);
+router.get('/bookmarks', protect, getBookmarks);
 
 module.exports = router;

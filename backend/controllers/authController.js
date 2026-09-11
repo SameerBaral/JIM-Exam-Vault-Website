@@ -41,6 +41,7 @@ const registerUser = async (req, res) => {
         email: user.email,
         username: user.username,
         role: user.role,
+        savedPapers: user.savedPapers || [],
         token: generateToken(user._id),
       });
     } else {
@@ -68,6 +69,7 @@ const loginUser = async (req, res) => {
         email: user.email,
         username: user.username,
         role: user.role,
+        savedPapers: user.savedPapers || [],
         token: generateToken(user._id),
       });
     } else {
@@ -82,11 +84,64 @@ const loginUser = async (req, res) => {
 // @route   GET /api/auth/me
 // @access  Private
 const getMe = async (req, res) => {
-  res.status(200).json(req.user);
+  const user = await User.findById(req.user._id).select('-password');
+  res.status(200).json(user);
+};
+
+// @desc    Toggle paper bookmark for user
+// @route   POST /api/auth/bookmark/:paperId
+// @access  Private
+const toggleBookmark = async (req, res) => {
+  try {
+    const { paperId } = req.params;
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    const paperIndex = user.savedPapers.indexOf(paperId);
+    if (paperIndex > -1) {
+      user.savedPapers.splice(paperIndex, 1);
+    } else {
+      user.savedPapers.push(paperId);
+    }
+
+    await user.save();
+    res.json({ savedPapers: user.savedPapers });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get user's bookmarked papers
+// @route   GET /api/auth/bookmarks
+// @access  Private
+const getBookmarks = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).populate({
+      path: 'savedPapers',
+      populate: {
+        path: 'category',
+        select: 'name parentCategory',
+        populate: { path: 'parentCategory', select: 'name' },
+      },
+    });
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    res.json(user.savedPapers || []);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
 
 module.exports = {
   registerUser,
   loginUser,
   getMe,
+  toggleBookmark,
+  getBookmarks,
 };

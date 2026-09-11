@@ -26,6 +26,12 @@ const userSchema = new mongoose.Schema(
       enum: ['admin', 'user'],
       default: 'user',
     },
+    savedPapers: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Paper',
+      },
+    ],
   },
   {
     timestamps: true,

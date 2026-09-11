@@ -22,10 +22,12 @@ import {
   BookOpen,
   X,
   MapPin,
+  Bookmark,
+  BookmarkCheck,
 } from 'lucide-react';
 
 const Dashboard = () => {
-  const { user } = useContext(AuthContext);
+  const { user, toggleBookmark } = useContext(AuthContext);
   const [searchParams, setSearchParams] = useSearchParams();
   const folderIdParam = searchParams.get('folder') || '';
 
@@ -36,6 +38,7 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [downloadingId, setDownloadingId] = useState(null);
+  const [viewMode, setViewMode] = useState('all'); // 'all' or 'saved'
 
   // Modals
   const [isFolderModalOpen, setIsFolderModalOpen] = useState(false);
@@ -47,10 +50,24 @@ const Dashboard = () => {
   const [editType, setEditType] = useState('folder'); // 'folder' or 'paper'
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
-  const fetchData = async (parentCategoryObj = null, searchQuery = '') => {
+  const fetchData = async (parentCategoryObj = null, searchQuery = '', mode = viewMode) => {
     setLoading(true);
     try {
-      if (searchQuery.trim() !== '') {
+      if (mode === 'saved') {
+        setCategories([]);
+        const res = await API.get('/auth/bookmarks');
+        let bookmarked = res.data || [];
+        if (searchQuery.trim() !== '') {
+          const q = searchQuery.toLowerCase();
+          bookmarked = bookmarked.filter(
+            (p) =>
+              p.title?.toLowerCase().includes(q) ||
+              p.subject?.toLowerCase().includes(q) ||
+              p.semester?.toLowerCase().includes(q)
+          );
+        }
+        setPapers(bookmarked);
+      } else if (searchQuery.trim() !== '') {
         // Global Search Mode across all folders and papers
         const [catRes, paperRes] = await Promise.all([
           API.get(`/categories?search=${encodeURIComponent(searchQuery)}`),
@@ -76,6 +93,22 @@ const Dashboard = () => {
       console.error('Error fetching data', err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleToggleBookmark = async (paperId, e) => {
+    e.stopPropagation();
+    if (!user) {
+      alert('Please log in to save papers to your bookmarks!');
+      return;
+    }
+    try {
+      await toggleBookmark(paperId);
+      if (viewMode === 'saved') {
+        fetchData(currentCategory, search, 'saved');
+      }
+    } catch (err) {
+      console.error('Error toggling bookmark', err);
     }
   };
 
@@ -119,11 +152,11 @@ const Dashboard = () => {
 
   useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
-      fetchData(currentCategory, search);
+      fetchData(currentCategory, search, viewMode);
     }, 300);
 
     return () => clearTimeout(delayDebounceFn);
-  }, [currentCategory, search]);
+  }, [currentCategory, search, viewMode]);
 
   const handleFolderClick = (category) => {
     setSearch('');
@@ -284,44 +317,80 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Breadcrumb Bar (Always Available) */}
-        <div className="glass-panel px-4 py-3 rounded-2xl mb-8 flex items-center gap-2 overflow-x-auto text-sm border border-slate-800">
+        {/* View Mode Switcher (All vs Saved Papers) */}
+        <div className="flex items-center gap-2 mb-6">
           <button
-            onClick={() => handleBreadcrumbClick(-1)}
-            className={`flex items-center gap-1.5 transition font-medium whitespace-nowrap ${
-              breadcrumbs.length === 0 && !isSearchActive
-                ? 'text-blue-400 font-semibold'
-                : 'text-slate-400 hover:text-blue-400'
+            onClick={() => setViewMode('all')}
+            className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition ${
+              viewMode === 'all'
+                ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20'
+                : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
             }`}
           >
-            <Home className="w-4 h-4" />
-            <span>Home</span>
+            <BookOpen className="w-4 h-4" />
+            <span>All Folders & Papers</span>
           </button>
 
-          {!isSearchActive &&
-            breadcrumbs.map((crumb, index) => (
-              <div key={crumb._id} className="flex items-center gap-2 shrink-0">
-                <ChevronRight className="w-4 h-4 text-slate-600" />
-                <button
-                  onClick={() => handleBreadcrumbClick(index)}
-                  className={`font-medium transition ${
-                    index === breadcrumbs.length - 1
-                      ? 'text-blue-400 font-semibold'
-                      : 'text-slate-400 hover:text-blue-400'
-                  }`}
-                >
-                  {crumb.name}
-                </button>
-              </div>
-            ))}
-
-          {isSearchActive && (
-            <div className="flex items-center gap-2 text-slate-500 shrink-0">
-              <ChevronRight className="w-4 h-4" />
-              <span className="text-amber-400 font-medium">Search Results</span>
-            </div>
+          {user && (
+            <button
+              onClick={() => setViewMode('saved')}
+              className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition ${
+                viewMode === 'saved'
+                  ? 'bg-amber-600 text-white shadow-lg shadow-amber-500/20'
+                  : 'bg-slate-900 text-slate-400 hover:text-amber-400 border border-slate-800'
+              }`}
+            >
+              <Bookmark className={`w-4 h-4 ${user.savedPapers?.length > 0 ? 'fill-amber-400 text-amber-400' : ''}`} />
+              <span>Saved Papers</span>
+              {user.savedPapers?.length > 0 && (
+                <span className="px-2 py-0.5 text-xs bg-amber-500/20 text-amber-300 rounded-full font-bold">
+                  {user.savedPapers.length}
+                </span>
+              )}
+            </button>
           )}
         </div>
+
+        {/* Breadcrumb Bar (Available in All mode) */}
+        {viewMode === 'all' && (
+          <div className="glass-panel px-4 py-3 rounded-2xl mb-8 flex items-center gap-2 overflow-x-auto text-sm border border-slate-800">
+            <button
+              onClick={() => handleBreadcrumbClick(-1)}
+              className={`flex items-center gap-1.5 transition font-medium whitespace-nowrap ${
+                breadcrumbs.length === 0 && !isSearchActive
+                  ? 'text-blue-400 font-semibold'
+                  : 'text-slate-400 hover:text-blue-400'
+              }`}
+            >
+              <Home className="w-4 h-4" />
+              <span>Home</span>
+            </button>
+
+            {!isSearchActive &&
+              breadcrumbs.map((crumb, index) => (
+                <div key={crumb._id} className="flex items-center gap-2 shrink-0">
+                  <ChevronRight className="w-4 h-4 text-slate-600" />
+                  <button
+                    onClick={() => handleBreadcrumbClick(index)}
+                    className={`font-medium transition ${
+                      index === breadcrumbs.length - 1
+                        ? 'text-blue-400 font-semibold'
+                        : 'text-slate-400 hover:text-blue-400'
+                    }`}
+                  >
+                    {crumb.name}
+                  </button>
+                </div>
+              ))}
+
+            {isSearchActive && (
+              <div className="flex items-center gap-2 text-slate-500 shrink-0">
+                <ChevronRight className="w-4 h-4" />
+                <span className="text-amber-400 font-medium">Search Results</span>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Content Section */}
         {loading ? (
@@ -331,7 +400,7 @@ const Dashboard = () => {
         ) : (
           <div className="space-y-8">
             {/* Folders Section */}
-            {categories.length > 0 && (
+            {categories.length > 0 && viewMode === 'all' && (
               <div>
                 <h2 className="text-xs sm:text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center justify-between">
                   <span>{isSearchActive ? 'Matching Folders' : 'Folders'}</span>
@@ -401,8 +470,9 @@ const Dashboard = () => {
             {/* Papers Section */}
             {papers.length > 0 && (
               <div>
-                <h2 className="text-xs sm:text-sm font-bold text-slate-300 uppercase tracking-wider mb-4">
-                  {isSearchActive ? 'Matching Exam Papers' : 'Exam Papers'}
+                <h2 className="text-xs sm:text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center justify-between">
+                  <span>{viewMode === 'saved' ? 'Your Saved Question Papers' : isSearchActive ? 'Matching Exam Papers' : 'Exam Papers'}</span>
+                  <span className="text-xs font-normal text-slate-400">{papers.length} {papers.length === 1 ? 'paper' : 'papers'}</span>
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   {papers.map((paper) => (
@@ -415,9 +485,25 @@ const Dashboard = () => {
                           <div className="p-3 bg-red-500/10 text-red-400 rounded-xl border border-red-500/20 shrink-0">
                             <FileText className="w-6 h-6" />
                           </div>
-                          <span className="text-xs sm:text-sm font-semibold px-3 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full max-w-[70%] truncate text-right" title={paper.subject}>
-                            {paper.subject}
-                          </span>
+
+                          <div className="flex items-center gap-2 max-w-[75%] justify-end">
+                            <span className="text-xs sm:text-sm font-semibold px-3 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full truncate" title={paper.subject}>
+                              {paper.subject}
+                            </span>
+                            {user && (
+                              <button
+                                onClick={(e) => handleToggleBookmark(paper._id, e)}
+                                title={user.savedPapers?.includes(paper._id) ? "Remove from Saved" : "Save Paper"}
+                                className={`p-1.5 rounded-xl border transition-all ${
+                                  user.savedPapers?.includes(paper._id)
+                                    ? 'bg-amber-500/20 text-amber-400 border-amber-500/40 hover:bg-amber-500/30'
+                                    : 'bg-slate-800/80 text-slate-400 border-slate-700/80 hover:text-amber-400 hover:bg-slate-700'
+                                }`}
+                              >
+                                <Bookmark className={`w-4 h-4 ${user.savedPapers?.includes(paper._id) ? 'fill-amber-400 text-amber-400' : ''}`} />
+                              </button>
+                            )}
+                          </div>
                         </div>
 
                         <h3 className="font-bold text-slate-100 text-base sm:text-lg mb-1.5 leading-snug break-words">
@@ -489,17 +575,37 @@ const Dashboard = () => {
             {/* Empty State */}
             {categories.length === 0 && papers.length === 0 && (
               <div className="text-center py-16 glass-panel rounded-3xl border border-slate-800">
-                <BookOpen className="w-12 h-12 text-slate-600 mx-auto mb-3" />
+                {viewMode === 'saved' ? (
+                  <Bookmark className="w-12 h-12 text-amber-500/50 mx-auto mb-3" />
+                ) : (
+                  <BookOpen className="w-12 h-12 text-slate-600 mx-auto mb-3" />
+                )}
                 <h3 className="text-lg font-bold text-slate-300">
-                  {isSearchActive ? `No results for "${search}"` : 'No folders or papers found'}
+                  {viewMode === 'saved'
+                    ? 'No saved papers yet'
+                    : isSearchActive
+                    ? `No results for "${search}"`
+                    : 'No folders or papers found'}
                 </h3>
                 <p className="text-sm text-slate-500 mt-1 max-w-sm mx-auto">
-                  {isSearchActive
-                    ? 'Try searching with a different paper title, subject, or folder name.'
-                    : currentCategory
-                    ? 'This folder is empty. Upload papers or create subfolders!'
-                    : 'Get started by creating your first folder (e.g. MCA 1 Sem).'}
+                  {viewMode === 'saved' ? (
+                    'Click the bookmark icon on any question paper to save it here for quick access!'
+                  ) : isSearchActive ? (
+                    'Try searching with a different paper title, subject, or folder name.'
+                  ) : currentCategory ? (
+                    'This folder is empty. Upload papers or create subfolders!'
+                  ) : (
+                    'Get started by creating your first folder (e.g. MCA 1 Sem).'
+                  )}
                 </p>
+                {viewMode === 'saved' && (
+                  <button
+                    onClick={() => setViewMode('all')}
+                    className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold rounded-xl transition"
+                  >
+                    <span>Browse All Question Papers</span>
+                  </button>
+                )}
               </div>
             )}
           </div>

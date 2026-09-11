@@ -39,8 +39,24 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  const toggleBookmark = async (paperId) => {
+    if (!user) return null;
+    try {
+      const { data } = await API.post(`/auth/bookmark/${paperId}`);
+      const updatedUser = { ...user, savedPapers: data.savedPapers };
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      setUser(updatedUser);
+      return data.savedPapers;
+    } catch (err) {
+      console.error('Failed to toggle bookmark', err);
+      throw err;
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, loading }}>
+    <AuthContext.Provider
+      value={{ user, login, register, logout, toggleBookmark, loading }}
+    >
       {children}
     </AuthContext.Provider>
   );
