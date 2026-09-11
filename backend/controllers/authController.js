@@ -3,7 +3,8 @@ const jwt = require('jsonwebtoken');
 
 // Generate JWT
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, {
+  const secret = process.env.JWT_SECRET || 'fallback_secret_key_12345';
+  return jwt.sign({ id }, secret, {
     expiresIn: '30d',
   });
 };
@@ -59,8 +60,20 @@ const loginUser = async (req, res) => {
   const { username, password } = req.body;
 
   try {
-    // Check for user email or username
-    const user = await User.findOne({ username });
+    if (!username || !password) {
+      return res.status(400).json({ message: 'Please enter username and password' });
+    }
+
+    const input = username.trim();
+
+    // Check for user email or username (case-insensitive)
+    const user = await User.findOne({
+      $or: [
+        { username: input },
+        { email: input.toLowerCase() },
+        { username: { $regex: new RegExp(`^${input}$`, 'i') } },
+      ],
+    });
 
     if (user && (await user.matchPassword(password))) {
       res.json({
@@ -73,10 +86,11 @@ const loginUser = async (req, res) => {
         token: generateToken(user._id),
       });
     } else {
-      res.status(401).json({ message: 'Invalid credentials' });
+      res.status(401).json({ message: 'Invalid username or password' });
     }
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error('Login controller error:', error);
+    res.status(500).json({ message: error.message || 'Server error during login' });
   }
 };
 

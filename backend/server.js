@@ -19,6 +19,17 @@ app.use(express.urlencoded({ extended: false }));
 // Enable CORS
 app.use(cors());
 
+// Ensure Database is connected for all API requests (essential for Vercel serverless)
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error('Database connection error in request:', err);
+    res.status(500).json({ message: 'Database connection failed: ' + err.message });
+  }
+});
+
 // Serve uploads folder statically
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
