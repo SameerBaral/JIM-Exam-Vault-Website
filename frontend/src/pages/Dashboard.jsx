@@ -328,10 +328,10 @@ const Dashboard = () => {
         </div>
 
         {/* View Mode Switcher (All vs Saved Papers) */}
-        <div className="flex items-center gap-2 mb-6">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 mb-6">
           <button
             onClick={() => setViewMode('all')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition ${
+            className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition ${
               viewMode === 'all'
                 ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20'
                 : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
@@ -344,7 +344,7 @@ const Dashboard = () => {
           {user && (
             <button
               onClick={() => setViewMode('saved')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold transition ${
+              className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition ${
                 viewMode === 'saved'
                   ? 'bg-amber-600 text-white shadow-lg shadow-amber-500/20'
                   : 'bg-slate-900 text-slate-400 hover:text-amber-400 border border-slate-800'
@@ -416,7 +416,7 @@ const Dashboard = () => {
                   <span>{isSearchActive ? 'Matching Folders' : 'Folders'}</span>
                   <span className="text-xs font-normal text-slate-400">{categories.length} {categories.length === 1 ? 'folder' : 'folders'}</span>
                 </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {categories.map((cat) => (
                     <div
                       key={cat._id}
@@ -424,7 +424,7 @@ const Dashboard = () => {
                       className="relative glass-card p-5 sm:p-6 rounded-2xl cursor-pointer flex flex-col justify-between group hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-200"
                     >
                       {user?.role === 'admin' && (
-                        <div className="absolute top-3 right-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900/90 backdrop-blur-md p-1 rounded-xl border border-slate-700/60 shadow-lg z-10">
+                        <div className="absolute top-3 right-3 flex items-center gap-1 opacity-100 sm:opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900/90 backdrop-blur-md p-1 rounded-xl border border-slate-700/60 shadow-lg z-10">
                           <button
                             onClick={(e) => handleOpenEditFolder(cat, e)}
                             title="Rename Folder"
@@ -484,7 +484,7 @@ const Dashboard = () => {
                   <span>{viewMode === 'saved' ? 'Your Saved Question Papers' : isSearchActive ? 'Matching Exam Papers' : 'Exam Papers'}</span>
                   <span className="text-xs font-normal text-slate-400">{papers.length} {papers.length === 1 ? 'paper' : 'papers'}</span>
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                   {papers.map((paper) => (
                     <div
                       key={paper._id}

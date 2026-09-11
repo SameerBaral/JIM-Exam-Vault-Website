@@ -37,38 +37,38 @@ const Landing = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-extrabold text-xl text-white tracking-wide leading-none">JIM Exam Vault</h1>
-                <span className="text-[10px] uppercase font-bold bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full border border-blue-500/30">
+                <h1 className="font-extrabold text-base sm:text-xl text-white tracking-wide leading-none">JIM Exam Vault</h1>
+                <span className="hidden sm:inline-block text-[10px] uppercase font-bold bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full border border-blue-500/30">
                   Jagran Institute of Management
                 </span>
               </div>
-              <p className="text-xs text-slate-400">Exam Papers & Resource Vault</p>
+              <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5">Exam Papers & Resource Vault</p>
             </div>
           </Link>
 
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             {user ? (
               <button
                 onClick={() => navigate('/dashboard')}
-                className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold rounded-2xl shadow-md transition transform active:scale-95"
+                className="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-2xl shadow-md transition transform active:scale-95"
               >
-                <span>Go to Dashboard</span>
+                <span>Dashboard</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             ) : (
               <>
                 <Link
                   to="/login"
-                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded-2xl transition"
+                  className="flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded-2xl transition"
                 >
-                  <LogIn className="w-4 h-4 text-blue-400" />
+                  <LogIn className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400" />
                   <span>Log In</span>
                 </Link>
                 <Link
                   to="/register"
-                  className="flex items-center gap-2 px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold rounded-2xl shadow-md transition transform active:scale-95 hidden sm:flex"
+                  className="flex items-center gap-1.5 px-3.5 sm:px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-2xl shadow-md transition transform active:scale-95"
                 >
-                  <UserPlus className="w-4 h-4" />
+                  <UserPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span>Register</span>
                 </Link>
               </>
