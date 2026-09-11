@@ -37,7 +37,7 @@ const Landing = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-extrabold text-xl text-white tracking-wide leading-none">JIM Exam Vault</h1>
+                <h1 className="font-extrabold text-xl text-white tracking-wide leading-none">JIM MCA Exam Vault</h1>
                 <span className="text-[10px] uppercase font-bold bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full border border-blue-500/30">
                   Jagran Institute of Management
                 </span>
@@ -183,7 +183,7 @@ const Landing = () => {
       {/* Features & Benefits Grid */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-3">Why JIM Exam Vault?</h2>
+          <h2 className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-3">Why JIM MCA Exam Vault?</h2>
           <p className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             Everything You Need To Prepare For Class Tests
           </p>
@@ -327,9 +327,9 @@ const Landing = () => {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-blue-500" />
-            <span className="font-semibold text-slate-300">JIM Exam Vault • Jagran Institute of Management Student Resource Vault</span>
+            <span className="font-semibold text-slate-300">JIM MCA Exam Vault • Jagran Institute of Management Student Resource Vault</span>
           </div>
-          <p>© 2026 JIM Exam Vault. All Rights Reserved.</p>
+          <p>© 2026 JIM MCA Exam Vault. All Rights Reserved.</p>
         </div>
       </footer>
     </div>
