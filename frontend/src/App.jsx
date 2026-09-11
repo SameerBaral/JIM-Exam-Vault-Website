@@ -13,8 +13,11 @@ function App() {
     <AuthProvider>
       <Toaster
         position="top-right"
+        containerStyle={{
+          zIndex: 999999,
+        }}
         toastOptions={{
-          duration: 3500,
+          duration: 4000,
           style: {
             background: '#0f172a',
             color: '#f8fafc',
