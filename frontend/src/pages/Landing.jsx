@@ -289,35 +289,6 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* CTA Section (Register Now & Log In) */}
-      <section className="py-16 px-4 border-t border-slate-800/80">
-        <div className="max-w-5xl mx-auto glass-panel p-8 sm:p-12 rounded-3xl border border-slate-800 text-center relative overflow-hidden shadow-xl">
-          <div className="relative z-10">
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-white mb-4">
-              Ready to Score Top Marks in Your Next Exam?
-            </h2>
-            <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
-              Join your fellow batchmates and start preparing with real past CT exam papers today.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                to="/register"
-                className="w-full sm:w-auto px-8 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-2xl border border-blue-500/40 shadow-md flex items-center justify-center gap-2 transition"
-              >
-                <span>Register Now</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/login"
-                className="w-full sm:w-auto px-8 py-3.5 bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white font-semibold rounded-2xl border border-slate-700/80 transition"
-              >
-                <span>Log In</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Student Contact Query Form - Placed at the VERY BOTTOM before Footer */}
       <section className="py-16 px-4 border-t border-slate-800/80">
         <ContactForm />
