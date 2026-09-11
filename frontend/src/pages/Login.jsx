@@ -40,7 +40,7 @@ const Login = () => {
             <BookOpen className="w-8 h-8 text-white" />
           </div>
           <h2 className="text-2xl font-bold text-white tracking-wide">Welcome Back</h2>
-          <p className="text-sm text-slate-400 mt-1">Access MCA Exam Papers & Resources</p>
+          <p className="text-sm text-slate-400 mt-1">Access Exam Papers & Resources</p>
         </div>
 
         {error && (
@@ -97,7 +97,7 @@ const Login = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold rounded-2xl shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 transition-all transform active:scale-95 disabled:opacity-50"
+            className="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500 text-white font-bold text-base rounded-2xl shadow-xl shadow-indigo-600/30 hover:shadow-indigo-500/50 flex items-center justify-center gap-2 transition-all duration-200 transform active:scale-[0.98] disabled:opacity-50 cursor-pointer"
           >
             {submitting ? (
               <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
