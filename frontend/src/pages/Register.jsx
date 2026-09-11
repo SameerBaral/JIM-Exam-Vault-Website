@@ -1,5 +1,6 @@
 import { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
 import { BookOpen, User, Mail, Lock, UserPlus, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
@@ -33,9 +34,12 @@ const Register = () => {
         formData.username,
         formData.password
       );
+      toast.success('User registered successfully!');
       navigate('/dashboard');
     } catch (err) {
-      setError(err.response?.data?.message || 'Registration failed');
+      const errMsg = err.response?.data?.message || 'Registration failed';
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setSubmitting(false);
     }

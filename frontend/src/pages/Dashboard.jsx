@@ -1,5 +1,6 @@
 import { useState, useEffect, useContext } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
 import API from '../services/api';
 import Navbar from '../components/Navbar';
@@ -99,16 +100,23 @@ const Dashboard = () => {
   const handleToggleBookmark = async (paperId, e) => {
     e.stopPropagation();
     if (!user) {
-      alert('Please log in to save papers to your bookmarks!');
+      toast.error('Please log in to save papers to your bookmarks!');
       return;
     }
+    const currentlySaved = isPaperSaved(paperId);
     try {
       await toggleBookmark(paperId);
+      if (currentlySaved) {
+        toast.success('Removed from bookmarks');
+      } else {
+        toast.success('Saved to bookmarks!');
+      }
       if (viewMode === 'saved') {
         fetchData(currentCategory, search, 'saved');
       }
     } catch (err) {
       console.error('Error toggling bookmark', err);
+      toast.error('Failed to update bookmarks');
     }
   };
 
@@ -197,9 +205,10 @@ const Dashboard = () => {
     if (window.confirm('Are you sure you want to delete this folder?')) {
       try {
         await API.delete(`/categories/${id}`);
+        toast.success('Folder deleted successfully!');
         fetchData(currentCategory, search);
       } catch (err) {
-        alert(err.response?.data?.message || 'Failed to delete folder');
+        toast.error(err.response?.data?.message || 'Failed to delete folder');
       }
     }
   };
@@ -208,9 +217,10 @@ const Dashboard = () => {
     if (window.confirm('Are you sure you want to delete this paper?')) {
       try {
         await API.delete(`/papers/${id}`);
+        toast.success('Paper deleted successfully!');
         fetchData(currentCategory, search);
       } catch (err) {
-        alert(err.response?.data?.message || 'Failed to delete paper');
+        toast.error(err.response?.data?.message || 'Failed to delete paper');
       }
     }
   };

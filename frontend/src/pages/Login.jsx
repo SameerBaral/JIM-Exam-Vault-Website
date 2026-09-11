@@ -1,5 +1,6 @@
 import { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
 import { BookOpen, User, Lock, LogIn, AlertCircle, Eye, EyeOff } from 'lucide-react';
 
@@ -19,10 +20,18 @@ const Login = () => {
     setSubmitting(true);
 
     try {
-      await login(username, password);
+      const resData = await login(username, password);
+      const userRole = resData?.user?.role || (username.toLowerCase() === 'admin' ? 'admin' : 'student');
+      if (userRole === 'admin') {
+        toast.success('Admin logged in successfully!');
+      } else {
+        toast.success('User logged in successfully!');
+      }
       navigate('/dashboard');
     } catch (err) {
-      setError(err.response?.data?.message || 'Invalid username or password');
+      const errMsg = err.response?.data?.message || 'Invalid username or password';
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setSubmitting(false);
     }

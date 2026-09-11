@@ -1,4 +1,5 @@
 import { useState, useContext, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
 import API from '../services/api';
 import { Mail, Phone, User, MessageSquare, Send, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -44,12 +45,16 @@ const ContactForm = ({ onClose }) => {
     setSuccess('');
 
     if (formData.mobile.length !== 10) {
-      setError('Mobile number must be exactly 10 digits.');
+      const errMsg = 'Mobile number must be exactly 10 digits.';
+      setError(errMsg);
+      toast.error(errMsg);
       return;
     }
 
     if (formData.message.trim().length > 500) {
-      setError('Query message cannot exceed 500 characters.');
+      const errMsg = 'Query message cannot exceed 500 characters.';
+      setError(errMsg);
+      toast.error(errMsg);
       return;
     }
 
@@ -57,7 +62,13 @@ const ContactForm = ({ onClose }) => {
 
     try {
       const { data } = await API.post('/contact', formData);
-      setSuccess(data.message || 'Your query has been submitted successfully!');
+      const successMsg = data.message || 'Your query has been submitted successfully!';
+      setSuccess(successMsg);
+      toast.success('Query sent to Admin successfully!');
+
+      // Notify Navbar in real-time to increment unread counter for Admin
+      window.dispatchEvent(new Event('queryUpdated'));
+
       setFormData({
         name: user && user.role !== 'admin' ? user.name : '',
         email: user && user.role !== 'admin' ? user.email : '',
@@ -68,10 +79,12 @@ const ContactForm = ({ onClose }) => {
       if (onClose) {
         setTimeout(() => {
           onClose();
-        }, 2000);
+        }, 1500);
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to submit query. Please try again.');
+      const errMsg = err.response?.data?.message || 'Failed to submit query. Please try again.';
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }

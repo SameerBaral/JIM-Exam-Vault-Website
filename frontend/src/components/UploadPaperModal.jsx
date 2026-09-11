@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import API from '../services/api';
 import { UploadCloud, X, AlertCircle, FileText } from 'lucide-react';
 
@@ -15,7 +16,9 @@ const UploadPaperModal = ({ isOpen, onClose, currentCategory, onPaperUploaded })
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!file) {
-      setError('Please select a PDF file');
+      const errMsg = 'Please select a PDF file';
+      setError(errMsg);
+      toast.error(errMsg);
       return;
     }
 
@@ -35,13 +38,16 @@ const UploadPaperModal = ({ isOpen, onClose, currentCategory, onPaperUploaded })
           'Content-Type': 'multipart/form-data',
         },
       });
+      toast.success('Paper uploaded successfully!');
       setTitle('');
       setSubject('');
       setFile(null);
       onPaperUploaded();
       onClose();
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to upload paper');
+      const errMsg = err.response?.data?.message || 'Failed to upload paper';
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }

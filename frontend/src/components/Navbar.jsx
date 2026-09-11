@@ -1,5 +1,6 @@
 import { useState, useContext, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
 import API from '../services/api';
 import AdminQueriesModal from './AdminQueriesModal';
@@ -28,10 +29,24 @@ const Navbar = () => {
 
   useEffect(() => {
     fetchUnreadQueries();
+
+    const handleQueryUpdate = () => {
+      fetchUnreadQueries();
+    };
+
+    window.addEventListener('queryUpdated', handleQueryUpdate);
+    const interval = setInterval(fetchUnreadQueries, 10000);
+
+    return () => {
+      window.removeEventListener('queryUpdated', handleQueryUpdate);
+      clearInterval(interval);
+    };
   }, [user]);
 
   const handleLogout = () => {
+    const isUserAdmin = user?.role === 'admin';
     logout();
+    toast.success(isUserAdmin ? 'Admin logged out successfully!' : 'User logged out successfully!');
     navigate('/login');
   };
 

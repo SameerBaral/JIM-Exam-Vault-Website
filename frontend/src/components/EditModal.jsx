@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import API from '../services/api';
 import { Edit3, X, AlertCircle } from 'lucide-react';
 
@@ -35,17 +36,21 @@ const EditModal = ({ isOpen, onClose, target, itemType, onUpdated }) => {
           name: nameOrTitle,
           description: descriptionOrSubject,
         });
+        toast.success('Folder updated successfully!');
       } else if (itemType === 'paper') {
         await API.put(`/papers/${target._id}`, {
           title: nameOrTitle,
           subject: descriptionOrSubject,
           semester: semester,
         });
+        toast.success('Paper details updated successfully!');
       }
       onUpdated();
       onClose();
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to update details');
+      const errMsg = err.response?.data?.message || 'Failed to update details';
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }

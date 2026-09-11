@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import API from '../services/api';
 import { X, Mail, Phone, MessageSquare, Trash2, CheckCircle, Clock, RefreshCw } from 'lucide-react';
 
@@ -28,9 +29,11 @@ const AdminQueriesModal = ({ isOpen, onClose }) => {
     try {
       const newStatus = currentStatus === 'unread' ? 'read' : 'unread';
       await API.put(`/contact/${id}`, { status: newStatus });
+      toast.success(newStatus === 'read' ? 'Query marked as read' : 'Query marked as unread');
+      window.dispatchEvent(new Event('queryUpdated'));
       fetchQueries();
     } catch (err) {
-      alert('Failed to update status');
+      toast.error('Failed to update status');
     }
   };
 
@@ -38,9 +41,11 @@ const AdminQueriesModal = ({ isOpen, onClose }) => {
     if (window.confirm('Are you sure you want to delete this student query?')) {
       try {
         await API.delete(`/contact/${id}`);
+        toast.success('Query deleted successfully');
+        window.dispatchEvent(new Event('queryUpdated'));
         fetchQueries();
       } catch (err) {
-        alert('Failed to delete query');
+        toast.error('Failed to delete query');
       }
     }
   };

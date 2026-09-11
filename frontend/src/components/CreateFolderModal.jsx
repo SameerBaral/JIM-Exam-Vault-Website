@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import API from '../services/api';
 import { FolderPlus, X, AlertCircle } from 'lucide-react';
 
@@ -21,12 +22,15 @@ const CreateFolderModal = ({ isOpen, onClose, parentCategory, onFolderCreated })
         description,
         parentCategory: parentCategory?._id || null,
       });
+      toast.success('Folder created successfully!');
       setName('');
       setDescription('');
       onFolderCreated();
       onClose();
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to create folder');
+      const errMsg = err.response?.data?.message || 'Failed to create folder';
+      setError(errMsg);
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }
