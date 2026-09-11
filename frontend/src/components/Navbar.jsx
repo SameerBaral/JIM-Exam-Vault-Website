@@ -81,7 +81,7 @@ const Navbar = () => {
 
               <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 max-w-[120px] sm:max-w-none">
                 <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400 shrink-0" />
-                <span className="text-xs sm:text-sm font-medium text-slate-200 truncate">{user.name}</span>
+                <span className="text-xs sm:text-sm font-medium text-slate-200 truncate">{user.username || user.name}</span>
                 {user.role === 'admin' && (
                   <span className="hidden sm:flex items-center gap-1 text-[10px] uppercase font-bold bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded-full border border-amber-500/30">
                     <ShieldCheck className="w-3 h-3" /> Admin
