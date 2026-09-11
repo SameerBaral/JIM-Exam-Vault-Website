@@ -114,11 +114,9 @@ const Navbar = () => {
         {/* Mobile Dropdown Drawer */}
         {user && isMobileMenuOpen && (
           <div className="md:hidden mt-3 pt-3 border-t border-slate-800 space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
-            <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-900/90 border border-slate-800">
-              <div className="flex items-center gap-2.5">
-                <User className="w-5 h-5 text-blue-400 shrink-0" />
-                <span className="text-sm font-semibold text-slate-100">{user.username || user.name}</span>
-              </div>
+            <div className="flex items-center justify-center gap-2.5 p-3 rounded-2xl bg-slate-900/90 border border-slate-800 text-center">
+              <User className="w-5 h-5 text-blue-400 shrink-0" />
+              <span className="text-sm font-semibold text-slate-100">{user.username || user.name}</span>
               {user.role === 'admin' && (
                 <span className="flex items-center gap-1 text-[10px] uppercase font-bold bg-amber-500/20 text-amber-400 px-2.5 py-1 rounded-full border border-amber-500/30">
                   <ShieldCheck className="w-3 h-3" /> Admin
