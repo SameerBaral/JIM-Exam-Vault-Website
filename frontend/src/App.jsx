@@ -29,7 +29,7 @@ function App() {
           },
           success: {
             iconTheme: {
-              primary: '#3b82f6',
+              primary: '#10b981',
               secondary: '#ffffff',
             },
           },
