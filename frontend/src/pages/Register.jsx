@@ -53,7 +53,7 @@ const Register = () => {
             <BookOpen className="w-8 h-8 text-white" />
           </div>
           <h2 className="text-2xl font-bold text-white tracking-wide">Create Account</h2>
-          <p className="text-sm text-slate-400 mt-1">Join JIM MCA Exam Vault to access papers</p>
+          <p className="text-sm text-slate-400 mt-1">Join JIM Exam Vault to access papers</p>
         </div>
 
         {error && (

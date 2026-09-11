@@ -43,8 +43,8 @@ const Navbar = () => {
               <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div>
-              <h1 className="font-extrabold text-base sm:text-xl text-white tracking-wide leading-none">JIM MCA Exam Vault</h1>
-              <p className="text-[11px] sm:text-xs text-slate-300">Jagran MCA Paper & Resource Vault</p>
+              <h1 className="font-extrabold text-base sm:text-xl text-white tracking-wide leading-none">JIM Exam Vault</h1>
+              <p className="text-[11px] sm:text-xs text-slate-300">Jagran Student Resource Vault</p>
             </div>
           </Link>
 

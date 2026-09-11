@@ -37,7 +37,7 @@ const Landing = () => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="font-extrabold text-xl text-white tracking-wide leading-none">JIM MCA Exam Vault</h1>
+                <h1 className="font-extrabold text-xl text-white tracking-wide leading-none">JIM Exam Vault</h1>
                 <span className="text-[10px] uppercase font-bold bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full border border-blue-500/30">
                   Jagran Institute of Management
                 </span>
@@ -82,12 +82,12 @@ const Landing = () => {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-slate-700/80 mb-6 text-xs sm:text-sm font-medium text-blue-400 shadow-xl backdrop-blur-md">
             <GraduationCap className="w-4 h-4 text-indigo-400" />
-            <span>Official Student Resource Vault • MCA Class Tests (CT)</span>
+            <span>Official Student Resource Vault • Class Tests (CT) & Semester Exams</span>
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
           </div>
 
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight mb-6">
-            Prepare Smartly For MCA Exams With <br className="hidden sm:inline" />
+            Prepare Smartly For Exams With <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
               Previous CT Papers
             </span>
@@ -138,13 +138,13 @@ const Landing = () => {
                 </div>
                 <div>
                   <h3 className="font-bold text-white text-xs sm:text-lg leading-tight">Jagran Institute of Management, Kanpur</h3>
-                  <p className="text-[11px] sm:text-xs text-slate-300">Department of Computer Applications (MCA)</p>
+                  <p className="text-[11px] sm:text-xs text-slate-300">Department of Management & Computer Studies</p>
                 </div>
               </div>
 
               <div className="flex items-center justify-around sm:justify-start gap-3 sm:gap-4 text-xs font-semibold text-slate-300 border-t sm:border-t-0 sm:border-l border-slate-700/80 pt-2.5 sm:pt-0 sm:pl-5">
                 <div>
-                  <span className="block text-blue-400 text-sm sm:text-base font-extrabold">MCA 1st - 4th</span>
+                  <span className="block text-blue-400 text-sm sm:text-base font-extrabold">All Semesters</span>
                   <span className="text-slate-400 text-[10px] sm:text-xs">Semesters</span>
                 </div>
                 <div className="h-6 sm:h-8 w-px bg-slate-700/80"></div>
@@ -183,7 +183,7 @@ const Landing = () => {
       {/* Features & Benefits Grid */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-3">Why JIM MCA Exam Vault?</h2>
+          <h2 className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-3">Why JIM Exam Vault?</h2>
           <p className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
             Everything You Need To Prepare For Class Tests
           </p>
@@ -197,7 +197,7 @@ const Landing = () => {
             </div>
             <h3 className="text-xl font-bold text-white mb-2">Folder-Wise Organization</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Papers organized neatly by semester and CT test series (MCA 1 Sem &gt; CT-1 Papers &gt; Computer Fundamentals).
+              Papers organized neatly by semester and CT test series (e.g. 1st Semester &gt; CT-1 Papers &gt; Computer Fundamentals).
             </p>
           </div>
 
@@ -293,10 +293,10 @@ const Landing = () => {
         <div className="max-w-5xl mx-auto glass-panel p-8 sm:p-12 rounded-3xl border border-slate-800 text-center relative overflow-hidden shadow-xl">
           <div className="relative z-10">
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white mb-4">
-              Ready to Score Top Marks in Your Next MCA Exam?
+              Ready to Score Top Marks in Your Next Exam?
             </h2>
             <p className="text-slate-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
-              Join your fellow MCA batchmates and start preparing with real past CT exam papers today.
+              Join your fellow batchmates and start preparing with real past CT exam papers today.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
@@ -327,9 +327,9 @@ const Landing = () => {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-blue-500" />
-            <span className="font-semibold text-slate-300">JIM MCA Exam Vault • Jagran Institute of Management Student Resource Vault</span>
+            <span className="font-semibold text-slate-300">JIM Exam Vault • Jagran Institute of Management Student Resource Vault</span>
           </div>
-          <p>© 2026 JIM MCA Exam Vault. All Rights Reserved.</p>
+          <p>© 2026 JIM Exam Vault. All Rights Reserved.</p>
         </div>
       </footer>
     </div>
