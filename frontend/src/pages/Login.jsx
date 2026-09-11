@@ -52,11 +52,14 @@ const Login = () => {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Username</label>
+            <label htmlFor="username" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Username</label>
             <div className="relative">
               <User className="w-5 h-5 text-slate-400 absolute left-4 top-3.5" />
               <input
                 type="text"
+                id="username"
+                name="username"
+                autoComplete="username"
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
@@ -67,11 +70,14 @@ const Login = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Password</label>
+            <label htmlFor="password" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Password</label>
             <div className="relative">
               <Lock className="w-5 h-5 text-slate-400 absolute left-4 top-3.5" />
               <input
                 type={showPassword ? 'text' : 'password'}
+                id="password"
+                name="password"
+                autoComplete="current-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}

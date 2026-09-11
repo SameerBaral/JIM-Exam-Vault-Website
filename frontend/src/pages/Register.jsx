@@ -65,12 +65,14 @@ const Register = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Full Name</label>
+            <label htmlFor="reg-name" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Full Name</label>
             <div className="relative">
               <User className="w-5 h-5 text-slate-400 absolute left-4 top-3.5" />
               <input
                 type="text"
+                id="reg-name"
                 name="name"
+                autoComplete="name"
                 required
                 value={formData.name}
                 onChange={handleChange}
@@ -81,12 +83,14 @@ const Register = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Email Address</label>
+            <label htmlFor="reg-email" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Email Address</label>
             <div className="relative">
               <Mail className="w-5 h-5 text-slate-400 absolute left-4 top-3.5" />
               <input
                 type="email"
+                id="reg-email"
                 name="email"
+                autoComplete="email"
                 required
                 value={formData.email}
                 onChange={handleChange}
@@ -97,12 +101,14 @@ const Register = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Username</label>
+            <label htmlFor="reg-username" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Username</label>
             <div className="relative">
               <User className="w-5 h-5 text-slate-400 absolute left-4 top-3.5" />
               <input
                 type="text"
+                id="reg-username"
                 name="username"
+                autoComplete="username"
                 required
                 value={formData.username}
                 onChange={handleChange}
@@ -113,12 +119,14 @@ const Register = () => {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
+            <label htmlFor="reg-password" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
             <div className="relative">
               <Lock className="w-5 h-5 text-slate-400 absolute left-4 top-3.5" />
               <input
                 type={showPassword ? 'text' : 'password'}
+                id="reg-password"
                 name="password"
+                autoComplete="new-password"
                 required
                 value={formData.password}
                 onChange={handleChange}
