@@ -58,7 +58,7 @@ const Footer = () => {
 
         {/* Bottom Copyright Line */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-400 text-center sm:text-left pt-2 font-medium">
-          <p>© {new Date().getFullYear()} JIM Exam Vault • Jagran Institute of Management. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} JIM Exam Vault• All Rights Reserved.</p>
         </div>
       </div>
     </footer>
