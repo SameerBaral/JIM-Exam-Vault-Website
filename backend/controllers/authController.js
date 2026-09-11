@@ -114,16 +114,26 @@ const toggleBookmark = async (req, res) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    const paperIndex = user.savedPapers.indexOf(paperId);
-    if (paperIndex > -1) {
-      user.savedPapers.splice(paperIndex, 1);
+    if (!user.savedPapers) {
+      user.savedPapers = [];
+    }
+
+    const paperIdStr = paperId.toString();
+    const existingIndex = user.savedPapers.findIndex(
+      (id) => (id._id || id).toString() === paperIdStr
+    );
+
+    if (existingIndex > -1) {
+      user.savedPapers.splice(existingIndex, 1);
     } else {
       user.savedPapers.push(paperId);
     }
 
     await user.save();
-    res.json({ savedPapers: user.savedPapers });
+    const savedIds = user.savedPapers.map((id) => (id._id || id).toString());
+    res.json({ savedPapers: savedIds });
   } catch (error) {
+    console.error('toggleBookmark error:', error);
     res.status(500).json({ message: error.message });
   }
 };
@@ -146,8 +156,12 @@ const getBookmarks = async (req, res) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    res.json(user.savedPapers || []);
+    const validSavedPapers = (user.savedPapers || []).filter(
+      (p) => p !== null && p && p._id
+    );
+    res.json(validSavedPapers);
   } catch (error) {
+    console.error('getBookmarks error:', error);
     res.status(500).json({ message: error.message });
   }
 };

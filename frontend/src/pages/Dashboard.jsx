@@ -253,6 +253,16 @@ const Dashboard = () => {
     return 'Home > ' + parts.join(' > ');
   };
 
+  const isPaperSaved = (paperId) => {
+    if (!user || !user.savedPapers || !Array.isArray(user.savedPapers)) return false;
+    const pId = String(paperId);
+    return user.savedPapers.some((item) => {
+      if (!item) return false;
+      const itemId = typeof item === 'object' ? String(item._id || item) : String(item);
+      return itemId === pId;
+    });
+  };
+
   const isSearchActive = search.trim() !== '';
 
   return (
@@ -493,14 +503,14 @@ const Dashboard = () => {
                             {user && (
                               <button
                                 onClick={(e) => handleToggleBookmark(paper._id, e)}
-                                title={user.savedPapers?.includes(paper._id) ? "Remove from Saved" : "Save Paper"}
+                                title={isPaperSaved(paper._id) ? "Remove from Saved" : "Save Paper"}
                                 className={`p-1.5 rounded-xl border transition-all ${
-                                  user.savedPapers?.includes(paper._id)
+                                  isPaperSaved(paper._id)
                                     ? 'bg-amber-500/20 text-amber-400 border-amber-500/40 hover:bg-amber-500/30'
                                     : 'bg-slate-800/80 text-slate-400 border-slate-700/80 hover:text-amber-400 hover:bg-slate-700'
                                 }`}
                               >
-                                <Bookmark className={`w-4 h-4 ${user.savedPapers?.includes(paper._id) ? 'fill-amber-400 text-amber-400' : ''}`} />
+                                <Bookmark className={`w-4 h-4 ${isPaperSaved(paper._id) ? 'fill-amber-400 text-amber-400' : ''}`} />
                               </button>
                             )}
                           </div>
