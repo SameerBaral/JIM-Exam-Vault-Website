@@ -108,29 +108,36 @@ const getMe = async (req, res) => {
 const toggleBookmark = async (req, res) => {
   try {
     const { paperId } = req.params;
-    const user = await User.findById(req.user._id);
+    const userId = req.user._id;
 
+    const user = await User.findById(userId);
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    if (!user.savedPapers) {
-      user.savedPapers = [];
-    }
-
     const paperIdStr = paperId.toString();
-    const existingIndex = user.savedPapers.findIndex(
+    const isSaved = (user.savedPapers || []).some(
       (id) => (id._id || id).toString() === paperIdStr
     );
 
-    if (existingIndex > -1) {
-      user.savedPapers.splice(existingIndex, 1);
+    let updatedUser;
+    if (isSaved) {
+      updatedUser = await User.findByIdAndUpdate(
+        userId,
+        { $pull: { savedPapers: paperId } },
+        { new: true }
+      );
     } else {
-      user.savedPapers.push(paperId);
+      updatedUser = await User.findByIdAndUpdate(
+        userId,
+        { $addToSet: { savedPapers: paperId } },
+        { new: true }
+      );
     }
 
-    await user.save();
-    const savedIds = user.savedPapers.map((id) => (id._id || id).toString());
+    const savedIds = (updatedUser.savedPapers || []).map((id) =>
+      (id._id || id).toString()
+    );
     res.json({ savedPapers: savedIds });
   } catch (error) {
     console.error('toggleBookmark error:', error);
