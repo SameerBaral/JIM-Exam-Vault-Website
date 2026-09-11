@@ -36,7 +36,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="sticky top-0 z-50 glass-panel border-b border-slate-700/50 px-3 sm:px-6 py-3 sm:py-4">
+      <nav className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-xl border-b border-slate-800 px-3 sm:px-6 py-3 sm:py-4 shadow-xl">
         <div className="max-w-7xl mx-auto flex justify-between items-center gap-2">
           <Link to="/dashboard" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
             <div className="p-2 sm:p-2.5 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-xl sm:rounded-2xl shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
