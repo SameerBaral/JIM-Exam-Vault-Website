@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import ContactForm from '../components/ContactForm';
+import Footer from '../components/Footer';
 import {
   BookOpen,
   FolderTree,
@@ -323,15 +324,7 @@ const Landing = () => {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 py-8 px-4 text-center text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-blue-500" />
-            <span className="font-semibold text-slate-300">JIM Exam Vault • Jagran Institute of Management Student Resource Vault</span>
-          </div>
-          <p>© 2026 JIM Exam Vault. All Rights Reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };

@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
 import API from '../services/api';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import CreateFolderModal from '../components/CreateFolderModal';
 import UploadPaperModal from '../components/UploadPaperModal';
 import PdfPreviewModal from '../components/PdfPreviewModal';
@@ -659,6 +660,9 @@ const Dashboard = () => {
         paper={previewPaper}
         onClose={() => setPreviewPaper(null)}
       />
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 };
