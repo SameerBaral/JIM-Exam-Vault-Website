@@ -20,18 +20,28 @@ const registerUser = async (req, res) => {
       return res.status(400).json({ message: 'Please add all fields' });
     }
 
-    // Check if user exists
-    const userExists = await User.findOne({ $or: [{ email }, { username }] });
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanUsername = username.trim();
 
-    if (userExists) {
-      return res.status(400).json({ message: 'User already exists' });
+    // Check if email is already taken
+    const emailExists = await User.findOne({ email: cleanEmail });
+    if (emailExists) {
+      return res.status(400).json({ message: 'Email address is already registered' });
+    }
+
+    // Check if username is already taken (case-insensitive)
+    const usernameExists = await User.findOne({
+      username: { $regex: new RegExp(`^${cleanUsername}$`, 'i') },
+    });
+    if (usernameExists) {
+      return res.status(400).json({ message: 'Username is already taken' });
     }
 
     // Create user
     const user = await User.create({
-      name,
-      email,
-      username,
+      name: name.trim(),
+      email: cleanEmail,
+      username: cleanUsername,
       password,
     });
 
