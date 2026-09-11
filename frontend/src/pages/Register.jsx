@@ -2,7 +2,7 @@ import { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
-import { BookOpen, User, Mail, Lock, UserPlus, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { BookOpen, User, Mail, Lock, UserPlus, Eye, EyeOff } from 'lucide-react';
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -12,7 +12,6 @@ const Register = () => {
     password: '',
   });
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const { register } = useContext(AuthContext);
@@ -24,7 +23,6 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
     setSubmitting(true);
 
     try {
@@ -38,7 +36,6 @@ const Register = () => {
       navigate('/dashboard');
     } catch (err) {
       const errMsg = err.response?.data?.message || 'Registration failed';
-      setError(errMsg);
       toast.error(errMsg);
     } finally {
       setSubmitting(false);
@@ -59,13 +56,6 @@ const Register = () => {
           <h2 className="text-2xl font-bold text-white tracking-wide">Create Account</h2>
           <p className="text-sm text-slate-400 mt-1">Join JIM Exam Vault to access papers</p>
         </div>
-
-        {error && (
-          <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-2xl flex items-center gap-3 text-red-400 text-sm animate-pulse">
-            <AlertCircle className="w-5 h-5 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>

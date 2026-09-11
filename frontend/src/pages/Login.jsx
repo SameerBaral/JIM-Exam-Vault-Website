@@ -2,13 +2,12 @@ import { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
-import { BookOpen, User, Lock, LogIn, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { BookOpen, User, Lock, LogIn, Eye, EyeOff } from 'lucide-react';
 
 const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const { login } = useContext(AuthContext);
@@ -16,7 +15,6 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
     setSubmitting(true);
 
     try {
@@ -30,7 +28,6 @@ const Login = () => {
       navigate('/dashboard');
     } catch (err) {
       const errMsg = err.response?.data?.message || 'Invalid username or password';
-      setError(errMsg);
       toast.error(errMsg);
     } finally {
       setSubmitting(false);
@@ -51,13 +48,6 @@ const Login = () => {
           <h2 className="text-2xl font-bold text-white tracking-wide">Welcome Back</h2>
           <p className="text-sm text-slate-400 mt-1">Access Exam Papers & Resources</p>
         </div>
-
-        {error && (
-          <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-2xl flex items-center gap-3 text-red-400 text-sm animate-pulse">
-            <AlertCircle className="w-5 h-5 shrink-0" />
-            <span>{error}</span>
-          </div>
-        )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
