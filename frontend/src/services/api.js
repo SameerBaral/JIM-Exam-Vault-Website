@@ -1,7 +1,10 @@
 import axios from 'axios';
 
+// Use VITE_API_URL if set, fallback to localhost in dev or relative /api in production
+const baseURL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api');
+
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL,
 });
 
 // Add token to headers if present
