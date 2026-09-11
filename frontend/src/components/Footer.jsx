@@ -48,18 +48,18 @@ const Footer = ({ onOpenQueryModal }) => {
               <li>
                 <Link
                   to="/dashboard"
-                  className="hover:text-blue-400 transition-colors flex items-center gap-2 text-slate-300 hover:translate-x-1 duration-200"
+                  className="group flex items-center gap-2 text-slate-300 hover:text-blue-400 transition-colors duration-200 w-fit"
                 >
-                  <FileText className="w-4 h-4 text-blue-400 shrink-0" />
+                  <FileText className="w-4 h-4 text-blue-400 shrink-0 group-hover:scale-110 transition-transform duration-200" />
                   <span>Exam Papers Library</span>
                 </Link>
               </li>
               <li>
                 <Link
                   to="/dashboard?mode=saved"
-                  className="hover:text-amber-400 transition-colors flex items-center gap-2 text-slate-300 hover:translate-x-1 duration-200"
+                  className="group flex items-center gap-2 text-slate-300 hover:text-amber-400 transition-colors duration-200 w-fit"
                 >
-                  <BookOpen className="w-4 h-4 text-amber-400 shrink-0" />
+                  <BookOpen className="w-4 h-4 text-amber-400 shrink-0 group-hover:scale-110 transition-transform duration-200" />
                   <span>Saved Bookmarks</span>
                 </Link>
               </li>
@@ -67,9 +67,9 @@ const Footer = ({ onOpenQueryModal }) => {
                 <li>
                   <button
                     onClick={onOpenQueryModal}
-                    className="hover:text-blue-300 transition-colors flex items-center gap-2 text-slate-300 hover:translate-x-1 duration-200 text-left cursor-pointer"
+                    className="group flex items-center gap-2 text-slate-300 hover:text-blue-300 transition-colors duration-200 w-fit text-left cursor-pointer"
                   >
-                    <HelpCircle className="w-4 h-4 text-blue-400 shrink-0" />
+                    <HelpCircle className="w-4 h-4 text-blue-400 shrink-0 group-hover:scale-110 transition-transform duration-200" />
                     <span>Ask Query / Request Paper</span>
                   </button>
                 </li>
