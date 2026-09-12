@@ -10,13 +10,10 @@ cloudinary.config({
 
 const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
-  params: async (req, file) => {
-    const isPdf = file.mimetype === 'application/pdf' || file.originalname.toLowerCase().endsWith('.pdf');
-    return {
-      folder: 'mca_exam_papers',
-      resource_type: isPdf ? 'raw' : 'image',
-      format: isPdf ? 'pdf' : undefined,
-    };
+  params: {
+    folder: 'mca_exam_papers',
+    allowed_formats: ['pdf', 'jpg', 'jpeg', 'png', 'webp'],
+    resource_type: 'auto',
   },
 });
 
