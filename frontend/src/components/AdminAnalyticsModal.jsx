@@ -137,7 +137,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
               }`}
             >
               <Users className="w-4 h-4" />
-              <span>Registered Students Kundali ({usersActivity.length})</span>
+              <span>Registered Students ({usersActivity.length})</span>
             </button>
 
             <button
@@ -267,7 +267,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                             onClick={() => setSelectedStudent(u)}
                             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white rounded-xl border border-purple-500/30 text-xs font-semibold transition"
                           >
-                            <span>Full Kundali</span>
+                            <span>Activity Details</span>
                             <ChevronRight className="w-3.5 h-3.5" />
                           </button>
                         </td>
@@ -404,7 +404,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                 </div>
                 <div>
                   <h3 className="font-bold text-lg sm:text-xl text-white flex items-center gap-2">
-                    <span>{selectedStudent.name}'s Complete Activity Kundali</span>
+                    <span>{selectedStudent.name}'s Complete Activity Report</span>
                     {selectedStudent.role === 'admin' && (
                       <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase">
                         Admin
@@ -547,7 +547,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                 onClick={() => setSelectedStudent(null)}
                 className="px-5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm rounded-xl border border-slate-700 transition"
               >
-                Close Kundali
+                Close Activity Report
               </button>
             </div>
           </div>
