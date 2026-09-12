@@ -134,8 +134,8 @@ const Landing = () => {
                 </div>
                 <div className="h-6 sm:h-8 w-px bg-slate-700/80"></div>
                 <div>
-                  <span className="block text-indigo-400 text-sm sm:text-base font-extrabold">CT-1 & CT-2</span>
-                  <span className="text-slate-400 text-[10px] sm:text-xs">Papers Included</span>
+                  <span className="block text-indigo-400 text-sm sm:text-base font-extrabold">CT-1, CT-2 & Semester</span>
+                  <span className="text-slate-400 text-[10px] sm:text-xs">Exams & Papers Included</span>
                 </div>
               </div>
             </div>
@@ -151,8 +151,8 @@ const Landing = () => {
             <span className="text-xs sm:text-sm text-slate-400">Free for Students</span>
           </div>
           <div>
-            <span className="block text-2xl sm:text-4xl font-extrabold text-indigo-400">CT-1 & CT-2</span>
-            <span className="text-xs sm:text-sm text-slate-400">Class Test Papers</span>
+            <span className="block text-lg sm:text-2xl lg:text-3xl font-extrabold text-indigo-400">CT-1, CT-2 & Semester</span>
+            <span className="text-xs sm:text-sm text-slate-400">All Exam Papers Included</span>
           </div>
           <div>
             <span className="block text-2xl sm:text-4xl font-extrabold text-purple-400">Instant</span>
@@ -167,10 +167,10 @@ const Landing = () => {
 
       {/* Features & Benefits Grid */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-3">Why JIM Exam Vault?</h2>
-          <p className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Everything You Need To Prepare For Class Tests
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-sm sm:text-base font-bold text-blue-400 uppercase tracking-widest mb-3">Why JIM Exam Vault?</h2>
+          <p className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            Everything You Need For CT-1, CT-2 & Semester Exams
           </p>
         </div>
 
