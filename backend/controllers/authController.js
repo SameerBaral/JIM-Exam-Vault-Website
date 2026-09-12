@@ -126,6 +126,7 @@ const loginUser = async (req, res) => {
       user.lastLoginAt = new Date();
       user.lastLoginIST = getISTString();
       await user.save();
+      recordAuthActivity(req, null, 'login', user);
       const validSavedPapers = await sanitizeSavedPapers(user);
       res.json({
         _id: user.id,
@@ -190,12 +191,14 @@ const toggleBookmark = async (req, res) => {
         { $pull: { savedPapers: paperId } },
         { new: true }
       );
+      recordAuthActivity(req, paperId, 'bookmark_remove', user);
     } else {
       updatedUser = await User.findByIdAndUpdate(
         userId,
         { $addToSet: { savedPapers: paperId } },
         { new: true }
       );
+      recordAuthActivity(req, paperId, 'bookmark_add', user);
     }
 
     const validSavedPapers = await sanitizeSavedPapers(updatedUser);
@@ -315,6 +318,7 @@ const googleAuth = async (req, res) => {
       });
     }
 
+    recordAuthActivity(req, null, 'login', user);
     const validSavedPapers = await sanitizeSavedPapers(user);
 
     res.json({

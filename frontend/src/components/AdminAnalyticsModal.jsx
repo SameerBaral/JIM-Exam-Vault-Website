@@ -278,114 +278,114 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
               </div>
             )
           ) : activeTab === 'paperSummary' ? (
-            /* Tab 2: Paper Breakdown */
-            data.userSummary.length === 0 ? (
+            /* Tab 2: Paper Wise Summary Table */
+            !data.paperSummary || data.paperSummary.length === 0 ? (
               <div className="text-center py-12 text-slate-400">
                 <FileText className="w-10 h-10 mx-auto text-slate-600 mb-2" />
-                <p className="text-sm font-medium">No activity breakdown recorded yet.</p>
+                <p className="text-sm font-medium">No paper summary available.</p>
               </div>
             ) : (
-              <div className="space-y-3">
-                {data.userSummary.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-slate-700 transition"
-                  >
-                    <div className="flex items-start gap-3 min-w-0">
-                      <div className="p-2.5 bg-slate-800 rounded-xl text-purple-400 shrink-0 mt-0.5">
-                        <Users className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-bold text-white text-sm whitespace-pre-wrap">
-                            {item._id.userName || 'Guest Student'}
+              <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/60">
+                <table className="w-full text-left text-xs text-slate-300">
+                  <thead className="bg-slate-900 text-slate-400 uppercase font-semibold border-b border-slate-800">
+                    <tr>
+                      <th className="py-3 px-4">Paper Title</th>
+                      <th className="py-3 px-4">Subject & Semester</th>
+                      <th className="py-3 px-4 text-center">Total Previews</th>
+                      <th className="py-3 px-4 text-center">Total Downloads</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/80">
+                    {data.paperSummary.map((paper) => (
+                      <tr key={paper._id} className="hover:bg-slate-800/40 transition">
+                        <td className="py-3 px-4 font-bold text-white whitespace-pre-wrap">
+                          {paper.title}
+                        </td>
+                        <td className="py-3 px-4 text-slate-300">
+                          {paper.subject} • <span className="text-blue-400 font-semibold">{paper.semester}</span>
+                        </td>
+                        <td className="py-3 px-4 text-center">
+                          <span className="inline-flex items-center gap-1 px-3 py-1 bg-blue-500/10 text-blue-400 rounded-full font-bold">
+                            <Eye className="w-3.5 h-3.5" />
+                            {paper.viewsCount || 0}
                           </span>
-                          {item._id.userEmail && (
-                            <span className="text-xs text-slate-400 bg-slate-800 px-2 py-0.5 rounded-full font-mono">
-                              {item._id.userEmail}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-indigo-400 font-semibold mt-1 whitespace-pre-wrap">
-                          Paper: {item._id.paper?.title || 'Unknown Paper'}
-                        </p>
-                        {item._id.paper?.subject && (
-                          <p className="text-[11px] text-slate-300">
-                            {item._id.paper.subject} • {item._id.paper.semester}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
-                      <span
-                        className={`text-xs font-bold px-3 py-1 rounded-full border flex items-center gap-1.5 ${
-                          item._id.action === 'download'
-                            ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                            : 'bg-blue-500/10 text-blue-400 border-blue-500/30'
-                        }`}
-                      >
-                        {item._id.action === 'download' ? <Download className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                        <span className="capitalize">{item._id.action}: {item.count} {item.count === 1 ? 'time' : 'times'}</span>
-                      </span>
-
-                      <span className="text-[11px] text-slate-300 font-mono">
-                        {item.lastTimestampIST || new Date(item.lastInteraction).toLocaleDateString()}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                        </td>
+                        <td className="py-3 px-4 text-center">
+                          <span className="inline-flex items-center gap-1 px-3 py-1 bg-emerald-500/10 text-emerald-400 rounded-full font-bold">
+                            <Download className="w-3.5 h-3.5" />
+                            {paper.downloadsCount || 0}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             )
           ) : (
-            /* Tab 3: Recent Activity Logs */
+            /* Tab 3: Real-Time Live Logs Stream */
             data.recentLogs.length === 0 ? (
               <div className="text-center py-12 text-slate-400">
                 <Clock className="w-10 h-10 mx-auto text-slate-600 mb-2" />
-                <p className="text-sm font-medium">No recent logs recorded yet.</p>
+                <p className="text-sm font-medium">No live activity logs recorded yet.</p>
               </div>
             ) : (
               <div className="space-y-2.5">
-                {data.recentLogs.map((log) => (
-                  <div
-                    key={log._id}
-                    className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3 text-xs"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`p-2 rounded-xl shrink-0 ${
-                          log.action === 'download'
-                            ? 'bg-emerald-500/20 text-emerald-400'
-                            : 'bg-blue-500/20 text-blue-400'
-                        }`}
-                      >
-                        {log.action === 'download' ? <Download className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                      </span>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-semibold text-slate-100 whitespace-pre-wrap">{log.userName}</span>
-                          {log.userEmail && <span className="text-slate-400 font-mono">({log.userEmail})</span>}
-                          <span
-                            className={`px-2 py-0.5 rounded-md font-bold uppercase text-[10px] ${
-                              log.action === 'download'
-                                ? 'bg-emerald-500/20 text-emerald-400'
-                                : 'bg-blue-500/20 text-blue-400'
-                            }`}
-                          >
-                            {log.action}ed
-                          </span>
-                        </div>
-                        <p className="text-slate-300 truncate mt-0.5">
-                          Paper: <span className="text-indigo-300 font-medium">{log.paper?.title || 'Exam Paper'}</span>
-                        </p>
-                      </div>
-                    </div>
+                {data.recentLogs.map((log) => {
+                  let badgeClass = 'bg-blue-500/20 text-blue-400 border-blue-500/30';
+                  let actionLabel = 'VIEWED';
+                  let ActionIcon = Eye;
 
-                    <span className="text-[11px] text-slate-400 font-mono shrink-0">
-                      {log.timestampIST || new Date(log.createdAt).toLocaleString()}
-                    </span>
-                  </div>
-                ))}
+                  if (log.action === 'download') {
+                    badgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+                    actionLabel = 'DOWNLOADED';
+                    ActionIcon = Download;
+                  } else if (log.action === 'bookmark_add') {
+                    badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+                    actionLabel = 'SAVED BOOKMARK';
+                    ActionIcon = Bookmark;
+                  } else if (log.action === 'bookmark_remove') {
+                    badgeClass = 'bg-rose-500/20 text-rose-400 border-rose-500/30';
+                    actionLabel = 'REMOVED BOOKMARK';
+                    ActionIcon = Bookmark;
+                  } else if (log.action === 'login') {
+                    badgeClass = 'bg-purple-500/20 text-purple-300 border-purple-500/30';
+                    actionLabel = 'LOGGED IN';
+                    ActionIcon = UserCheck;
+                  }
+
+                  return (
+                    <div
+                      key={log._id}
+                      className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex items-center justify-between gap-3 text-xs hover:border-slate-700 transition"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className={`p-2 rounded-xl shrink-0 border ${badgeClass}`}>
+                          <ActionIcon className="w-4 h-4" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-bold text-slate-100 whitespace-pre-wrap">{log.userName}</span>
+                            {log.userEmail && <span className="text-slate-400 font-mono text-[11px]">({log.userEmail})</span>}
+                            <span className={`px-2 py-0.5 rounded-md font-extrabold uppercase text-[9px] border ${badgeClass}`}>
+                              {actionLabel}
+                            </span>
+                          </div>
+                          {log.paper?.title && (
+                            <p className="text-slate-300 truncate mt-0.5">
+                              Paper: <span className="text-indigo-300 font-semibold">{log.paper.title}</span>
+                              {log.paper.subject && <span className="text-slate-400 text-[11px]"> ({log.paper.subject})</span>}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      <span className="text-[11px] text-slate-400 font-mono shrink-0">
+                        {log.timestampIST || new Date(log.createdAt).toLocaleString()}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             )
           )}

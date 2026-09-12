@@ -5,7 +5,7 @@ const paperActivitySchema = new mongoose.Schema(
     paper: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Paper',
-      required: true,
+      required: false,
     },
     user: {
       type: mongoose.Schema.Types.ObjectId,
@@ -22,7 +22,7 @@ const paperActivitySchema = new mongoose.Schema(
     },
     action: {
       type: String,
-      enum: ['view', 'download'],
+      enum: ['view', 'download', 'bookmark_add', 'bookmark_remove', 'login'],
       required: true,
     },
     ipAddress: {

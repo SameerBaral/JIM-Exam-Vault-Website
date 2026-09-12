@@ -350,37 +350,16 @@ const getPaperAnalytics = async (req, res) => {
       .sort({ createdAt: -1 })
       .limit(50);
 
-    // Group activity by user and paper
-    const rawSummary = await PaperActivity.aggregate([
-      {
-        $group: {
-          _id: {
-            user: '$user',
-            paper: '$paper',
-            userName: '$userName',
-            userEmail: '$userEmail',
-            action: '$action',
-          },
-          count: { $sum: 1 },
-          lastInteraction: { $max: '$createdAt' },
-          lastTimestampIST: { $last: '$timestampIST' },
-        },
-      },
-      {
-        $sort: { lastInteraction: -1 },
-      },
-    ]);
-
-    const userSummary = await Paper.populate(rawSummary, {
-      path: '_id.paper',
-      select: 'title subject semester',
-    });
+    // Paper wise summary across vault
+    const paperSummary = await Paper.find()
+      .select('title subject semester viewsCount downloadsCount createdAt')
+      .sort({ viewsCount: -1, downloadsCount: -1 });
 
     res.json({
       totalViews,
       totalDownloads,
       recentLogs,
-      userSummary,
+      paperSummary,
     });
   } catch (error) {
     console.error('Error fetching analytics:', error);
