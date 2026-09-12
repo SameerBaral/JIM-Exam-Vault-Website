@@ -82,7 +82,7 @@ const getPapers = async (req, res) => {
 
 // @desc    Download paper file directly from Cloudinary or local
 // @route   GET /api/papers/download/:id
-// @access  Private
+// @access  Public/Private
 const downloadPaper = async (req, res) => {
   try {
     const paper = await Paper.findById(req.params.id);
@@ -101,22 +101,90 @@ const downloadPaper = async (req, res) => {
       }
     }
 
-    // Fetch stream from Cloudinary and pipe to client
+    const isPdf = paper.fileUrl.toLowerCase().endsWith('.pdf');
+    const isCloudinaryImage = paper.fileUrl.includes('/image/upload/');
+    const ext = paper.fileUrl.substring(paper.fileUrl.lastIndexOf('.')) || '.pdf';
+    const downloadName = `${paper.title.replace(/[^a-zA-Z0-9_-]/g, '_')}${ext}`;
+
+    let fetchUrl = paper.fileUrl;
+    if (isCloudinaryImage && isPdf && paper.cloudinaryId) {
+      try {
+        fetchUrl = cloudinary.utils.private_download_url(paper.cloudinaryId, 'pdf', {
+          resource_type: 'image',
+          type: 'upload',
+        });
+      } catch (e) {
+        console.warn('Private download URL fallback:', e.message);
+      }
+    }
+
     const response = await axios({
-      url: paper.fileUrl,
+      url: fetchUrl,
       method: 'GET',
       responseType: 'stream',
     });
 
-    const ext = paper.fileUrl.substring(paper.fileUrl.lastIndexOf('.'));
-    const downloadName = `${paper.title.replace(/[^a-zA-Z0-9_-]/g, '_')}${ext}`;
-
     res.setHeader('Content-Disposition', `attachment; filename="${downloadName}"`);
-    res.setHeader('Content-Type', response.headers['content-type'] || 'application/octet-stream');
+    res.setHeader('Content-Type', response.headers['content-type'] || 'application/pdf');
     response.data.pipe(res);
   } catch (error) {
     console.error('Download error:', error);
     res.status(500).json({ message: error.message || 'Error downloading file' });
+  }
+};
+
+// @desc    View paper file inline (stream PDF directly to browser tab for preview)
+// @route   GET /api/papers/view/:id
+// @access  Public/Private
+const viewPaper = async (req, res) => {
+  try {
+    const paper = await Paper.findById(req.params.id);
+
+    if (!paper) {
+      return res.status(404).json({ message: 'Paper not found' });
+    }
+
+    const isImage = /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl);
+    const isPdf = paper.fileUrl.toLowerCase().endsWith('.pdf');
+    const isCloudinaryImage = paper.fileUrl.includes('/image/upload/');
+
+    // Local file handling
+    if (paper.fileUrl.includes('localhost') || paper.fileUrl.startsWith('http://127.0.0.1')) {
+      const filePath = path.join(__dirname, '../uploads', paper.cloudinaryId);
+      if (fs.existsSync(filePath)) {
+        res.setHeader('Content-Type', isImage ? 'image/jpeg' : 'application/pdf');
+        res.setHeader('Content-Disposition', 'inline');
+        return res.sendFile(filePath);
+      }
+    }
+
+    let fetchUrl = paper.fileUrl;
+    if (isCloudinaryImage && isPdf && paper.cloudinaryId) {
+      try {
+        fetchUrl = cloudinary.utils.private_download_url(paper.cloudinaryId, 'pdf', {
+          resource_type: 'image',
+          type: 'upload',
+        });
+      } catch (e) {
+        console.warn('Private view URL fallback:', e.message);
+      }
+    }
+
+    const response = await axios({
+      url: fetchUrl,
+      method: 'GET',
+      responseType: 'stream',
+    });
+
+    const ext = paper.fileUrl.substring(paper.fileUrl.lastIndexOf('.')) || '.pdf';
+    const filename = `${paper.title.replace(/[^a-zA-Z0-9_-]/g, '_')}${ext}`;
+
+    res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
+    res.setHeader('Content-Type', isImage ? (response.headers['content-type'] || 'image/jpeg') : 'application/pdf');
+    response.data.pipe(res);
+  } catch (error) {
+    console.error('View error:', error);
+    res.status(500).json({ message: error.message || 'Error viewing file' });
   }
 };
 
@@ -186,6 +254,7 @@ module.exports = {
   uploadPaper,
   getPapers,
   downloadPaper,
+  viewPaper,
   updatePaper,
   deletePaper,
 };

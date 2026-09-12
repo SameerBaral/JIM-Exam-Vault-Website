@@ -4,6 +4,7 @@ const {
   uploadPaper,
   getPapers,
   downloadPaper,
+  viewPaper,
   updatePaper,
   deletePaper,
 } = require('../controllers/paperController');
@@ -14,7 +15,8 @@ router.route('/')
   .post(protect, admin, upload.single('file'), uploadPaper)
   .get(protect, getPapers);
 
-router.get('/download/:id', protect, downloadPaper);
+router.get('/download/:id', downloadPaper);
+router.get('/view/:id', viewPaper);
 
 router.route('/:id')
   .put(protect, admin, updatePaper)
