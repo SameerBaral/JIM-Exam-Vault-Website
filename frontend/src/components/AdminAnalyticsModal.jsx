@@ -152,7 +152,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
               }`}
             >
               <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              <span>Paper Summary ({data.userSummary?.length || 0})</span>
+              <span>Paper Summary{data.paperSummary?.length ? ` (${data.paperSummary.length})` : ''}</span>
             </button>
 
             <button
