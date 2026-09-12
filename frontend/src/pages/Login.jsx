@@ -3,9 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { GoogleLogin } from '@react-oauth/google';
 import { AuthContext } from '../context/AuthContext';
-import { BookOpen, User, Lock, LogIn, Eye, EyeOff } from 'lucide-react';
+import { BookOpen, User, Lock, Eye, EyeOff, ShieldCheck, Sparkles } from 'lucide-react';
 
 const Login = () => {
+  const [showAdminLogin, setShowAdminLogin] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -14,7 +15,7 @@ const Login = () => {
   const { login, googleLogin } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
+  const handleAdminSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
 
@@ -60,97 +61,107 @@ const Login = () => {
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div className="w-full max-w-md glass-panel p-8 rounded-3xl shadow-2xl relative z-10 border border-slate-700/60">
-        <div className="text-center mb-8">
-          <div className="inline-flex p-3 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl shadow-xl shadow-blue-500/20 mb-3">
-            <BookOpen className="w-8 h-8 text-white" />
+      <div className="w-full max-w-md glass-panel p-8 rounded-3xl shadow-2xl relative z-10 border border-slate-700/60 text-center">
+        <Link to="/" className="inline-flex p-3.5 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl shadow-xl shadow-blue-500/20 mb-4 group hover:scale-105 transition-transform">
+          <BookOpen className="w-8 h-8 text-white" />
+        </Link>
+        <h2 className="text-2xl font-black text-white tracking-wide">JIM Exam Vault</h2>
+        <p className="text-sm text-slate-400 mt-1 mb-8">Official Student Resource Vault for Previous CT Papers</p>
+
+        {/* Primary Google Auth Section */}
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 mb-6 shadow-inner">
+          <div className="flex items-center justify-center gap-2 text-xs font-semibold text-blue-400 mb-4">
+            <Sparkles className="w-4 h-4 text-amber-400" />
+            <span>Instant Google Account Login</span>
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-wide">Welcome Back</h2>
-          <p className="text-sm text-slate-400 mt-1">Access Exam Papers & Resources</p>
+
+          <div className="flex justify-center w-full overflow-hidden rounded-2xl mb-3">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={handleGoogleError}
+              theme="filled_black"
+              shape="pill"
+              text="continue_with"
+              width="100%"
+            />
+          </div>
+
+          <p className="text-[11px] text-slate-400 mt-3 leading-relaxed">
+            🔒 Verified Google Authentication. No password required.
+          </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label htmlFor="username" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Username</label>
-            <div className="relative">
-              <User className="w-5 h-5 text-slate-400 absolute left-4 top-3.5" />
-              <input
-                type="text"
-                id="username"
-                name="username"
-                autoComplete="username"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Enter your username"
-                className="w-full bg-slate-900/80 border border-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 rounded-2xl py-3 pl-12 pr-4 text-slate-100 placeholder-slate-500 outline-none transition-all"
-              />
-            </div>
-          </div>
+        {/* Admin Login Toggle (Optional Collapsible) */}
+        <div className="pt-2">
+          {!showAdminLogin ? (
+            <button
+              onClick={() => setShowAdminLogin(true)}
+              className="text-xs text-slate-500 hover:text-slate-300 transition flex items-center justify-center gap-1.5 mx-auto font-medium"
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Admin Portal Login</span>
+            </button>
+          ) : (
+            <form onSubmit={handleAdminSubmit} className="space-y-4 pt-4 border-t border-slate-800/80 text-left animate-in fade-in duration-200">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1">
+                  <ShieldCheck className="w-4 h-4" /> Admin Credentials
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowAdminLogin(false)}
+                  className="text-xs text-slate-500 hover:text-slate-300"
+                >
+                  Close
+                </button>
+              </div>
 
-          <div>
-            <label htmlFor="password" className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Password</label>
-            <div className="relative">
-              <Lock className="w-5 h-5 text-slate-400 absolute left-4 top-3.5" />
-              <input
-                type={showPassword ? 'text' : 'password'}
-                id="password"
-                name="password"
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full bg-slate-900/80 border border-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 rounded-2xl py-3 pl-12 pr-12 text-slate-100 placeholder-slate-500 outline-none transition-all"
-              />
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Admin Username</label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <input
+                    type="text"
+                    required
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="admin"
+                    className="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 pl-10 pr-4 text-xs text-slate-100 placeholder-slate-500 outline-none focus:border-blue-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">Password</label>
+                <div className="relative">
+                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full bg-slate-900 border border-slate-700 rounded-xl py-2.5 pl-10 pr-10 text-xs text-slate-100 placeholder-slate-500 outline-none focus:border-blue-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-3 text-slate-400 hover:text-slate-200"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
+
               <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-3.5 text-slate-400 hover:text-slate-200 transition"
+                type="submit"
+                disabled={submitting}
+                className="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-2 transition"
               >
-                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                {submitting ? 'Authenticating...' : 'Sign In as Admin'}
               </button>
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full py-3.5 px-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:via-indigo-500 hover:to-violet-500 text-white font-bold text-base rounded-2xl shadow-xl shadow-indigo-600/30 hover:shadow-indigo-500/50 flex items-center justify-center gap-2 transition-all duration-200 transform active:scale-[0.98] disabled:opacity-50 cursor-pointer"
-          >
-            {submitting ? (
-              <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-            ) : (
-              <>
-                <LogIn className="w-5 h-5" />
-                <span>Sign In</span>
-              </>
-            )}
-          </button>
-        </form>
-
-        <div className="my-6 flex items-center gap-3">
-          <div className="h-px bg-slate-800 flex-1"></div>
-          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">OR</span>
-          <div className="h-px bg-slate-800 flex-1"></div>
-        </div>
-
-        <div className="flex justify-center w-full overflow-hidden rounded-2xl">
-          <GoogleLogin
-            onSuccess={handleGoogleSuccess}
-            onError={handleGoogleError}
-            theme="filled_black"
-            shape="pill"
-            text="signin_with"
-            width="100%"
-          />
-        </div>
-
-        <div className="mt-8 text-center text-sm text-slate-400">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-blue-400 font-medium hover:underline hover:text-blue-300">
-            Register Here
-          </Link>
+            </form>
+          )}
         </div>
       </div>
     </div>
