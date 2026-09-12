@@ -1,5 +1,6 @@
 const User = require('../models/User');
 const Paper = require('../models/Paper');
+const PaperActivity = require('../models/PaperActivity');
 const jwt = require('jsonwebtoken');
 const axios = require('axios');
 
@@ -25,6 +26,29 @@ const getISTString = () => {
       hour12: true,
     }) + ' (IST)'
   );
+};
+
+// Helper to record auth activities (login, bookmark add/remove) in PaperActivity collection
+const recordAuthActivity = async (req, paperId, action, targetUser) => {
+  try {
+    const timestampIST = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+    const userObj = targetUser || req.user;
+    const userName = userObj ? (userObj.name || userObj.username) : 'Guest Student';
+    const userEmail = userObj ? userObj.email : '';
+    const ipAddress = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '';
+
+    await PaperActivity.create({
+      paper: paperId || null,
+      user: userObj?._id || null,
+      userName,
+      userEmail,
+      action,
+      ipAddress,
+      timestampIST,
+    });
+  } catch (err) {
+    console.error('Error logging auth activity:', err.message);
+  }
 };
 
 // Helper to sanitize user's savedPapers array (removes deleted/orphaned paper ObjectIds from DB)
