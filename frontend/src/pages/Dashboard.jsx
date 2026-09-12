@@ -114,7 +114,7 @@ const Dashboard = () => {
   const handleToggleBookmark = async (paperId, e) => {
     e.stopPropagation();
     if (!user) {
-      toast.error('Please log in to save papers to your bookmarks!');
+      toast.error('Please sign in to save papers to your bookmarks!');
       return;
     }
     const currentlySaved = isPaperSaved(paperId);

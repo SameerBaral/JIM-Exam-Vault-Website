@@ -193,7 +193,7 @@ const Register = () => {
         <div className="mt-6 text-center text-sm text-slate-400">
           Already have an account?{' '}
           <Link to="/login" className="text-blue-400 font-medium hover:underline hover:text-blue-300">
-            Log In
+            Sign In
           </Link>
         </div>
       </div>

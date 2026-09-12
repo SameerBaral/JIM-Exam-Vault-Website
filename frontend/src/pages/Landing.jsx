@@ -62,7 +62,7 @@ const Landing = () => {
                 className="flex items-center gap-1.5 px-3.5 sm:px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl shadow-md transition transform active:scale-95 whitespace-nowrap"
               >
                 <LogIn className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                <span>Log In</span>
+                <span>Sign In</span>
               </Link>
             )}
           </div>
@@ -255,7 +255,7 @@ const Landing = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="glass-card p-6 rounded-3xl relative">
             <span className="text-4xl font-black text-blue-500/30 mb-4 block">01</span>
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Instant Google Login</h3>
+            <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Instant Google Sign-In</h3>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               Click "Continue with Google" for instant 1-click access with your account. No password needed.
             </p>

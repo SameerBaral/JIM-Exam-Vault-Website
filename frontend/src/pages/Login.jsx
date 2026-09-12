@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { GoogleLogin } from '@react-oauth/google';
 import { AuthContext } from '../context/AuthContext';
-import { BookOpen, GraduationCap, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { BookOpen, GraduationCap, ArrowLeft } from 'lucide-react';
 
 const Login = () => {
   const { googleLogin } = useContext(AuthContext);
@@ -45,10 +45,10 @@ const Login = () => {
         <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-inner">
           <div className="flex items-center justify-center gap-2 text-xs font-semibold text-blue-400 mb-4">
             <GraduationCap className="w-4 h-4 text-indigo-400" />
-            <span>Quick & Safe Student Sign-In</span>
+            <span>Quick Student Sign-In</span>
           </div>
 
-          <div className="flex justify-center w-full overflow-hidden rounded-2xl mb-4">
+          <div className="flex justify-center w-full overflow-hidden rounded-2xl">
             <GoogleLogin
               onSuccess={handleGoogleSuccess}
               onError={handleGoogleError}
@@ -57,11 +57,6 @@ const Login = () => {
               text="continue_with"
               width="100%"
             />
-          </div>
-
-          <div className="flex items-start justify-center gap-1.5 text-[11px] text-slate-400 mt-3 leading-relaxed text-left border-t border-slate-800/80 pt-3">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-            <span>Safe Google Sign-In. We never ask for your password or private data.</span>
           </div>
         </div>
 
