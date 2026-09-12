@@ -56,6 +56,13 @@ export const AuthProvider = ({ children }) => {
     return data;
   };
 
+  const googleLogin = async (credential) => {
+    const { data } = await API.post('/auth/google', { token: credential });
+    localStorage.setItem('user', JSON.stringify(data));
+    setUser(data);
+    return data;
+  };
+
   const logout = () => {
     localStorage.removeItem('user');
     setUser(null);
@@ -86,7 +93,7 @@ export const AuthProvider = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, login, register, logout, toggleBookmark, setSavedPapers, loading }}
+      value={{ user, login, register, googleLogin, logout, toggleBookmark, setSavedPapers, loading }}
     >
       {children}
     </AuthContext.Provider>

@@ -1,6 +1,7 @@
 const User = require('../models/User');
 const Paper = require('../models/Paper');
 const jwt = require('jsonwebtoken');
+const axios = require('axios');
 
 // Generate JWT
 const generateToken = (id) => {
@@ -218,10 +219,84 @@ const getBookmarks = async (req, res) => {
   }
 };
 
+// @desc    Google OAuth Login/Register
+// @route   POST /api/auth/google
+// @access  Public
+const googleAuth = async (req, res) => {
+  const { token } = req.body;
+
+  try {
+    if (!token) {
+      return res.status(400).json({ message: 'Google token is required' });
+    }
+
+    // Verify Google ID token via Google TokenInfo API
+    const googleRes = await axios.get(
+      `https://oauth2.googleapis.com/tokeninfo?id_token=${token}`
+    );
+
+    const { email, name, sub: googleId } = googleRes.data;
+
+    if (!email) {
+      return res.status(400).json({ message: 'Google authentication failed: Email missing' });
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+
+    // Check if user exists by googleId or email
+    let user = await User.findOne({
+      $or: [{ googleId }, { email: cleanEmail }],
+    });
+
+    if (user) {
+      // Update googleId if user existed by email before
+      if (!user.googleId) {
+        user.googleId = googleId;
+        await user.save();
+      }
+    } else {
+      // Create new user from Google credentials
+      const baseUsername = cleanEmail.split('@')[0].replace(/[^a-zA-Z0-9]/g, '');
+      let uniqueUsername = baseUsername;
+      let count = 1;
+
+      while (await User.findOne({ username: uniqueUsername })) {
+        uniqueUsername = `${baseUsername}${count}`;
+        count++;
+      }
+
+      user = await User.create({
+        name: name || baseUsername,
+        email: cleanEmail,
+        username: uniqueUsername,
+        googleId,
+        role: 'user',
+        savedPapers: [],
+      });
+    }
+
+    const validSavedPapers = await sanitizeSavedPapers(user);
+
+    res.json({
+      _id: user.id,
+      name: user.name,
+      email: user.email,
+      username: user.username,
+      role: user.role,
+      savedPapers: validSavedPapers,
+      token: generateToken(user._id),
+    });
+  } catch (error) {
+    console.error('Google Auth Error:', error.response?.data || error.message);
+    res.status(401).json({ message: 'Invalid or expired Google Token' });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
   getMe,
   toggleBookmark,
   getBookmarks,
+  googleAuth,
 };

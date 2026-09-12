@@ -1,6 +1,7 @@
 import { useState, useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import { GoogleLogin } from '@react-oauth/google';
 import { AuthContext } from '../context/AuthContext';
 import { BookOpen, User, Mail, Lock, UserPlus, Eye, EyeOff } from 'lucide-react';
 
@@ -14,7 +15,7 @@ const Register = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
-  const { register } = useContext(AuthContext);
+  const { register, googleLogin } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -40,6 +41,25 @@ const Register = () => {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    if (!credentialResponse.credential) {
+      toast.error('Google Sign In failed: No credential received');
+      return;
+    }
+    try {
+      const resData = await googleLogin(credentialResponse.credential);
+      toast.success(`Welcome, ${resData.name || 'User'}!`);
+      navigate('/dashboard');
+    } catch (err) {
+      console.error('Google Login Error:', err);
+      toast.error(err.response?.data?.message || 'Google Sign In failed');
+    }
+  };
+
+  const handleGoogleError = () => {
+    toast.error('Google Sign In failed or was closed');
   };
 
   return (
@@ -152,6 +172,23 @@ const Register = () => {
             )}
           </button>
         </form>
+
+        <div className="my-5 flex items-center gap-3">
+          <div className="h-px bg-slate-800 flex-1"></div>
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">OR</span>
+          <div className="h-px bg-slate-800 flex-1"></div>
+        </div>
+
+        <div className="flex justify-center w-full overflow-hidden rounded-2xl">
+          <GoogleLogin
+            onSuccess={handleGoogleSuccess}
+            onError={handleGoogleError}
+            theme="filled_black"
+            shape="pill"
+            text="signup_with"
+            width="100%"
+          />
+        </div>
 
         <div className="mt-6 text-center text-sm text-slate-400">
           Already have an account?{' '}
