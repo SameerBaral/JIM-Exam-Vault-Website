@@ -8,6 +8,18 @@ body {
   min-height: 100vh;
 }
 
+/* Form controls typography: fixes narrow space rendering so single spacebar presses look clear and spacious */
+input, textarea, select {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.025em;
+  word-spacing: 0.25em;
+}
+
+::placeholder {
+  letter-spacing: 0.02em;
+  word-spacing: 0.15em;
+}
+
 /* Glassmorphism utility classes */
 .glass-panel {
   background: rgba(30, 41, 59, 0.7);
