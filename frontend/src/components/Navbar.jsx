@@ -47,7 +47,7 @@ const Navbar = () => {
     const isUserAdmin = user?.role === 'admin';
     logout();
     toast.success(isUserAdmin ? 'Admin logged out successfully!' : 'User logged out successfully!');
-    navigate('/');
+    window.location.href = '/';
   };
 
   return (
