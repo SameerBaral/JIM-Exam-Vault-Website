@@ -4,13 +4,15 @@ import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
 import API from '../services/api';
 import AdminQueriesModal from './AdminQueriesModal';
+import AdminAnalyticsModal from './AdminAnalyticsModal';
 import ContactModal from './ContactModal';
-import { BookOpen, LogOut, User, ShieldCheck, Mail, HelpCircle, Menu, X } from 'lucide-react';
+import { BookOpen, LogOut, User, ShieldCheck, Mail, HelpCircle, Menu, X, BarChart3 } from 'lucide-react';
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
   const [isAdminInboxOpen, setIsAdminInboxOpen] = useState(false);
+  const [isAdminAnalyticsOpen, setIsAdminAnalyticsOpen] = useState(false);
   const [isQueryModalOpen, setIsQueryModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -79,18 +81,28 @@ const Navbar = () => {
                 )}
 
                 {user.role === 'admin' && (
-                  <button
-                    onClick={() => setIsAdminInboxOpen(true)}
-                    className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-sm font-semibold text-slate-200 hover:text-white transition relative"
-                  >
-                    <Mail className="w-4 h-4 text-blue-400 shrink-0" />
-                    <span>Student Inbox</span>
-                    {unreadCount > 0 && (
-                      <span className="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full animate-pulse">
-                        {unreadCount}
-                      </span>
-                    )}
-                  </button>
+                  <>
+                    <button
+                      onClick={() => setIsAdminAnalyticsOpen(true)}
+                      className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-purple-600/15 hover:bg-purple-600/25 border border-purple-500/30 text-sm font-semibold text-purple-300 hover:text-white transition shadow-sm"
+                    >
+                      <BarChart3 className="w-4 h-4 text-purple-400 shrink-0" />
+                      <span>Activity Analytics</span>
+                    </button>
+
+                    <button
+                      onClick={() => setIsAdminInboxOpen(true)}
+                      className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700/80 border border-slate-700 text-sm font-semibold text-slate-200 hover:text-white transition relative"
+                    >
+                      <Mail className="w-4 h-4 text-blue-400 shrink-0" />
+                      <span>Student Inbox</span>
+                      {unreadCount > 0 && (
+                        <span className="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full animate-pulse">
+                          {unreadCount}
+                        </span>
+                      )}
+                    </button>
+                  </>
                 )}
 
                 <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700/80">
@@ -154,21 +166,34 @@ const Navbar = () => {
               )}
 
               {user.role === 'admin' && (
-                <button
-                  onClick={() => {
-                    setIsAdminInboxOpen(true);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold text-slate-200 transition relative"
-                >
-                  <Mail className="w-4 h-4 text-blue-400" />
-                  <span>Student Inbox</span>
-                  {unreadCount > 0 && (
-                    <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full animate-pulse ml-1">
-                      {unreadCount} new
-                    </span>
-                  )}
-                </button>
+                <>
+                  <button
+                    onClick={() => {
+                      setIsAdminAnalyticsOpen(true);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-purple-600/15 border border-purple-500/30 text-sm font-semibold text-purple-300 transition"
+                  >
+                    <BarChart3 className="w-4 h-4 text-purple-400" />
+                    <span>Activity Analytics</span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      setIsAdminInboxOpen(true);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold text-slate-200 transition relative"
+                  >
+                    <Mail className="w-4 h-4 text-blue-400" />
+                    <span>Student Inbox</span>
+                    {unreadCount > 0 && (
+                      <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full animate-pulse ml-1">
+                        {unreadCount} new
+                      </span>
+                    )}
+                  </button>
+                </>
               )}
 
               <button
@@ -196,6 +221,12 @@ const Navbar = () => {
           setIsAdminInboxOpen(false);
           fetchUnreadQueries();
         }}
+      />
+
+      {/* Admin Activity Analytics Modal */}
+      <AdminAnalyticsModal
+        isOpen={isAdminAnalyticsOpen}
+        onClose={() => setIsAdminAnalyticsOpen(false)}
       />
     </>
   );

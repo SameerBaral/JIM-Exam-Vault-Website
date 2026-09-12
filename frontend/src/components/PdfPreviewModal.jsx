@@ -10,8 +10,10 @@ const PdfPreviewModal = ({ paper, onClose }) => {
 
   const isImageFile = /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl);
 
-  // Stream URL via backend proxy so Chrome PDF viewer opens native multi-page PDF directly
-  const viewUrl = paper._id ? `/api/papers/view/${paper._id}` : paper.fileUrl;
+  const token = localStorage.getItem('token');
+  const viewUrl = paper._id
+    ? `/api/papers/view/${paper._id}${token ? `?token=${encodeURIComponent(token)}` : ''}`
+    : paper.fileUrl;
 
   const handleZoomIn = () => setZoom((prev) => Math.min(prev + 25, 250));
   const handleZoomOut = () => setZoom((prev) => Math.max(prev - 25, 50));

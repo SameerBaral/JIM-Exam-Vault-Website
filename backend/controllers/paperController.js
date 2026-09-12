@@ -1,9 +1,35 @@
 const Paper = require('../models/Paper');
 const User = require('../models/User');
+const PaperActivity = require('../models/PaperActivity');
 const { cloudinary } = require('../config/cloudinary');
 const axios = require('axios');
 const path = require('path');
 const fs = require('fs');
+
+// Helper to record view/download paper activities in MongoDB
+const recordActivity = async (paperId, req, action) => {
+  try {
+    const timestampIST = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+    const userName = req.user ? (req.user.name || req.user.username) : 'Guest Student';
+    const userEmail = req.user ? req.user.email : '';
+    const ipAddress = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '';
+
+    await PaperActivity.create({
+      paper: paperId,
+      user: req.user?._id || null,
+      userName,
+      userEmail,
+      action,
+      ipAddress,
+      timestampIST,
+    });
+
+    const updateField = action === 'download' ? { downloadsCount: 1 } : { viewsCount: 1 };
+    await Paper.findByIdAndUpdate(paperId, { $inc: updateField });
+  } catch (err) {
+    console.error(`Error logging ${action} activity:`, err.message);
+  }
+};
 
 // @desc    Upload a new question paper to Cloudinary
 // @route   POST /api/papers
@@ -144,6 +170,9 @@ const downloadPaper = async (req, res) => {
       return res.status(404).json({ message: 'Paper not found' });
     }
 
+    // Log download activity in background
+    recordActivity(paper._id, req, 'download');
+
     // Check if local file
     if (paper.fileUrl.includes('localhost') || paper.fileUrl.startsWith('http://127.0.0.1')) {
       const filePath = path.join(__dirname, '../uploads', paper.cloudinaryId);
@@ -196,6 +225,9 @@ const viewPaper = async (req, res) => {
     if (!paper) {
       return res.status(404).json({ message: 'Paper not found' });
     }
+
+    // Log view activity in background
+    recordActivity(paper._id, req, 'view');
 
     const isImage = /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl);
     const isPdf = paper.fileUrl.toLowerCase().endsWith('.pdf');
@@ -303,6 +335,68 @@ const deletePaper = async (req, res) => {
   }
 };
 
+// @desc    Get paper activity analytics & per-user breakdown
+// @route   GET /api/papers/analytics
+// @access  Private/Admin
+const getPaperAnalytics = async (req, res) => {
+  try {
+    const totalViews = await PaperActivity.countDocuments({ action: 'view' });
+    const totalDownloads = await PaperActivity.countDocuments({ action: 'download' });
+
+    // Recent activity log (latest 50)
+    const recentLogs = await PaperActivity.find()
+      .populate('paper', 'title subject semester')
+      .populate('user', 'name email username role')
+      .sort({ createdAt: -1 })
+      .limit(50);
+
+    // Group activity by user and paper
+    const userSummary = await PaperActivity.aggregate([
+      {
+        $group: {
+          _id: {
+            user: '$user',
+            paper: '$paper',
+            userName: '$userName',
+            userEmail: '$userEmail',
+            action: '$action',
+          },
+          count: { $sum: 1 },
+          lastInteraction: { $max: '$createdAt' },
+          lastTimestampIST: { $last: '$timestampIST' },
+        },
+      },
+      {
+        $lookup: {
+          from: 'papers',
+          localField: '_id.paper',
+          foreignField: '_id',
+          as: 'paperDetails',
+        },
+      },
+      {
+        $unwind: {
+          path: '$paperDetails',
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+      {
+        $sort: { lastInteraction: -1 },
+      },
+    ]);
+
+    res.json({
+      totalViews,
+      totalDownloads,
+      recentLogs,
+      userSummary,
+    });
+  } catch (error) {
+    console.error('Error fetching analytics:', error);
+    res.status(500).json({ message: error.message || 'Error fetching analytics' });
+  }
+};
+
 module.exports = {
   uploadPaper,
   getPapers,
@@ -311,4 +405,5 @@ module.exports = {
   viewPaper,
   updatePaper,
   deletePaper,
+  getPaperAnalytics,
 };

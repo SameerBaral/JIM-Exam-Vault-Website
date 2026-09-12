@@ -38,6 +38,14 @@ const paperSchema = new mongoose.Schema(
       type: Number,
       default: 1,
     },
+    viewsCount: {
+      type: Number,
+      default: 0,
+    },
+    downloadsCount: {
+      type: Number,
+      default: 0,
+    },
   },
   {
     timestamps: true,

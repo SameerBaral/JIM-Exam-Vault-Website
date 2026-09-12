@@ -8,8 +8,9 @@ const {
   viewPaper,
   updatePaper,
   deletePaper,
+  getPaperAnalytics,
 } = require('../controllers/paperController');
-const { protect, admin } = require('../middlewares/authMiddleware');
+const { protect, optionalProtect, admin } = require('../middlewares/authMiddleware');
 const { upload } = require('../config/cloudinary');
 
 router.route('/')
@@ -17,8 +18,9 @@ router.route('/')
   .get(protect, getPapers);
 
 router.get('/info/:id', getPaperInfo);
-router.get('/download/:id', downloadPaper);
-router.get('/view/:id', viewPaper);
+router.get('/download/:id', optionalProtect, downloadPaper);
+router.get('/view/:id', optionalProtect, viewPaper);
+router.get('/analytics', protect, admin, getPaperAnalytics);
 
 router.route('/:id')
   .put(protect, admin, updatePaper)

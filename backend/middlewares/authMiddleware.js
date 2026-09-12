@@ -35,6 +35,30 @@ const protect = async (req, res, next) => {
   }
 };
 
+const optionalProtect = async (req, res, next) => {
+  let token;
+
+  if (
+    req.headers.authorization &&
+    req.headers.authorization.startsWith('Bearer')
+  ) {
+    token = req.headers.authorization.split(' ')[1];
+  } else if (req.query && req.query.token) {
+    token = req.query.token;
+  }
+
+  if (token) {
+    try {
+      const secret = process.env.JWT_SECRET || 'fallback_secret_key_12345';
+      const decoded = jwt.verify(token, secret);
+      req.user = await User.findById(decoded.id).select('-password');
+    } catch (error) {
+      console.warn('Optional auth token check:', error.message);
+    }
+  }
+  next();
+};
+
 const admin = (req, res, next) => {
   if (req.user && req.user.role === 'admin') {
     next();
@@ -43,4 +67,4 @@ const admin = (req, res, next) => {
   }
 };
 
-module.exports = { protect, admin };
+module.exports = { protect, optionalProtect, admin };
