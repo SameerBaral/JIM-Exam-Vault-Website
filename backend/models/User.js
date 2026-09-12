@@ -38,6 +38,10 @@ const userSchema = new mongoose.Schema(
         ref: 'Paper',
       },
     ],
+    lastLoginAt: {
+      type: Date,
+      default: Date.now,
+    },
   },
   {
     timestamps: true,

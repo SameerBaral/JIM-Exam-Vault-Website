@@ -104,6 +104,8 @@ const loginUser = async (req, res) => {
     });
 
     if (user && (await user.matchPassword(password))) {
+      user.lastLoginAt = new Date();
+      await user.save();
       const validSavedPapers = await sanitizeSavedPapers(user);
       res.json({
         _id: user.id,
@@ -249,11 +251,12 @@ const googleAuth = async (req, res) => {
     });
 
     if (user) {
+      user.lastLoginAt = new Date();
       // Update googleId if user existed by email before
       if (!user.googleId) {
         user.googleId = googleId;
-        await user.save();
       }
+      await user.save();
     } else {
       // Create new user from Google credentials
       const baseUsername = cleanEmail.split('@')[0].replace(/[^a-zA-Z0-9]/g, '');
