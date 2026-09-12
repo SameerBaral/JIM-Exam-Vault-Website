@@ -3,6 +3,7 @@ const router = express.Router();
 const {
   uploadPaper,
   getPapers,
+  getPaperInfo,
   downloadPaper,
   viewPaper,
   updatePaper,
@@ -15,6 +16,7 @@ router.route('/')
   .post(protect, admin, upload.single('file'), uploadPaper)
   .get(protect, getPapers);
 
+router.get('/info/:id', getPaperInfo);
 router.get('/download/:id', downloadPaper);
 router.get('/view/:id', viewPaper);
 

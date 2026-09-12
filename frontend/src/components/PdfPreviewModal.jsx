@@ -1,18 +1,39 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import API from '../services/api';
-import { X, Download, ZoomIn, ZoomOut, RotateCcw, FileText, Image as ImageIcon, ExternalLink } from 'lucide-react';
+import { X, Download, ZoomIn, ZoomOut, RotateCcw, FileText, Image as ImageIcon, ExternalLink, Layers, Eye } from 'lucide-react';
 
 const PdfPreviewModal = ({ paper, onClose }) => {
   const [zoom, setZoom] = useState(100);
   const [downloading, setDownloading] = useState(false);
-  const [totalPages] = useState(33); // Multi-page scroll rendering support
+  const [totalPages, setTotalPages] = useState(paper?.pageCount || 1);
+  const [viewType, setViewType] = useState('images'); // 'images' or 'pdf'
+
+  useEffect(() => {
+    let isMounted = true;
+    if (paper && paper._id) {
+      if (paper.pageCount && paper.pageCount > 1) {
+        setTotalPages(paper.pageCount);
+      } else {
+        API.get(`/papers/info/${paper._id}`)
+          .then(({ data }) => {
+            if (isMounted && data && data.pageCount) {
+              setTotalPages(data.pageCount);
+            }
+          })
+          .catch((err) => console.warn('Error fetching paper info:', err));
+      }
+    }
+    return () => {
+      isMounted = false;
+    };
+  }, [paper]);
 
   if (!paper) return null;
 
   const isImageFile = /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl);
   const isCloudinaryImagePdf = paper.fileUrl.includes('/image/upload/') && paper.fileUrl.toLowerCase().endsWith('.pdf');
 
-  // Stream URL via backend proxy so Chrome PDF viewer opens native 33-page PDF without 401 error
+  // Stream URL via backend proxy so Chrome PDF viewer opens native multi-page PDF without 401 error
   const viewUrl = paper._id ? `/api/papers/view/${paper._id}` : paper.fileUrl;
 
   const handleZoomIn = () => setZoom((prev) => Math.min(prev + 25, 250));
@@ -54,7 +75,8 @@ const PdfPreviewModal = ({ paper, onClose }) => {
     return paper.fileUrl;
   };
 
-  const pagesList = Array.from({ length: isCloudinaryImagePdf ? totalPages : 1 }, (_, i) => i + 1);
+  const effectiveTotalPages = isImageFile ? 1 : totalPages;
+  const pagesList = Array.from({ length: effectiveTotalPages }, (_, i) => i + 1);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-1 sm:p-4 bg-slate-950/90 backdrop-blur-md animate-fade-in">
@@ -70,7 +92,9 @@ const PdfPreviewModal = ({ paper, onClose }) => {
                 <h3 className="font-bold text-sm sm:text-lg text-white truncate">{paper.title}</h3>
                 <p className="text-[11px] sm:text-xs text-slate-300 truncate">
                   <span className="text-blue-400 font-semibold">{paper.subject}</span> • {paper.semester}
-                  {isCloudinaryImagePdf && <span className="ml-2 text-amber-400 font-medium">({totalPages} Pages)</span>}
+                  {!isImageFile && (
+                    <span className="ml-2 text-amber-400 font-medium">({effectiveTotalPages} {effectiveTotalPages === 1 ? 'Page' : 'Pages'})</span>
+                  )}
                 </p>
               </div>
             </div>
@@ -84,31 +108,58 @@ const PdfPreviewModal = ({ paper, onClose }) => {
           </div>
 
           {/* Controls Bar */}
-          <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-800">
-            <div className="flex items-center bg-slate-800 border border-slate-700 rounded-xl p-1 text-slate-300">
-              <button
-                onClick={handleZoomOut}
-                title="Zoom Out"
-                className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition"
-              >
-                <ZoomOut className="w-4 h-4" />
-              </button>
-              <span className="text-xs font-mono px-2 text-slate-400">{zoom}%</span>
-              <button
-                onClick={handleZoomIn}
-                title="Zoom In"
-                className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition"
-              >
-                <ZoomIn className="w-4 h-4" />
-              </button>
-              <button
-                onClick={handleResetZoom}
-                title="Reset Size"
-                className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition border-l border-slate-700 ml-1"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-              </button>
-            </div>
+          <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-800">
+            {/* View Mode Selector for PDFs */}
+            {!isImageFile && (
+              <div className="flex items-center bg-slate-950 p-1 border border-slate-800 rounded-xl text-xs">
+                <button
+                  onClick={() => setViewType('images')}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-medium transition ${
+                    viewType === 'images' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>Scroll Pages</span>
+                </button>
+                <button
+                  onClick={() => setViewType('pdf')}
+                  className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-medium transition ${
+                    viewType === 'pdf' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>Native PDF</span>
+                </button>
+              </div>
+            )}
+
+            {/* Zoom Controls */}
+            {viewType === 'images' && (
+              <div className="flex items-center bg-slate-800 border border-slate-700 rounded-xl p-1 text-slate-300">
+                <button
+                  onClick={handleZoomOut}
+                  title="Zoom Out"
+                  className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition"
+                >
+                  <ZoomOut className="w-4 h-4" />
+                </button>
+                <span className="text-xs font-mono px-2 text-slate-400">{zoom}%</span>
+                <button
+                  onClick={handleZoomIn}
+                  title="Zoom In"
+                  className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition"
+                >
+                  <ZoomIn className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={handleResetZoom}
+                  title="Reset Size"
+                  className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition border-l border-slate-700 ml-1"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
 
             <a
               href={viewUrl}
@@ -157,7 +208,14 @@ const PdfPreviewModal = ({ paper, onClose }) => {
                 className="max-w-4xl w-full h-auto object-contain rounded-2xl shadow-2xl transition-transform duration-200 border border-slate-800"
               />
             </div>
-          ) : isCloudinaryImagePdf ? (
+          ) : viewType === 'pdf' ? (
+            <iframe
+              src={viewUrl}
+              title={paper.title}
+              className="w-full h-full min-h-[75vh] border-none rounded-xl bg-white shadow-2xl"
+              allowFullScreen
+            />
+          ) : (
             <div className="w-full max-w-4xl mx-auto space-y-6">
               {pagesList.map((pgNum) => (
                 <div
@@ -165,7 +223,7 @@ const PdfPreviewModal = ({ paper, onClose }) => {
                   className="flex flex-col items-center bg-slate-900/90 border border-slate-800 p-2 sm:p-4 rounded-2xl shadow-2xl relative"
                 >
                   <div className="w-full flex items-center justify-between px-3 py-1.5 mb-2 text-xs font-semibold text-slate-400 bg-slate-950/60 rounded-xl border border-slate-800/80">
-                    <span>Page {pgNum} of {totalPages}</span>
+                    <span>Page {pgNum} of {effectiveTotalPages}</span>
                     <span className="text-blue-400 truncate max-w-[200px] sm:max-w-md">{paper.title}</span>
                   </div>
                   <div className="w-full overflow-hidden flex justify-center">
@@ -183,13 +241,6 @@ const PdfPreviewModal = ({ paper, onClose }) => {
                 </div>
               ))}
             </div>
-          ) : (
-            <iframe
-              src={viewUrl}
-              title={paper.title}
-              className="w-full h-full min-h-[75vh] border-none rounded-xl bg-white shadow-2xl"
-              allowFullScreen
-            />
           )}
         </div>
       </div>

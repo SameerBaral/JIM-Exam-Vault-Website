@@ -34,6 +34,10 @@ const paperSchema = new mongoose.Schema(
       ref: 'User',
       required: true,
     },
+    pageCount: {
+      type: Number,
+      default: 1,
+    },
   },
   {
     timestamps: true,

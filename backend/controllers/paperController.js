@@ -20,6 +20,20 @@ const uploadPaper = async (req, res) => {
       return res.status(400).json({ message: 'Please fill all required fields' });
     }
 
+    let pageCount = 1;
+    const isPdf = req.file.mimetype === 'application/pdf' || req.file.originalname.toLowerCase().endsWith('.pdf');
+
+    if (isPdf && req.file.filename) {
+      try {
+        const info = await cloudinary.api.resource(req.file.filename, { pages: true });
+        if (info && info.pages) {
+          pageCount = info.pages;
+        }
+      } catch (cloudErr) {
+        console.warn('Could not auto-fetch page count from Cloudinary:', cloudErr.message);
+      }
+    }
+
     const paper = await Paper.create({
       title,
       subject,
@@ -28,12 +42,51 @@ const uploadPaper = async (req, res) => {
       cloudinaryId: req.file.filename, // Cloudinary public_id
       category: categoryId,
       uploadedBy: req.user._id,
+      pageCount,
     });
 
     res.status(201).json(paper);
   } catch (error) {
     console.error('Error uploading paper to Cloudinary:', error);
     res.status(500).json({ message: error.message || 'Server error uploading paper' });
+  }
+};
+
+// @desc    Get paper page count and details dynamically
+// @route   GET /api/papers/info/:id
+// @access  Public/Private
+const getPaperInfo = async (req, res) => {
+  try {
+    const paper = await Paper.findById(req.params.id);
+
+    if (!paper) {
+      return res.status(404).json({ message: 'Paper not found' });
+    }
+
+    const isPdf = paper.fileUrl.toLowerCase().endsWith('.pdf');
+    if (!isPdf) {
+      return res.json({ ...paper.toObject(), pageCount: 1 });
+    }
+
+    if (paper.pageCount && paper.pageCount > 1) {
+      return res.json(paper);
+    }
+
+    if (paper.cloudinaryId) {
+      try {
+        const info = await cloudinary.api.resource(paper.cloudinaryId, { pages: true, resource_type: 'image' });
+        if (info && info.pages) {
+          paper.pageCount = info.pages;
+          await paper.save();
+        }
+      } catch (cloudErr) {
+        console.warn('Dynamic page count fetch error:', cloudErr.message);
+      }
+    }
+
+    res.json(paper);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
   }
 };
 
@@ -253,6 +306,7 @@ const deletePaper = async (req, res) => {
 module.exports = {
   uploadPaper,
   getPapers,
+  getPaperInfo,
   downloadPaper,
   viewPaper,
   updatePaper,
