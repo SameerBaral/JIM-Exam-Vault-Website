@@ -11,6 +11,22 @@ const generateToken = (id) => {
   });
 };
 
+// Helper to format Indian Standard Time (IST) string
+const getISTString = () => {
+  return (
+    new Date().toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true,
+    }) + ' (IST)'
+  );
+};
+
 // Helper to sanitize user's savedPapers array (removes deleted/orphaned paper ObjectIds from DB)
 const sanitizeSavedPapers = async (user) => {
   if (!user || !user.savedPapers || !Array.isArray(user.savedPapers) || user.savedPapers.length === 0) {
@@ -56,11 +72,14 @@ const registerUser = async (req, res) => {
     }
 
     // Create user
+    const nowIST = getISTString();
     const user = await User.create({
       name: name.trim(),
       email: cleanEmail,
       username: cleanUsername,
       password,
+      createdAtIST: nowIST,
+      lastLoginIST: nowIST,
     });
 
     if (user) {
@@ -105,6 +124,7 @@ const loginUser = async (req, res) => {
 
     if (user && (await user.matchPassword(password))) {
       user.lastLoginAt = new Date();
+      user.lastLoginIST = getISTString();
       await user.save();
       const validSavedPapers = await sanitizeSavedPapers(user);
       res.json({
@@ -250,8 +270,11 @@ const googleAuth = async (req, res) => {
       $or: [{ googleId }, { email: cleanEmail }],
     });
 
+    const nowIST = getISTString();
+
     if (user) {
       user.lastLoginAt = new Date();
+      user.lastLoginIST = nowIST;
       // Update googleId if user existed by email before
       if (!user.googleId) {
         user.googleId = googleId;
@@ -275,6 +298,8 @@ const googleAuth = async (req, res) => {
         googleId,
         role: 'user',
         savedPapers: [],
+        createdAtIST: nowIST,
+        lastLoginIST: nowIST,
       });
     }
 

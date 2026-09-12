@@ -42,6 +42,14 @@ const userSchema = new mongoose.Schema(
       type: Date,
       default: Date.now,
     },
+    lastLoginIST: {
+      type: String,
+      default: '',
+    },
+    createdAtIST: {
+      type: String,
+      default: '',
+    },
   },
   {
     timestamps: true,
