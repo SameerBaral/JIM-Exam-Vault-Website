@@ -45,7 +45,7 @@ const Navbar = () => {
 
   const handleLogout = () => {
     const isUserAdmin = user?.role === 'admin';
-    logout();
+    localStorage.removeItem('user');
     toast.success(isUserAdmin ? 'Admin logged out successfully!' : 'User logged out successfully!');
     window.location.href = '/';
   };
