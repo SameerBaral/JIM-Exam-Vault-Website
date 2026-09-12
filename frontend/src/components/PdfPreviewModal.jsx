@@ -8,7 +8,13 @@ const PdfPreviewModal = ({ paper, onClose }) => {
 
   if (!paper) return null;
 
-  const isImage = /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl);
+  const isImageFile = /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl);
+  const isCloudinaryImagePdf = paper.fileUrl.includes('/image/upload/') && paper.fileUrl.toLowerCase().endsWith('.pdf');
+  const displayAsImage = isImageFile || isCloudinaryImagePdf;
+  const imagePreviewUrl = isCloudinaryImagePdf
+    ? paper.fileUrl.replace(/\.pdf$/i, '.jpg')
+    : paper.fileUrl;
+
   const googleDocsViewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(paper.fileUrl)}&embedded=true`;
 
   const handleZoomIn = () => setZoom((prev) => Math.min(prev + 25, 250));
@@ -50,7 +56,7 @@ const PdfPreviewModal = ({ paper, onClose }) => {
           <div className="flex items-center justify-between gap-3 min-w-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="p-2 sm:p-2.5 bg-blue-600/20 text-blue-400 rounded-xl border border-blue-500/30 shrink-0">
-                {isImage ? <ImageIcon className="w-4 h-4 sm:w-5 sm:h-5" /> : <FileText className="w-4 h-4 sm:w-5 sm:h-5" />}
+                {displayAsImage ? <ImageIcon className="w-4 h-4 sm:w-5 sm:h-5" /> : <FileText className="w-4 h-4 sm:w-5 sm:h-5" />}
               </div>
               <div className="min-w-0">
                 <h3 className="font-bold text-sm sm:text-lg text-white truncate">{paper.title}</h3>
@@ -70,7 +76,7 @@ const PdfPreviewModal = ({ paper, onClose }) => {
 
           {/* Controls Bar */}
           <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-800">
-            {isImage && (
+            {displayAsImage && (
               <div className="flex items-center bg-slate-800 border border-slate-700 rounded-xl p-1 text-slate-300">
                 <button
                   onClick={handleZoomOut}
@@ -105,7 +111,7 @@ const PdfPreviewModal = ({ paper, onClose }) => {
               title="Open document directly in new tab"
             >
               <ExternalLink className="w-4 h-4 text-blue-400" />
-              <span className="hidden sm:inline">Open in Tab</span>
+              <span className="hidden sm:inline">Open File</span>
             </a>
 
             <button
@@ -132,10 +138,10 @@ const PdfPreviewModal = ({ paper, onClose }) => {
 
         {/* Preview Container */}
         <div className="flex-1 bg-slate-950/90 relative overflow-auto p-2 sm:p-4 flex items-center justify-center">
-          {isImage ? (
+          {displayAsImage ? (
             <div className="w-full h-full flex items-center justify-center overflow-auto">
               <img
-                src={paper.fileUrl}
+                src={imagePreviewUrl}
                 alt={paper.title}
                 style={{
                   transform: `scale(${zoom / 100})`,
