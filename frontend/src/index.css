@@ -8,17 +8,18 @@ body {
   min-height: 100vh;
 }
 
-/* Fix form controls typography: preserves exact user-typed spaces 1-to-1 without collapsing */
+/* Fix form controls typography: eliminates narrow font space bug and guarantees wide, clear space on every single spacebar press */
 input, textarea, select {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  white-space: pre-wrap;
-  letter-spacing: normal;
-  word-spacing: normal;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  white-space: pre-wrap !important;
+  letter-spacing: 0.03em !important;
+  word-spacing: 0.35em !important;
 }
 
 ::placeholder {
-  letter-spacing: normal;
-  word-spacing: normal;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  letter-spacing: 0.02em !important;
+  word-spacing: 0.25em !important;
 }
 
 /* Preserve multiple contiguous spaces in titles, descriptions, breadcrumbs & card titles */
