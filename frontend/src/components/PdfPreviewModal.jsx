@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import API from '../services/api';
-import { X, Download, ZoomIn, ZoomOut, RotateCcw, FileText, Image as ImageIcon } from 'lucide-react';
+import { X, Download, ZoomIn, ZoomOut, RotateCcw, FileText, Image as ImageIcon, ExternalLink } from 'lucide-react';
 
 const PdfPreviewModal = ({ paper, onClose }) => {
   const [zoom, setZoom] = useState(100);
@@ -9,6 +9,7 @@ const PdfPreviewModal = ({ paper, onClose }) => {
   if (!paper) return null;
 
   const isImage = /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl);
+  const googleDocsViewerUrl = `https://docs.google.com/gview?url=${encodeURIComponent(paper.fileUrl)}&embedded=true`;
 
   const handleZoomIn = () => setZoom((prev) => Math.min(prev + 25, 250));
   const handleZoomOut = () => setZoom((prev) => Math.max(prev - 25, 50));
@@ -96,6 +97,17 @@ const PdfPreviewModal = ({ paper, onClose }) => {
               </div>
             )}
 
+            <a
+              href={paper.fileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold rounded-xl border border-slate-700 transition"
+              title="Open document directly in new tab"
+            >
+              <ExternalLink className="w-4 h-4 text-blue-400" />
+              <span className="hidden sm:inline">Open in Tab</span>
+            </a>
+
             <button
               onClick={handleDownload}
               disabled={downloading}
@@ -119,7 +131,7 @@ const PdfPreviewModal = ({ paper, onClose }) => {
         </div>
 
         {/* Preview Container */}
-        <div className="flex-1 bg-slate-950/90 relative overflow-auto p-4 flex items-center justify-center">
+        <div className="flex-1 bg-slate-950/90 relative overflow-auto p-2 sm:p-4 flex items-center justify-center">
           {isImage ? (
             <div className="w-full h-full flex items-center justify-center overflow-auto">
               <img
@@ -134,9 +146,10 @@ const PdfPreviewModal = ({ paper, onClose }) => {
             </div>
           ) : (
             <iframe
-              src={`${paper.fileUrl}#toolbar=1&navpanes=0`}
+              src={googleDocsViewerUrl}
               title={paper.title}
-              className="w-full h-full border-none rounded-xl bg-white"
+              className="w-full h-full border-none rounded-xl bg-white shadow-2xl"
+              allowFullScreen
             />
           )}
         </div>
