@@ -8,16 +8,26 @@ body {
   min-height: 100vh;
 }
 
-/* Form controls typography: fixes narrow space rendering so single spacebar presses look clear and spacious */
+/* Fix form controls typography: preserves exact user-typed spaces 1-to-1 without collapsing */
 input, textarea, select {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  letter-spacing: 0.025em;
-  word-spacing: 0.25em;
+  white-space: pre-wrap;
+  letter-spacing: normal;
+  word-spacing: normal;
 }
 
 ::placeholder {
-  letter-spacing: 0.02em;
-  word-spacing: 0.15em;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+/* Preserve multiple contiguous spaces in titles, descriptions, breadcrumbs & card titles */
+h1, h2, h3, h4, h5, h6,
+.glass-card p,
+.glass-panel p,
+.glass-card h3,
+.glass-card h4 {
+  white-space: pre-wrap;
 }
 
 /* Glassmorphism utility classes */

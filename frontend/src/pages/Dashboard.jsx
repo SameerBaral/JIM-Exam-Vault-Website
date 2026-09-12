@@ -406,7 +406,7 @@ const Dashboard = () => {
                   <ChevronRight className="w-4 h-4 text-slate-600" />
                   <button
                     onClick={() => handleBreadcrumbClick(index)}
-                    className={`font-medium transition ${
+                    className={`font-medium transition whitespace-pre-wrap ${
                       index === breadcrumbs.length - 1
                         ? 'text-blue-400 font-semibold'
                         : 'text-slate-400 hover:text-blue-400'
@@ -472,13 +472,13 @@ const Dashboard = () => {
                         </div>
                         <div className="min-w-0 flex-1 pr-4">
                           <h3
-                            className="font-bold text-slate-100 group-hover:text-blue-400 transition text-base sm:text-lg leading-snug break-words"
+                            className="font-bold text-slate-100 group-hover:text-blue-400 transition text-base sm:text-lg leading-snug break-words whitespace-pre-wrap"
                           >
                             {cat.name}
                           </h3>
                           {cat.description && (
                             <p
-                              className="text-sm text-slate-300 mt-1.5 leading-relaxed break-words"
+                              className="text-sm text-slate-300 mt-1.5 leading-relaxed break-words whitespace-pre-wrap"
                             >
                               {cat.description}
                             </p>
