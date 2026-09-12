@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   User,
   Calendar,
+  LogOut,
 } from 'lucide-react';
 
 const AdminAnalyticsModal = ({ isOpen, onClose }) => {
@@ -352,6 +353,10 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                     badgeClass = 'bg-purple-500/20 text-purple-300 border-purple-500/30';
                     actionLabel = 'LOGGED IN';
                     ActionIcon = UserCheck;
+                  } else if (log.action === 'logout') {
+                    badgeClass = 'bg-slate-700/60 text-slate-300 border-slate-600/50';
+                    actionLabel = 'LOGGED OUT';
+                    ActionIcon = LogOut;
                   }
 
                   return (

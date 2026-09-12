@@ -22,7 +22,7 @@ const paperActivitySchema = new mongoose.Schema(
     },
     action: {
       type: String,
-      enum: ['view', 'download', 'bookmark_add', 'bookmark_remove', 'login'],
+      enum: ['view', 'download', 'bookmark_add', 'bookmark_remove', 'login', 'logout'],
       required: true,
     },
     ipAddress: {

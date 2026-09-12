@@ -45,8 +45,13 @@ const Navbar = () => {
     };
   }, [user]);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     const isUserAdmin = user?.role === 'admin';
+    try {
+      await API.post('/auth/logout');
+    } catch (err) {
+      console.warn('Logout log warning:', err.message);
+    }
     localStorage.removeItem('user');
     toast.success(isUserAdmin ? 'Admin logged out successfully!' : 'User logged out successfully!');
     window.location.href = '/';

@@ -464,6 +464,19 @@ const getAllUsersActivity = async (req, res) => {
   }
 };
 
+// @desc    Explicitly log user logout activity
+// @route   POST /api/auth/logout
+// @access  Private
+const logLogout = async (req, res) => {
+  try {
+    recordAuthActivity(req, null, 'logout', req.user);
+    res.json({ message: 'Logout logged successfully' });
+  } catch (error) {
+    console.error('Logout log error:', error);
+    res.status(500).json({ message: error.message || 'Error logging logout' });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
@@ -472,4 +485,5 @@ module.exports = {
   getBookmarks,
   googleAuth,
   getAllUsersActivity,
+  logLogout,
 };
