@@ -245,9 +245,9 @@ const Landing = () => {
 
       {/* How It Works */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-slate-800/80">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-3">Simple Steps</h2>
-          <p className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <h2 className="text-sm sm:text-base font-bold text-indigo-400 uppercase tracking-widest mb-3">Simple Steps</h2>
+          <p className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
             How Students Can Access Papers
           </p>
         </div>
@@ -255,20 +255,26 @@ const Landing = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="glass-card p-6 rounded-3xl relative">
             <span className="text-4xl font-black text-blue-500/30 mb-4 block">01</span>
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Create an Account</h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">Register with your name, email, username and password in seconds.</p>
+            <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Instant Google Login</h3>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Click "Continue with Google" for instant 1-click access with your account. No password needed.
+            </p>
           </div>
 
           <div className="glass-card p-6 rounded-3xl relative">
             <span className="text-4xl font-black text-indigo-500/30 mb-4 block">02</span>
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Browse Semesters & CT Folders</h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">Select your semester (e.g. MCA 1 Sem) and CT test folder (CT-1 or CT-2).</p>
+            <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Browse Semesters & Folders</h3>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Select your semester (e.g. MCA 1 Sem) and explore folders for CT-1, CT-2 & Semester Exam Papers.
+            </p>
           </div>
 
           <div className="glass-card p-6 rounded-3xl relative">
             <span className="text-4xl font-black text-purple-500/30 mb-4 block">03</span>
             <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Preview & Download Papers</h3>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">Use built-in viewer with zoom to study or download PDFs for offline revision.</p>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Read papers directly with built-in viewer, or 1-click download original PDFs for offline revision.
+            </p>
           </div>
         </div>
       </section>
