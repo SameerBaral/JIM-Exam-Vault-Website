@@ -1,45 +1,15 @@
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
-/* Force generous word spacing globally so words like "MCA Sem-1" are never squashed/chipka */
-*, ::before, ::after {
-  word-spacing: 0.35em !important;
-  letter-spacing: 0.02em !important;
-}
-
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: #0f172a;
   color: #f8fafc;
   min-height: 100vh;
-  word-spacing: 0.35em !important;
-  letter-spacing: 0.02em !important;
 }
 
-/* Fix form controls typography: guarantees wide, clear, generous space on single spacebar press */
 input, textarea, select {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
-  white-space: pre-wrap !important;
-  letter-spacing: 0.03em !important;
-  word-spacing: 0.4em !important;
-}
-
-::placeholder {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
-  letter-spacing: 0.03em !important;
-  word-spacing: 0.35em !important;
-}
-
-/* Preserve multiple contiguous spaces in titles, descriptions, breadcrumbs, tags & card titles */
-h1, h2, h3, h4, h5, h6,
-p, span, button, a, label, div,
-.glass-card p,
-.glass-panel p,
-.glass-card h3,
-.glass-card h4 {
-  white-space: pre-wrap;
-  word-spacing: 0.35em !important;
-  letter-spacing: 0.02em !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
 /* Glassmorphism utility classes */
@@ -62,4 +32,3 @@ p, span, button, a, label, div,
   border-color: rgba(59, 130, 246, 0.4);
   transform: translateY(-2px);
 }
-
