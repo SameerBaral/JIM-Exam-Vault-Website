@@ -1,15 +1,33 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   background-color: #0f172a;
   color: #f8fafc;
   min-height: 100vh;
 }
 
+/* Fix form controls typography: preserves exact user-typed spaces 1-to-1 without collapsing */
 input, textarea, select {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  white-space: pre-wrap;
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+::placeholder {
+  letter-spacing: normal;
+  word-spacing: normal;
+}
+
+/* Preserve multiple contiguous spaces in titles, descriptions, breadcrumbs & card titles */
+h1, h2, h3, h4, h5, h6,
+.glass-card p,
+.glass-panel p,
+.glass-card h3,
+.glass-card h4 {
+  white-space: pre-wrap;
 }
 
 /* Glassmorphism utility classes */
@@ -32,3 +50,4 @@ input, textarea, select {
   border-color: rgba(59, 130, 246, 0.4);
   transform: translateY(-2px);
 }
+
