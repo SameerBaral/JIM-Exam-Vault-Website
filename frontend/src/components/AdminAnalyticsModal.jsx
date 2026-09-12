@@ -61,75 +61,79 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-5xl glass-panel p-3.5 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-700 shadow-2xl relative my-auto max-h-[95vh] sm:max-h-[92vh] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
+      <div className="w-full h-full sm:h-auto sm:max-h-[92vh] max-w-5xl glass-panel p-3.5 sm:p-6 rounded-none sm:rounded-3xl border-0 sm:border border-slate-700 shadow-2xl relative flex flex-col overflow-hidden">
+        
         {/* Header */}
-        <div className="flex items-center justify-between pb-3.5 mb-3.5 sm:pb-4 sm:mb-4 border-b border-slate-800 shrink-0">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 pr-2">
+        <div className="flex items-center justify-between pb-3 mb-3 sm:pb-4 sm:mb-4 border-b border-slate-800 shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0 pr-2">
             <div className="p-2 sm:p-3 bg-purple-600/20 text-purple-400 rounded-xl sm:rounded-2xl border border-purple-500/30 shrink-0">
               <BarChart3 className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
             <div className="min-w-0">
               <h3 className="font-bold text-base sm:text-xl text-white truncate">Activity Analytics Matrix</h3>
-              <p className="text-[11px] sm:text-sm text-slate-400 truncate">Student logins, paper views & download logs</p>
+              <p className="text-[11px] sm:text-sm text-slate-400 truncate">Student logins, previews & download stats</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={fetchAnalyticsData}
               title="Refresh Data"
-              className="p-1.5 sm:p-2 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition"
+              className="p-2 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 sm:p-2 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition"
+              className="p-2 text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Counter Stats Header Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 mb-3.5 sm:mb-4 shrink-0">
-          <div className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex items-center gap-3">
-            <div className="p-2 sm:p-3 bg-purple-500/10 text-purple-400 rounded-lg sm:rounded-xl border border-purple-500/20 shrink-0">
-              <UserCheck className="w-4 h-4 sm:w-6 sm:h-6" />
+        {/* Top Counter Stats Header Cards - Responsive Full Width Layout */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 mb-3 sm:mb-4 shrink-0">
+          {/* Card 1: Registered Students */}
+          <div className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex items-center justify-between">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="p-2 sm:p-2.5 bg-purple-500/10 text-purple-400 rounded-lg sm:rounded-xl border border-purple-500/20 shrink-0">
+                <UserCheck className="w-4 h-4 sm:w-5 sm:h-5" />
+              </div>
+              <p className="text-xs sm:text-xs text-slate-300 font-semibold uppercase tracking-wider truncate">Registered Students</p>
             </div>
-            <div className="min-w-0 flex-1 flex sm:flex-col justify-between sm:justify-start items-center sm:items-start">
-              <p className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider truncate">Registered Students</p>
-              <h4 className="text-base sm:text-2xl font-black text-white">{usersActivity.length}</h4>
-            </div>
+            <h4 className="text-base sm:text-2xl font-black text-white ml-2">{usersActivity.length}</h4>
           </div>
 
-          <div className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex items-center gap-3">
-            <div className="p-2 sm:p-3 bg-blue-500/10 text-blue-400 rounded-lg sm:rounded-xl border border-blue-500/20 shrink-0">
-              <Eye className="w-4 h-4 sm:w-6 sm:h-6" />
+          {/* Card 2: Total Paper Previews */}
+          <div className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex items-center justify-between">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="p-2 sm:p-2.5 bg-blue-500/10 text-blue-400 rounded-lg sm:rounded-xl border border-blue-500/20 shrink-0">
+                <Eye className="w-4 h-4 sm:w-5 sm:h-5" />
+              </div>
+              <p className="text-xs sm:text-xs text-slate-300 font-semibold uppercase tracking-wider truncate">Total Previews</p>
             </div>
-            <div className="min-w-0 flex-1 flex sm:flex-col justify-between sm:justify-start items-center sm:items-start">
-              <p className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider truncate">Total Previews</p>
-              <h4 className="text-base sm:text-2xl font-black text-white">{data.totalViews}</h4>
-            </div>
+            <h4 className="text-base sm:text-2xl font-black text-white ml-2">{data.totalViews}</h4>
           </div>
 
-          <div className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex items-center gap-3">
-            <div className="p-2 sm:p-3 bg-emerald-500/10 text-emerald-400 rounded-lg sm:rounded-xl border border-emerald-500/20 shrink-0">
-              <Download className="w-4 h-4 sm:w-6 sm:h-6" />
+          {/* Card 3: Total Paper Downloads */}
+          <div className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex items-center justify-between">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="p-2 sm:p-2.5 bg-emerald-500/10 text-emerald-400 rounded-lg sm:rounded-xl border border-emerald-500/20 shrink-0">
+                <Download className="w-4 h-4 sm:w-5 sm:h-5" />
+              </div>
+              <p className="text-xs sm:text-xs text-slate-300 font-semibold uppercase tracking-wider truncate">Total Downloads</p>
             </div>
-            <div className="min-w-0 flex-1 flex sm:flex-col justify-between sm:justify-start items-center sm:items-start">
-              <p className="text-[10px] sm:text-xs text-slate-400 font-semibold uppercase tracking-wider truncate">Total Downloads</p>
-              <h4 className="text-base sm:text-2xl font-black text-white">{data.totalDownloads}</h4>
-            </div>
+            <h4 className="text-base sm:text-2xl font-black text-white ml-2">{data.totalDownloads}</h4>
           </div>
         </div>
 
         {/* Tab Switcher & Search Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-3.5 sm:mb-4 shrink-0 border-b border-slate-800 pb-3">
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3 sm:mb-4 shrink-0 border-b border-slate-800 pb-3">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none w-full sm:w-auto">
             <button
               onClick={() => setActiveTab('users')}
-              className={`flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap ${
                 activeTab === 'users'
                   ? 'bg-purple-600 text-white shadow-md shadow-purple-600/20'
                   : 'bg-slate-800/80 text-slate-400 hover:text-white'
@@ -141,7 +145,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
 
             <button
               onClick={() => setActiveTab('paperSummary')}
-              className={`flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap ${
                 activeTab === 'paperSummary'
                   ? 'bg-purple-600 text-white shadow-md shadow-purple-600/20'
                   : 'bg-slate-800/80 text-slate-400 hover:text-white'
@@ -153,7 +157,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
 
             <button
               onClick={() => setActiveTab('logs')}
-              className={`flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold transition whitespace-nowrap ${
                 activeTab === 'logs'
                   ? 'bg-purple-600 text-white shadow-md shadow-purple-600/20'
                   : 'bg-slate-800/80 text-slate-400 hover:text-white'
@@ -179,7 +183,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto pr-0.5">
+        <div className="flex-1 overflow-y-auto pr-0.5 space-y-3">
           {loading ? (
             <div className="flex h-48 items-center justify-center">
               <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-purple-500"></div>
@@ -278,56 +282,62 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                   </table>
                 </div>
 
-                {/* Mobile & Tablet Responsive Cards View (below md) */}
+                {/* Mobile & Tablet Ultra-Clean Responsive Cards View (below md) */}
                 <div className="block md:hidden space-y-3">
                   {filteredUsers.map((u) => (
                     <div
                       key={u._id}
-                      className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3 shadow-md"
+                      className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2.5 shadow-md"
                     >
-                      {/* Top Row: User Header */}
-                      <div className="flex items-start justify-between gap-2">
+                      {/* Row 1: Name, Username, Admin Badge */}
+                      <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2.5 min-w-0">
                           <div className="p-2 bg-purple-500/10 text-purple-400 rounded-xl border border-purple-500/20 shrink-0">
                             <User className="w-4 h-4" />
                           </div>
                           <div className="min-w-0">
                             <div className="font-bold text-white text-sm truncate flex items-center gap-1.5">
-                              <span>{u.name}</span>
+                              <span className="truncate">{u.name}</span>
                               {u.role === 'admin' && (
-                                <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase shrink-0">
+                                <span className="bg-amber-500/20 text-amber-300 border border-amber-500/30 px-1.5 py-0.2 rounded text-[9px] font-bold uppercase shrink-0">
                                   Admin
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-slate-400 font-mono truncate">@{u.username} • {u.email}</div>
+                            <div className="text-[11px] text-slate-400 font-mono truncate">@{u.username}</div>
                           </div>
                         </div>
                       </div>
 
-                      {/* Middle Row: Activity Counters */}
-                      <div className="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-800/60 text-xs">
-                        <div className="flex items-center gap-1.5">
-                          <span className="px-2 py-0.5 bg-blue-500/10 text-blue-400 rounded-lg font-bold flex items-center gap-1 text-[11px]">
-                            <Eye className="w-3 h-3" /> {u.totalViews} Previews
-                          </span>
-                          <span className="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded-lg font-bold flex items-center gap-1 text-[11px]">
-                            <Download className="w-3 h-3" /> {u.totalDownloads} Downloads
-                          </span>
-                        </div>
-                        <span className="px-2 py-0.5 bg-amber-500/10 text-amber-300 rounded-lg font-bold flex items-center gap-1 text-[11px]">
-                          <Bookmark className="w-3 h-3" /> {u.savedPapersCount}
-                        </span>
+                      {/* Row 2: Email Box */}
+                      <div className="text-xs text-slate-300 font-mono bg-slate-950/60 px-2.5 py-1 rounded-lg border border-slate-800/80 truncate">
+                        {u.email}
                       </div>
 
-                      {/* Bottom Row: Last Sign-In & Button */}
-                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
-                        <div className="text-[10px] text-slate-400 font-mono">
-                          Sign-in: {u.lastLoginIST || 'N/A'}
+                      {/* Row 3: 3 Stat Boxes */}
+                      <div className="grid grid-cols-3 gap-1.5 text-center">
+                        <div className="bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-lg p-1.5 font-bold">
+                          <div className="text-[10px] text-slate-400 font-semibold">Previews</div>
+                          <div className="text-xs sm:text-sm text-blue-400">{u.totalViews}</div>
+                        </div>
+                        <div className="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-lg p-1.5 font-bold">
+                          <div className="text-[10px] text-slate-400 font-semibold">Downloads</div>
+                          <div className="text-xs sm:text-sm text-emerald-400">{u.totalDownloads}</div>
+                        </div>
+                        <div className="bg-amber-500/10 text-amber-300 border border-amber-500/20 rounded-lg p-1.5 font-bold">
+                          <div className="text-[10px] text-slate-400 font-semibold">Bookmarks</div>
+                          <div className="text-xs sm:text-sm text-amber-300">{u.savedPapersCount}</div>
+                        </div>
+                      </div>
+
+                      {/* Row 4: Sign-In & Activity Button */}
+                      <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                        <div className="text-[10px] text-slate-400 font-mono truncate min-w-0 flex-1">
+                          Sign-in: <span className="text-slate-300">{u.lastLoginIST || 'N/A'}</span>
                         </div>
                         <button
                           onClick={() => setSelectedStudent(u)}
-                          className="px-3 py-1.5 bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white rounded-xl border border-purple-500/30 text-xs font-semibold flex items-center gap-1 transition"
+                          className="px-3 py-1.5 bg-purple-600/20 hover:bg-purple-600 text-purple-300 hover:text-white rounded-xl border border-purple-500/30 text-xs font-semibold flex items-center gap-1 transition shrink-0"
                         >
                           <span>Activity Details</span>
                           <ChevronRight className="w-3.5 h-3.5" />
@@ -388,8 +398,8 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                 {/* Mobile Cards View */}
                 <div className="block md:hidden space-y-2.5">
                   {data.paperSummary.map((paper) => (
-                    <div key={paper._id} className="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
-                      <div className="font-bold text-white text-sm">{paper.title}</div>
+                    <div key={paper._id} className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+                      <div className="font-bold text-white text-sm break-words">{paper.title}</div>
                       <div className="text-xs text-slate-300">
                         {paper.subject} • <span className="text-blue-400 font-semibold">{paper.semester}</span>
                       </div>
@@ -407,14 +417,14 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
               </div>
             )
           ) : (
-            /* Tab 3: Real-Time Live Logs Stream */
+            /* Tab 3: Real-Time Live Logs Stream - Zero Overlap Fix */
             data.recentLogs.length === 0 ? (
               <div className="text-center py-12 text-slate-400">
                 <Clock className="w-10 h-10 mx-auto text-slate-600 mb-2" />
                 <p className="text-sm font-medium">No live activity logs recorded yet.</p>
               </div>
             ) : (
-              <div className="space-y-2 sm:space-y-2.5">
+              <div className="space-y-2.5">
                 {data.recentLogs.map((log) => {
                   let badgeClass = 'bg-blue-500/20 text-blue-400 border-blue-500/30';
                   let actionLabel = 'VIEWED';
@@ -445,32 +455,42 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                   return (
                     <div
                       key={log._id}
-                      className="p-3 sm:p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-xs hover:border-slate-700 transition"
+                      className="p-3 sm:p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:border-slate-700 transition shadow-sm"
                     >
-                      <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
-                        <span className={`p-2 rounded-xl shrink-0 border mt-0.5 sm:mt-0 ${badgeClass}`}>
-                          <ActionIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                        <span className={`p-2 rounded-xl shrink-0 border mt-0.5 ${badgeClass}`}>
+                          <ActionIcon className="w-4 h-4" />
                         </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                        <div className="min-w-0 flex-1 space-y-1">
+                          {/* Row 1: User Name & Action Badge */}
+                          <div className="flex items-center gap-2 flex-wrap">
                             <span className="font-bold text-slate-100">{log.userName}</span>
-                            {log.userEmail && <span className="text-slate-400 font-mono text-[10px] sm:text-[11px] truncate">({log.userEmail})</span>}
-                            <span className={`px-1.5 sm:px-2 py-0.5 rounded-md font-extrabold uppercase text-[8px] sm:text-[9px] border ${badgeClass}`}>
+                            <span className={`px-2 py-0.5 rounded-md font-extrabold uppercase text-[9px] border ${badgeClass}`}>
                               {actionLabel}
                             </span>
                           </div>
+
+                          {/* Row 2: User Email (if present) */}
+                          {log.userEmail && (
+                            <div className="text-[11px] text-slate-400 font-mono break-all">
+                              {log.userEmail}
+                            </div>
+                          )}
+
+                          {/* Row 3: Paper Name (if present) */}
                           {log.paper?.title && (
-                            <p className="text-slate-300 truncate mt-0.5 text-[11px] sm:text-xs">
+                            <div className="text-[11px] text-slate-300 break-words leading-snug">
                               Paper: <span className="text-indigo-300 font-semibold">{log.paper.title}</span>
-                              {log.paper.subject && <span className="text-slate-400 text-[10px] sm:text-[11px]"> ({log.paper.subject})</span>}
-                            </p>
+                              {log.paper.subject && <span className="text-slate-400"> ({log.paper.subject})</span>}
+                            </div>
                           )}
                         </div>
                       </div>
 
-                      <span className="text-[10px] sm:text-[11px] text-slate-400 font-mono shrink-0 self-end sm:self-auto">
+                      {/* Timestamp Row (bottom on mobile, right on desktop) */}
+                      <div className="text-[10px] sm:text-[11px] text-slate-400 font-mono shrink-0 pt-1 sm:pt-0 border-t border-slate-800/80 sm:border-0 text-right sm:text-left self-end sm:self-auto">
                         {log.timestampIST || new Date(log.createdAt).toLocaleString()}
-                      </span>
+                      </div>
                     </div>
                   );
                 })}
@@ -482,12 +502,12 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
 
       {/* Student Activity Sub-Modal */}
       {selectedStudent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 bg-slate-950/95 backdrop-blur-xl animate-fade-in">
-          <div className="w-full max-w-3xl glass-panel p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-700 shadow-2xl flex flex-col max-h-[94vh] sm:max-h-[92vh] overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-6 bg-slate-950/95 backdrop-blur-xl animate-fade-in">
+          <div className="w-full h-full sm:h-auto sm:max-h-[92vh] max-w-3xl glass-panel p-3.5 sm:p-6 rounded-none sm:rounded-3xl border-0 sm:border border-slate-700 shadow-2xl flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-3.5 mb-3.5 sm:pb-4 sm:mb-4 border-b border-slate-800 shrink-0">
-              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 pr-2">
-                <div className="p-2.5 sm:p-3 bg-purple-600/20 text-purple-400 rounded-xl sm:rounded-2xl border border-purple-500/30 shrink-0">
+            <div className="flex items-center justify-between pb-3 mb-3 sm:pb-4 sm:mb-4 border-b border-slate-800 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                <div className="p-2 sm:p-3 bg-purple-600/20 text-purple-400 rounded-xl sm:rounded-2xl border border-purple-500/30 shrink-0">
                   <UserCheck className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div className="min-w-0">
@@ -512,30 +532,30 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
             </div>
 
             {/* Profile Info & Activity Quick Counter */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-4 sm:mb-5 shrink-0">
-              <div className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-3 text-center">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4 shrink-0">
+              <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-2 sm:p-3 text-center">
                 <p className="text-[10px] text-slate-400 font-bold uppercase">Previews</p>
-                <h4 className="text-lg sm:text-xl font-black text-blue-400 mt-0.5 sm:mt-1">{selectedStudent.totalViews}</h4>
+                <h4 className="text-base sm:text-xl font-black text-blue-400 mt-0.5">{selectedStudent.totalViews}</h4>
               </div>
 
-              <div className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-3 text-center">
+              <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-2 sm:p-3 text-center">
                 <p className="text-[10px] text-slate-400 font-bold uppercase">Downloads</p>
-                <h4 className="text-lg sm:text-xl font-black text-emerald-400 mt-0.5 sm:mt-1">{selectedStudent.totalDownloads}</h4>
+                <h4 className="text-base sm:text-xl font-black text-emerald-400 mt-0.5">{selectedStudent.totalDownloads}</h4>
               </div>
 
-              <div className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-3 text-center">
+              <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-2 sm:p-3 text-center">
                 <p className="text-[10px] text-slate-400 font-bold uppercase">Bookmarks</p>
-                <h4 className="text-lg sm:text-xl font-black text-amber-400 mt-0.5 sm:mt-1">{selectedStudent.savedPapersCount}</h4>
+                <h4 className="text-base sm:text-xl font-black text-amber-400 mt-0.5">{selectedStudent.savedPapersCount}</h4>
               </div>
 
-              <div className="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-3 text-center">
+              <div className="bg-slate-900/90 border border-slate-800 rounded-xl p-2 sm:p-3 text-center">
                 <p className="text-[10px] text-slate-400 font-bold uppercase">Joined Date</p>
-                <h4 className="text-[11px] sm:text-xs font-semibold text-slate-300 mt-1 font-mono truncate">{selectedStudent.createdAtIST}</h4>
+                <h4 className="text-[10px] sm:text-xs font-semibold text-slate-300 mt-1 font-mono truncate">{selectedStudent.createdAtIST}</h4>
               </div>
             </div>
 
             {/* Detailed Lists */}
-            <div className="flex-1 overflow-y-auto space-y-5 sm:space-y-6 pr-0.5">
+            <div className="flex-1 overflow-y-auto space-y-4 pr-0.5">
               {/* 1. Papers Viewed Breakdown */}
               <div>
                 <h4 className="text-xs font-bold text-blue-400 uppercase tracking-wider mb-2 flex items-center gap-2">
@@ -551,8 +571,8 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                   <div className="space-y-2">
                     {selectedStudent.viewedPapers.map((item, idx) => (
                       <div key={idx} className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs">
-                        <div>
-                          <div className="font-semibold text-slate-100">
+                        <div className="min-w-0">
+                          <div className="font-semibold text-slate-100 break-words">
                             {item.paper?.title || 'Exam Paper'}
                           </div>
                           {item.paper?.subject && (
@@ -561,7 +581,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                             </div>
                           )}
                         </div>
-                        <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                        <div className="flex items-center justify-between sm:flex-col sm:items-end gap-2 shrink-0 border-t sm:border-0 border-slate-800/60 pt-1 sm:pt-0">
                           <span className="bg-blue-500/20 text-blue-400 font-bold px-2 py-0.5 rounded-md border border-blue-500/30 text-[10px] sm:text-xs">
                             Viewed {item.count} {item.count === 1 ? 'Time' : 'Times'}
                           </span>
@@ -588,8 +608,8 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                   <div className="space-y-2">
                     {selectedStudent.downloadedPapers.map((item, idx) => (
                       <div key={idx} className="p-3 bg-slate-900/80 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs">
-                        <div>
-                          <div className="font-semibold text-slate-100">
+                        <div className="min-w-0">
+                          <div className="font-semibold text-slate-100 break-words">
                             {item.paper?.title || 'Exam Paper'}
                           </div>
                           {item.paper?.subject && (
@@ -598,7 +618,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                             </div>
                           )}
                         </div>
-                        <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                        <div className="flex items-center justify-between sm:flex-col sm:items-end gap-2 shrink-0 border-t sm:border-0 border-slate-800/60 pt-1 sm:pt-0">
                           <span className="bg-emerald-500/20 text-emerald-400 font-bold px-2 py-0.5 rounded-md border border-emerald-500/30 text-[10px] sm:text-xs">
                             Downloaded {item.count} {item.count === 1 ? 'Time' : 'Times'}
                           </span>
@@ -630,7 +650,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
             </div>
 
             {/* Modal Footer */}
-            <div className="pt-3.5 sm:pt-4 mt-3.5 sm:mt-4 border-t border-slate-800 flex justify-end shrink-0">
+            <div className="pt-3 mt-3 border-t border-slate-800 flex justify-end shrink-0">
               <button
                 onClick={() => setSelectedStudent(null)}
                 className="w-full sm:w-auto px-5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm rounded-xl border border-slate-700 transition text-center"
