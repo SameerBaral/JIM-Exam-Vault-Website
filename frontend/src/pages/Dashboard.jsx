@@ -29,7 +29,7 @@ import {
 } from 'lucide-react';
 
 const Dashboard = () => {
-  const { user, toggleBookmark } = useContext(AuthContext);
+  const { user, toggleBookmark, setSavedPapers } = useContext(AuthContext);
   const [searchParams, setSearchParams] = useSearchParams();
   const folderIdParam = searchParams.get('folder') || '';
 
@@ -59,6 +59,19 @@ const Dashboard = () => {
         setCategories([]);
         const res = await API.get('/auth/bookmarks');
         let bookmarked = res.data || [];
+
+        // Sync valid paper IDs back to AuthContext so count is 100% accurate
+        if (user && Array.isArray(bookmarked)) {
+          const validIds = bookmarked.map((p) => (p._id || p).toString());
+          const currentSaved = (user.savedPapers || []).map((id) => (id._id || id).toString());
+          if (
+            validIds.length !== currentSaved.length ||
+            !validIds.every((id) => currentSaved.includes(id))
+          ) {
+            setSavedPapers(validIds);
+          }
+        }
+
         if (searchQuery.trim() !== '') {
           const q = searchQuery.toLowerCase();
           bookmarked = bookmarked.filter(

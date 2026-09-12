@@ -1,4 +1,5 @@
 const User = require('../models/User');
+const Paper = require('../models/Paper');
 const jwt = require('jsonwebtoken');
 
 // Generate JWT
@@ -7,6 +8,22 @@ const generateToken = (id) => {
   return jwt.sign({ id }, secret, {
     expiresIn: '30d',
   });
+};
+
+// Helper to sanitize user's savedPapers array (removes deleted/orphaned paper ObjectIds from DB)
+const sanitizeSavedPapers = async (user) => {
+  if (!user || !user.savedPapers || !Array.isArray(user.savedPapers) || user.savedPapers.length === 0) {
+    return [];
+  }
+  const paperIds = user.savedPapers.map((id) => (id._id || id).toString());
+  const existingPapers = await Paper.find({ _id: { $in: paperIds } }).select('_id');
+  const validIds = existingPapers.map((p) => p._id.toString());
+
+  if (validIds.length !== paperIds.length) {
+    user.savedPapers = validIds;
+    await User.findByIdAndUpdate(user._id, { savedPapers: validIds });
+  }
+  return validIds;
 };
 
 // @desc    Register a new user
@@ -86,13 +103,14 @@ const loginUser = async (req, res) => {
     });
 
     if (user && (await user.matchPassword(password))) {
+      const validSavedPapers = await sanitizeSavedPapers(user);
       res.json({
         _id: user.id,
         name: user.name,
         email: user.email,
         username: user.username,
         role: user.role,
-        savedPapers: user.savedPapers || [],
+        savedPapers: validSavedPapers,
         token: generateToken(user._id),
       });
     } else {
@@ -108,8 +126,18 @@ const loginUser = async (req, res) => {
 // @route   GET /api/auth/me
 // @access  Private
 const getMe = async (req, res) => {
-  const user = await User.findById(req.user._id).select('-password');
-  res.status(200).json(user);
+  try {
+    const user = await User.findById(req.user._id).select('-password');
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+    const validSavedPapers = await sanitizeSavedPapers(user);
+    const userObj = user.toObject();
+    userObj.savedPapers = validSavedPapers;
+    res.status(200).json(userObj);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
 
 // @desc    Toggle paper bookmark for user
@@ -126,6 +154,8 @@ const toggleBookmark = async (req, res) => {
     }
 
     const paperIdStr = paperId.toString();
+    await sanitizeSavedPapers(user);
+
     const isSaved = (user.savedPapers || []).some(
       (id) => (id._id || id).toString() === paperIdStr
     );
@@ -145,10 +175,8 @@ const toggleBookmark = async (req, res) => {
       );
     }
 
-    const savedIds = (updatedUser.savedPapers || []).map((id) =>
-      (id._id || id).toString()
-    );
-    res.json({ savedPapers: savedIds });
+    const validSavedPapers = await sanitizeSavedPapers(updatedUser);
+    res.json({ savedPapers: validSavedPapers });
   } catch (error) {
     console.error('toggleBookmark error:', error);
     res.status(500).json({ message: error.message });
@@ -176,6 +204,13 @@ const getBookmarks = async (req, res) => {
     const validSavedPapers = (user.savedPapers || []).filter(
       (p) => p !== null && p && p._id
     );
+
+    // Clean up DB if any null paper was filtered out
+    const validIds = validSavedPapers.map((p) => p._id.toString());
+    if (validIds.length !== (user.savedPapers || []).length) {
+      await User.findByIdAndUpdate(req.user._id, { savedPapers: validIds });
+    }
+
     res.json(validSavedPapers);
   } catch (error) {
     console.error('getBookmarks error:', error);

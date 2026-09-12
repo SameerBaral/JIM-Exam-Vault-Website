@@ -10,7 +10,29 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
     if (storedUser) {
-      setUser(JSON.parse(storedUser));
+      try {
+        const parsedUser = JSON.parse(storedUser);
+        setUser(parsedUser);
+
+        // Sync fresh profile & valid savedPapers from server on mount
+        if (parsedUser.token) {
+          API.get('/auth/me')
+            .then(({ data }) => {
+              const updatedUser = { ...parsedUser, ...data };
+              localStorage.setItem('user', JSON.stringify(updatedUser));
+              setUser(updatedUser);
+            })
+            .catch((err) => {
+              console.error('Error fetching current user:', err);
+              if (err.response && (err.response.status === 401 || err.response.status === 403)) {
+                logout();
+              }
+            });
+        }
+      } catch (e) {
+        console.error('Error parsing stored user:', e);
+        localStorage.removeItem('user');
+      }
     }
     setLoading(false);
   }, []);
@@ -39,6 +61,15 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  const setSavedPapers = (savedPapers) => {
+    setUser((prevUser) => {
+      if (!prevUser) return prevUser;
+      const updatedUser = { ...prevUser, savedPapers };
+      localStorage.setItem('user', JSON.stringify(updatedUser));
+      return updatedUser;
+    });
+  };
+
   const toggleBookmark = async (paperId) => {
     if (!user) return null;
     try {
@@ -55,7 +86,7 @@ export const AuthProvider = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ user, login, register, logout, toggleBookmark, loading }}
+      value={{ user, login, register, logout, toggleBookmark, setSavedPapers, loading }}
     >
       {children}
     </AuthContext.Provider>

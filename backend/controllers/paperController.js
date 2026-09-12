@@ -1,4 +1,5 @@
 const Paper = require('../models/Paper');
+const User = require('../models/User');
 const { cloudinary } = require('../config/cloudinary');
 const axios = require('axios');
 const path = require('path');
@@ -166,6 +167,12 @@ const deletePaper = async (req, res) => {
         console.warn('Cleanup warning (continuing DB delete):', cloudErr.message);
       }
     }
+
+    // Pull deleted paper from all users' savedPapers lists
+    await User.updateMany(
+      { savedPapers: paper._id },
+      { $pull: { savedPapers: paper._id } }
+    );
 
     await paper.deleteOne();
     res.json({ message: 'Paper deleted successfully' });
