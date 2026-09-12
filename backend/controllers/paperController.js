@@ -351,7 +351,7 @@ const getPaperAnalytics = async (req, res) => {
       .limit(50);
 
     // Group activity by user and paper
-    const userSummary = await PaperActivity.aggregate([
+    const rawSummary = await PaperActivity.aggregate([
       {
         $group: {
           _id: {
@@ -367,23 +367,14 @@ const getPaperAnalytics = async (req, res) => {
         },
       },
       {
-        $lookup: {
-          from: 'papers',
-          localField: '_id.paper',
-          foreignField: '_id',
-          as: 'paperDetails',
-        },
-      },
-      {
-        $unwind: {
-          path: '$paperDetails',
-          preserveNullAndEmptyArrays: true,
-        },
-      },
-      {
         $sort: { lastInteraction: -1 },
       },
     ]);
+
+    const userSummary = await Paper.populate(rawSummary, {
+      path: '_id.paper',
+      select: 'title subject semester',
+    });
 
     res.json({
       totalViews,

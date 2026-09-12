@@ -152,11 +152,11 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
                           )}
                         </div>
                         <p className="text-xs text-indigo-400 font-semibold mt-1 whitespace-pre-wrap">
-                          Paper: {item.paperDetails?.title || 'Unknown Paper'}
+                          Paper: {item._id.paper?.title || 'Unknown Paper'}
                         </p>
-                        {item.paperDetails?.subject && (
+                        {item._id.paper?.subject && (
                           <p className="text-[11px] text-slate-300">
-                            {item.paperDetails.subject} • {item.paperDetails.semester}
+                            {item._id.paper.subject} • {item._id.paper.semester}
                           </p>
                         )}
                       </div>

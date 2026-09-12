@@ -10,7 +10,17 @@ const PdfPreviewModal = ({ paper, onClose }) => {
 
   const isImageFile = /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl);
 
-  const token = localStorage.getItem('token');
+  let token = null;
+  try {
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      const parsed = JSON.parse(userData);
+      token = parsed.token;
+    }
+  } catch (e) {
+    console.error('Token extraction error:', e);
+  }
+
   const viewUrl = paper._id
     ? `/api/papers/view/${paper._id}${token ? `?token=${encodeURIComponent(token)}` : ''}`
     : paper.fileUrl;
