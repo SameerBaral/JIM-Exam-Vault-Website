@@ -6,7 +6,7 @@ import { UploadCloud, X, AlertCircle, FileText } from 'lucide-react';
 const UploadPaperModal = ({ isOpen, onClose, currentCategory, onPaperUploaded }) => {
   const [title, setTitle] = useState('');
   const [subject, setSubject] = useState('');
-  const [semester, setSemester] = useState('MCA 1 Sem');
+  const [semester, setSemester] = useState('');
   const [file, setFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -41,6 +41,7 @@ const UploadPaperModal = ({ isOpen, onClose, currentCategory, onPaperUploaded })
       toast.success('Paper uploaded successfully!');
       setTitle('');
       setSubject('');
+      setSemester('');
       setFile(null);
       onPaperUploaded();
       onClose();
@@ -108,17 +109,15 @@ const UploadPaperModal = ({ isOpen, onClose, currentCategory, onPaperUploaded })
               />
             </div>
             <div>
-              <label className="block text-xs sm:text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Semester</label>
-              <select
+              <label className="block text-xs sm:text-sm font-semibold text-slate-300 uppercase tracking-wider mb-1.5">Semester / Tag</label>
+              <input
+                type="text"
+                required
                 value={semester}
                 onChange={(e) => setSemester(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 focus:border-indigo-500 rounded-xl py-2.5 px-3 text-slate-100 outline-none text-sm"
-              >
-                <option value="MCA 1 Sem">MCA 1 Sem</option>
-                <option value="MCA 2 Sem">MCA 2 Sem</option>
-                <option value="MCA 3 Sem">MCA 3 Sem</option>
-                <option value="MCA 4 Sem">MCA 4 Sem</option>
-              </select>
+                placeholder="e.g. MCA 1 Sem, Syllabus, etc."
+                className="w-full bg-slate-900 border border-slate-700 focus:border-indigo-500 rounded-xl py-2.5 px-3 text-slate-100 placeholder-slate-500 outline-none text-sm"
+              />
             </div>
           </div>
 

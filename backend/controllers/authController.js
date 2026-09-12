@@ -265,6 +265,14 @@ const googleAuth = async (req, res) => {
 
     const cleanEmail = email.trim().toLowerCase();
 
+    // Check if email matches any designated admin email in env
+    const adminEmails = (process.env.ADMIN_EMAILS || '')
+      .split(',')
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean);
+
+    const isAdminEmail = adminEmails.includes(cleanEmail);
+
     // Check if user exists by googleId or email
     let user = await User.findOne({
       $or: [{ googleId }, { email: cleanEmail }],
@@ -278,6 +286,10 @@ const googleAuth = async (req, res) => {
       // Update googleId if user existed by email before
       if (!user.googleId) {
         user.googleId = googleId;
+      }
+      // Upgrade to admin if email is in ADMIN_EMAILS list
+      if (isAdminEmail && user.role !== 'admin') {
+        user.role = 'admin';
       }
       await user.save();
     } else {
@@ -296,7 +308,7 @@ const googleAuth = async (req, res) => {
         email: cleanEmail,
         username: uniqueUsername,
         googleId,
-        role: 'user',
+        role: isAdminEmail ? 'admin' : 'user',
         savedPapers: [],
         createdAtIST: nowIST,
         lastLoginIST: nowIST,
