@@ -1,34 +1,37 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: #0f172a;
   color: #f8fafc;
   min-height: 100vh;
+  word-spacing: 0.15em;
 }
 
-/* Fix form controls typography: eliminates narrow font space bug and guarantees wide, clear space on every single spacebar press */
+/* Fix form controls typography: guarantees wide, clear, generous space on single spacebar press */
 input, textarea, select {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
   white-space: pre-wrap !important;
-  letter-spacing: 0.03em !important;
-  word-spacing: 0.35em !important;
-}
-
-::placeholder {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
   letter-spacing: 0.02em !important;
   word-spacing: 0.25em !important;
 }
 
-/* Preserve multiple contiguous spaces in titles, descriptions, breadcrumbs & card titles */
+::placeholder {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  letter-spacing: 0.02em !important;
+  word-spacing: 0.2em !important;
+}
+
+/* Preserve multiple contiguous spaces in titles, descriptions, breadcrumbs, tags & card titles */
 h1, h2, h3, h4, h5, h6,
+p, span, button,
 .glass-card p,
 .glass-panel p,
 .glass-card h3,
 .glass-card h4 {
   white-space: pre-wrap;
+  word-spacing: 0.15em;
 }
 
 /* Glassmorphism utility classes */
