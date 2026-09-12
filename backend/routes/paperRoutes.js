@@ -9,6 +9,7 @@ const {
   updatePaper,
   deletePaper,
   getPaperAnalytics,
+  trackView,
 } = require('../controllers/paperController');
 const { protect, optionalProtect, admin } = require('../middlewares/authMiddleware');
 const { upload } = require('../config/cloudinary');
@@ -20,6 +21,7 @@ router.route('/')
 router.get('/info/:id', getPaperInfo);
 router.get('/download/:id', optionalProtect, downloadPaper);
 router.get('/view/:id', optionalProtect, viewPaper);
+router.post('/track-view/:id', protect, trackView);
 router.get('/analytics', protect, admin, getPaperAnalytics);
 
 router.route('/:id')

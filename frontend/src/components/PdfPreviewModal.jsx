@@ -1,10 +1,18 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import API from '../services/api';
 import { X, Download, ZoomIn, ZoomOut, RotateCcw, FileText, Image as ImageIcon, ExternalLink } from 'lucide-react';
 
 const PdfPreviewModal = ({ paper, onClose }) => {
   const [zoom, setZoom] = useState(100);
   const [downloading, setDownloading] = useState(false);
+
+  useEffect(() => {
+    if (paper && paper._id) {
+      API.post(`/papers/track-view/${paper._id}`).catch((err) => {
+        console.warn('View tracking error:', err.message);
+      });
+    }
+  }, [paper]);
 
   if (!paper) return null;
 

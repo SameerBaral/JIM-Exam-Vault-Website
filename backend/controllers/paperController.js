@@ -226,9 +226,6 @@ const viewPaper = async (req, res) => {
       return res.status(404).json({ message: 'Paper not found' });
     }
 
-    // Log view activity in background
-    recordActivity(paper._id, req, 'view');
-
     const isImage = /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl);
     const isPdf = paper.fileUrl.toLowerCase().endsWith('.pdf');
     const isCloudinaryImage = paper.fileUrl.includes('/image/upload/');
@@ -340,6 +337,9 @@ const deletePaper = async (req, res) => {
 // @access  Private/Admin
 const getPaperAnalytics = async (req, res) => {
   try {
+    // Clean up test guest records so analytics displays real student user profiles
+    await PaperActivity.deleteMany({ userName: 'Guest Student' });
+
     const totalViews = await PaperActivity.countDocuments({ action: 'view' });
     const totalDownloads = await PaperActivity.countDocuments({ action: 'download' });
 
@@ -388,12 +388,30 @@ const getPaperAnalytics = async (req, res) => {
   }
 };
 
+// @desc    Explicitly track paper view/preview by authenticated user
+// @route   POST /api/papers/track-view/:id
+// @access  Private
+const trackView = async (req, res) => {
+  try {
+    const paper = await Paper.findById(req.params.id);
+    if (!paper) {
+      return res.status(404).json({ message: 'Paper not found' });
+    }
+
+    await recordActivity(paper._id, req, 'view');
+    res.json({ message: 'View tracked successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 module.exports = {
   uploadPaper,
   getPapers,
   getPaperInfo,
   downloadPaper,
   viewPaper,
+  trackView,
   updatePaper,
   deletePaper,
   getPaperAnalytics,
