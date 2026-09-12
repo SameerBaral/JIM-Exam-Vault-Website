@@ -30,28 +30,28 @@ const Landing = () => {
       <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
       {/* Public Navbar */}
-      <header className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-xl border-b border-slate-800 px-3.5 sm:px-8 py-3.5 sm:py-4 shadow-xl">
+      <header className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-xl border-b border-slate-800 px-3 sm:px-8 py-3 sm:py-4 shadow-xl">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
             <div className="p-2 sm:p-2.5 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-xl sm:rounded-2xl shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
-              <BookOpen className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+              <BookOpen className="w-4.5 h-4.5 sm:w-6 sm:h-6 text-white" />
             </div>
             <div>
               <div className="flex items-center gap-1.5 sm:gap-2">
-                <h1 className="font-extrabold text-base sm:text-xl text-white tracking-wide leading-none">JIM Exam Vault</h1>
+                <h1 className="font-extrabold text-sm sm:text-xl text-white tracking-wide leading-none">JIM Exam Vault</h1>
                 <span className="hidden md:inline-block text-[10px] uppercase font-bold bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full border border-blue-500/30">
                   Jagran Institute of Management
                 </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5 whitespace-nowrap">Exam Papers & Resource Vault</p>
+              <p className="hidden sm:block text-xs text-slate-400 mt-1 whitespace-nowrap">Exam Papers & Resource Vault</p>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {user ? (
               <button
                 onClick={() => navigate('/dashboard')}
-                className="flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl shadow-md transition transform active:scale-95 whitespace-nowrap"
+                className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 sm:py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl shadow-md transition transform active:scale-95 whitespace-nowrap"
               >
                 <span>Dashboard</span>
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -60,14 +60,14 @@ const Landing = () => {
               <>
                 <Link
                   to="/login"
-                  className="flex items-center gap-1.5 px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded-xl sm:rounded-2xl transition whitespace-nowrap"
+                  className="flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 rounded-xl sm:rounded-2xl transition whitespace-nowrap"
                 >
                   <LogIn className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400 shrink-0" />
                   <span>Log In</span>
                 </Link>
                 <Link
                   to="/register"
-                  className="flex items-center gap-1.5 px-3.5 sm:px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl shadow-md transition transform active:scale-95 whitespace-nowrap"
+                  className="flex items-center gap-1.5 px-3 sm:px-5 py-1.5 sm:py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl shadow-md transition transform active:scale-95 whitespace-nowrap"
                 >
                   <UserPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                   <span>Register</span>
