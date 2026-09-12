@@ -43,9 +43,9 @@ const Login = () => {
 
         {/* Primary Google Auth Section */}
         <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-inner">
-          <div className="flex items-center justify-center gap-2 text-xs font-semibold text-blue-400 mb-4">
-            <GraduationCap className="w-4 h-4 text-indigo-400" />
-            <span>Quick Student Sign-In</span>
+          <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-blue-400 mb-4">
+            <GraduationCap className="w-4 h-4 text-indigo-400 shrink-0" />
+            <span>Sign In to Access PYQ, CT & Semester Papers</span>
           </div>
 
           <div className="flex justify-center w-full overflow-hidden rounded-2xl">
