@@ -78,15 +78,15 @@ const Landing = () => {
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight mb-6">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.18] mb-6">
             Prepare Smartly For Exams With <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-              Previous CT Papers
+            <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
+              Previous Year Question Papers
             </span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-400 leading-relaxed mb-8">
-            Access previous years' CT question papers, subject-wise test archives, and semester papers.
+            Access previous years' question papers, subject-wise test archives, and semester papers.
             Organized folder-wise for seamless exam preparation.
           </p>
 
