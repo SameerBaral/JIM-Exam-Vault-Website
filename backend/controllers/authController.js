@@ -332,6 +332,110 @@ const googleAuth = async (req, res) => {
   }
 };
 
+// @desc    Get all registered users with detailed paper activity breakdown (Admin Only)
+// @route   GET /api/auth/users-activity
+// @access  Private/Admin
+const getAllUsersActivity = async (req, res) => {
+  try {
+    const PaperActivity = require('../models/PaperActivity');
+
+    const users = await User.find()
+      .select('-password')
+      .populate('savedPapers', 'title subject semester')
+      .sort({ createdAt: -1 });
+
+    const usersWithStats = await Promise.all(
+      users.map(async (u) => {
+        const userId = u._id;
+        const userEmail = u.email;
+
+        const matchQuery = {
+          $or: [
+            { user: userId },
+            { userEmail: userEmail },
+          ],
+        };
+
+        const totalViews = await PaperActivity.countDocuments({ ...matchQuery, action: 'view' });
+        const totalDownloads = await PaperActivity.countDocuments({ ...matchQuery, action: 'download' });
+
+        const viewedPapersRaw = await PaperActivity.aggregate([
+          { $match: { ...matchQuery, action: 'view' } },
+          {
+            $group: {
+              _id: '$paper',
+              count: { $sum: 1 },
+              lastViewedAt: { $max: '$createdAt' },
+              lastTimestampIST: { $last: '$timestampIST' },
+            },
+          },
+          { $sort: { count: -1 } },
+        ]);
+        const viewedPapers = await Paper.populate(viewedPapersRaw, {
+          path: '_id',
+          select: 'title subject semester',
+        });
+
+        const downloadedPapersRaw = await PaperActivity.aggregate([
+          { $match: { ...matchQuery, action: 'download' } },
+          {
+            $group: {
+              _id: '$paper',
+              count: { $sum: 1 },
+              lastDownloadedAt: { $max: '$createdAt' },
+              lastTimestampIST: { $last: '$timestampIST' },
+            },
+          },
+          { $sort: { count: -1 } },
+        ]);
+        const downloadedPapers = await Paper.populate(downloadedPapersRaw, {
+          path: '_id',
+          select: 'title subject semester',
+        });
+
+        const recentLogs = await PaperActivity.find(matchQuery)
+          .populate('paper', 'title subject semester')
+          .sort({ createdAt: -1 })
+          .limit(25);
+
+        return {
+          _id: u._id,
+          name: u.name,
+          username: u.username,
+          email: u.email,
+          role: u.role,
+          googleId: u.googleId,
+          lastLoginAt: u.lastLoginAt,
+          lastLoginIST: u.lastLoginIST || (u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : 'N/A'),
+          createdAtIST: u.createdAtIST || (u.createdAt ? new Date(u.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : 'N/A'),
+          savedPapersCount: u.savedPapers ? u.savedPapers.length : 0,
+          savedPapers: u.savedPapers || [],
+          totalViews,
+          totalDownloads,
+          viewedPapers: viewedPapers.map((vp) => ({
+            paper: vp._id,
+            count: vp.count,
+            lastViewedAt: vp.lastViewedAt,
+            lastTimestampIST: vp.lastTimestampIST,
+          })),
+          downloadedPapers: downloadedPapers.map((dp) => ({
+            paper: dp._id,
+            count: dp.count,
+            lastDownloadedAt: dp.lastDownloadedAt,
+            lastTimestampIST: dp.lastTimestampIST,
+          })),
+          recentLogs,
+        };
+      })
+    );
+
+    res.json(usersWithStats);
+  } catch (error) {
+    console.error('Error fetching users activity:', error);
+    res.status(500).json({ message: error.message || 'Error fetching users activity' });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
@@ -339,4 +443,5 @@ module.exports = {
   toggleBookmark,
   getBookmarks,
   googleAuth,
+  getAllUsersActivity,
 };
