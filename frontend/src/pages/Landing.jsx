@@ -139,7 +139,7 @@ const Landing = () => {
                 </div>
                 <div>
                   <h3 className="font-bold text-white text-xs sm:text-lg leading-tight">Jagran Institute of Management, Kanpur</h3>
-                  <p className="text-[11px] sm:text-xs text-slate-300">Department of Management & Computer Studies</p>
+                  <p className="text-[11px] sm:text-xs text-slate-300">Department of Computer Applications (MCA)</p>
                 </div>
               </div>
 
