@@ -62,7 +62,7 @@ const Navbar = () => {
     <>
       <nav className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-xl border-b border-slate-800 px-3 sm:px-6 py-3 sm:py-4 shadow-xl">
         <div className="max-w-7xl mx-auto flex justify-between items-center gap-2 sm:gap-3">
-          <Link to="/dashboard" className="flex items-center gap-2 sm:gap-3 group shrink-0">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
             <Logo />
             <div>
               <h1 className="font-extrabold text-sm sm:text-xl text-white tracking-wide leading-none">JIM Exam Vault</h1>
