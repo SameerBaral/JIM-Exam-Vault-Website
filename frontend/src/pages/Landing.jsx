@@ -88,7 +88,7 @@ const Landing = () => {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-400 leading-relaxed mb-8">
-            Access class test archives (CT-1 & CT-2) alongside official <strong className="text-slate-200 font-semibold underline decoration-blue-500/60 decoration-2 underline-offset-4">Last 5 Years AKTU Question Papers</strong>.
+            Access class test archives (CT-1 & CT-2) alongside official <strong className="text-slate-200 font-semibold">Last 5 Years AKTU Question Papers</strong>.
             Organized folder-wise for seamless exam preparation.
           </p>
 
