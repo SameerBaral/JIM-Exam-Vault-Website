@@ -51,7 +51,7 @@ const Landing = () => {
             {user ? (
               <button
                 onClick={() => navigate('/dashboard')}
-                className="flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl shadow-md transition transform active:scale-95 whitespace-nowrap"
+                className="flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold rounded-xl sm:rounded-2xl shadow-md transition transform active:scale-95 whitespace-nowrap cursor-pointer"
               >
                 <span>Dashboard</span>
                 <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
