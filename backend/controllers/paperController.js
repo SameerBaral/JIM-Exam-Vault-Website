@@ -6,39 +6,40 @@ const axios = require('axios');
 const path = require('path');
 const fs = require('fs');
 
+// Synchronous in-memory lock map to eliminate Node.js async race conditions
+const recentActivityMap = new Map();
+
 // Helper to record view/download paper activities in MongoDB
 const recordActivity = async (paperId, req, action) => {
   try {
-    const userId = req.user?._id || null;
-    const userEmail = req.user ? req.user.email : '';
+    const userId = req.user?._id?.toString() || '';
+    const userEmail = req.user?.email || '';
     const userName = req.user ? (req.user.name || req.user.username) : 'Guest Student';
     const ipAddress = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '';
+    const lockKey = `${paperId}_${action}_${userId || userEmail || ipAddress}`;
 
-    // Deduplication Window: Prevent identical logs for same paper & user/email/IP within 5 seconds
-    const fiveSecondsAgo = new Date(Date.now() - 5000);
-    const filter = {
-      paper: paperId,
-      action: action,
-      createdAt: { $gte: fiveSecondsAgo },
-    };
-    if (userId) {
-      filter.user = userId;
-    } else if (userEmail) {
-      filter.userEmail = userEmail;
-    } else {
-      filter.ipAddress = ipAddress;
+    const now = Date.now();
+    const lastTimestamp = recentActivityMap.get(lockKey);
+
+    // Block concurrent / rapid duplicate requests within 10 seconds synchronously before any DB call!
+    if (lastTimestamp && now - lastTimestamp < 10000) {
+      return;
     }
 
-    const existingLog = await PaperActivity.findOne(filter);
-    if (existingLog) {
-      return; // Ignore duplicate log within 5-second window
+    recentActivityMap.set(lockKey, now);
+
+    // Periodically clean up old keys from memory
+    if (recentActivityMap.size > 1000) {
+      for (const [k, time] of recentActivityMap.entries()) {
+        if (now - time > 60000) recentActivityMap.delete(k);
+      }
     }
 
     const timestampIST = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
     await PaperActivity.create({
       paper: paperId,
-      user: userId,
+      user: req.user?._id || null,
       userName,
       userEmail,
       action,
@@ -362,7 +363,7 @@ const getPaperAnalytics = async (req, res) => {
     // Clean up test guest records so analytics displays real student user profiles
     await PaperActivity.deleteMany({ userName: 'Guest Student' });
 
-    // Clean up historical duplicate logs created within 5 seconds of each other
+    // Clean up historical duplicate logs created within 10 seconds of each other
     const allLogs = await PaperActivity.find().sort({ createdAt: 1 });
     const duplicateIds = [];
     for (let i = 0; i < allLogs.length - 1; i++) {
@@ -372,7 +373,7 @@ const getPaperAnalytics = async (req, res) => {
         current.paper?.toString() === next.paper?.toString() &&
         current.action === next.action &&
         (current.userEmail === next.userEmail || (current.user && current.user.toString() === next.user?.toString())) &&
-        Math.abs(new Date(next.createdAt) - new Date(current.createdAt)) <= 5000
+        Math.abs(new Date(next.createdAt) - new Date(current.createdAt)) <= 10000
       ) {
         duplicateIds.push(next._id);
         i++; // skip next since flagged as duplicate
@@ -380,6 +381,18 @@ const getPaperAnalytics = async (req, res) => {
     }
     if (duplicateIds.length > 0) {
       await PaperActivity.deleteMany({ _id: { $in: duplicateIds } });
+    }
+
+    // Sync paper document viewsCount & downloadsCount with actual clean activity records
+    const allPapers = await Paper.find();
+    for (const p of allPapers) {
+      const actualViews = await PaperActivity.countDocuments({ paper: p._id, action: 'view' });
+      const actualDownloads = await PaperActivity.countDocuments({ paper: p._id, action: 'download' });
+      if (p.viewsCount !== actualViews || p.downloadsCount !== actualDownloads) {
+        p.viewsCount = actualViews;
+        p.downloadsCount = actualDownloads;
+        await p.save();
+      }
     }
 
     const totalViews = await PaperActivity.countDocuments({ action: 'view' });
