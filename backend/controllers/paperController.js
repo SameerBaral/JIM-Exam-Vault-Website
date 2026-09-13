@@ -226,6 +226,13 @@ const viewPaper = async (req, res) => {
       return res.status(404).json({ message: 'Paper not found' });
     }
 
+    // Record download activity if accessed directly (outside iframe), or if download query is specified
+    const fetchDest = req.headers['sec-fetch-dest'];
+    const isDirectAccess = fetchDest && fetchDest !== 'iframe' && fetchDest !== 'embed';
+    if (isDirectAccess || req.query.download === 'true' || req.query.action === 'download') {
+      recordActivity(paper._id, req, 'download');
+    }
+
     const isImage = /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl);
     const isPdf = paper.fileUrl.toLowerCase().endsWith('.pdf');
     const isCloudinaryImage = paper.fileUrl.includes('/image/upload/');
@@ -369,7 +376,7 @@ const getPaperAnalytics = async (req, res) => {
 
 // @desc    Explicitly track paper view/preview by authenticated user
 // @route   POST /api/papers/track-view/:id
-// @access  Private
+// @access  Public/Private
 const trackView = async (req, res) => {
   try {
     const paper = await Paper.findById(req.params.id);
@@ -384,6 +391,23 @@ const trackView = async (req, res) => {
   }
 };
 
+// @desc    Explicitly track paper download by user
+// @route   POST /api/papers/track-download/:id
+// @access  Public/Private
+const trackDownload = async (req, res) => {
+  try {
+    const paper = await Paper.findById(req.params.id);
+    if (!paper) {
+      return res.status(404).json({ message: 'Paper not found' });
+    }
+
+    await recordActivity(paper._id, req, 'download');
+    res.json({ message: 'Download tracked successfully' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 module.exports = {
   uploadPaper,
   getPapers,
@@ -391,6 +415,7 @@ module.exports = {
   downloadPaper,
   viewPaper,
   trackView,
+  trackDownload,
   updatePaper,
   deletePaper,
   getPaperAnalytics,
