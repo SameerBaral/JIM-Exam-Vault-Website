@@ -61,12 +61,8 @@ const PdfPreviewModal = ({ paper, onClose }) => {
   const handleResetZoom = () => setZoom(100);
 
   const handleDownload = async () => {
+    if (downloading) return;
     setDownloading(true);
-    if (paper && paper._id) {
-      API.post(`/papers/track-download/${paper._id}`).catch((err) => {
-        console.warn('Track download error:', err.message);
-      });
-    }
     try {
       const response = await API.get(`/papers/download/${paper._id}`, {
         responseType: 'blob',

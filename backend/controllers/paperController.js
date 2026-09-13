@@ -9,14 +9,36 @@ const fs = require('fs');
 // Helper to record view/download paper activities in MongoDB
 const recordActivity = async (paperId, req, action) => {
   try {
-    const timestampIST = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
-    const userName = req.user ? (req.user.name || req.user.username) : 'Guest Student';
+    const userId = req.user?._id || null;
     const userEmail = req.user ? req.user.email : '';
+    const userName = req.user ? (req.user.name || req.user.username) : 'Guest Student';
     const ipAddress = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '';
+
+    // Deduplication Window: Prevent identical logs for same paper & user/email/IP within 5 seconds
+    const fiveSecondsAgo = new Date(Date.now() - 5000);
+    const filter = {
+      paper: paperId,
+      action: action,
+      createdAt: { $gte: fiveSecondsAgo },
+    };
+    if (userId) {
+      filter.user = userId;
+    } else if (userEmail) {
+      filter.userEmail = userEmail;
+    } else {
+      filter.ipAddress = ipAddress;
+    }
+
+    const existingLog = await PaperActivity.findOne(filter);
+    if (existingLog) {
+      return; // Ignore duplicate log within 5-second window
+    }
+
+    const timestampIST = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
     await PaperActivity.create({
       paper: paperId,
-      user: req.user?._id || null,
+      user: userId,
       userName,
       userEmail,
       action,
@@ -226,13 +248,6 @@ const viewPaper = async (req, res) => {
       return res.status(404).json({ message: 'Paper not found' });
     }
 
-    // Record download activity if accessed directly (outside iframe), or if download query is specified
-    const fetchDest = req.headers['sec-fetch-dest'];
-    const isDirectAccess = fetchDest && fetchDest !== 'iframe' && fetchDest !== 'embed';
-    if (isDirectAccess || req.query.download === 'true' || req.query.action === 'download') {
-      recordActivity(paper._id, req, 'download');
-    }
-
     const isImage = /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl);
     const isPdf = paper.fileUrl.toLowerCase().endsWith('.pdf');
     const isCloudinaryImage = paper.fileUrl.includes('/image/upload/');
@@ -346,6 +361,26 @@ const getPaperAnalytics = async (req, res) => {
   try {
     // Clean up test guest records so analytics displays real student user profiles
     await PaperActivity.deleteMany({ userName: 'Guest Student' });
+
+    // Clean up historical duplicate logs created within 5 seconds of each other
+    const allLogs = await PaperActivity.find().sort({ createdAt: 1 });
+    const duplicateIds = [];
+    for (let i = 0; i < allLogs.length - 1; i++) {
+      const current = allLogs[i];
+      const next = allLogs[i + 1];
+      if (
+        current.paper?.toString() === next.paper?.toString() &&
+        current.action === next.action &&
+        (current.userEmail === next.userEmail || (current.user && current.user.toString() === next.user?.toString())) &&
+        Math.abs(new Date(next.createdAt) - new Date(current.createdAt)) <= 5000
+      ) {
+        duplicateIds.push(next._id);
+        i++; // skip next since flagged as duplicate
+      }
+    }
+    if (duplicateIds.length > 0) {
+      await PaperActivity.deleteMany({ _id: { $in: duplicateIds } });
+    }
 
     const totalViews = await PaperActivity.countDocuments({ action: 'view' });
     const totalDownloads = await PaperActivity.countDocuments({ action: 'download' });

@@ -240,6 +240,7 @@ const Dashboard = () => {
   };
 
   const handleDownloadPaper = async (paper) => {
+    if (downloadingId === paper._id) return;
     setDownloadingId(paper._id);
     try {
       const response = await API.get(`/papers/download/${paper._id}`, {
