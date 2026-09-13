@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import API from '../services/api';
-import { X, Download, ZoomIn, ZoomOut, RotateCcw, FileText, Image as ImageIcon, Layers, FileCode } from 'lucide-react';
+import { X, Download, ZoomIn, ZoomOut, RotateCcw, FileText, Image as ImageIcon } from 'lucide-react';
 
 const getCloudinaryPageUrl = (fileUrl, pageNum = 1) => {
   if (!fileUrl || typeof fileUrl !== 'string') return fileUrl;
@@ -14,15 +14,10 @@ const PdfPreviewModal = ({ paper, onClose }) => {
   const [zoom, setZoom] = useState(100);
   const [downloading, setDownloading] = useState(false);
   const [pageCount, setPageCount] = useState(paper?.pageCount || 1);
+  const [viewMode, setViewMode] = useState('images');
 
   const isImageFile = paper ? /\.(jpg|jpeg|png|webp)$/i.test(paper.fileUrl) : false;
   const isCloudinary = paper ? paper.fileUrl.includes('/upload/') : false;
-  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
-
-  // Use 'images' viewMode by default on mobile or if Cloudinary PDF, 'iframe' on desktop
-  const [viewMode, setViewMode] = useState(
-    isImageFile ? 'images' : isMobile || isCloudinary ? 'images' : 'iframe'
-  );
 
   useEffect(() => {
     if (paper && paper._id) {
@@ -127,59 +122,31 @@ const PdfPreviewModal = ({ paper, onClose }) => {
 
           {/* Controls Bar */}
           <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3 border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-800">
-            {/* View Mode Toggle for Cloudinary PDFs */}
-            {!isImageFile && isCloudinary && (
-              <div className="flex items-center bg-slate-800 border border-slate-700 rounded-xl p-1 text-slate-300 text-xs">
-                <button
-                  onClick={() => setViewMode('images')}
-                  className={`px-2.5 py-1.5 rounded-lg transition font-medium flex items-center gap-1 ${
-                    viewMode === 'images' ? 'bg-blue-600 text-white shadow' : 'hover:text-white'
-                  }`}
-                  title="View pages as high-resolution images"
-                >
-                  <Layers className="w-3.5 h-3.5" />
-                  <span>Page View</span>
-                </button>
-                <button
-                  onClick={() => setViewMode('iframe')}
-                  className={`px-2.5 py-1.5 rounded-lg transition font-medium flex items-center gap-1 ${
-                    viewMode === 'iframe' ? 'bg-blue-600 text-white shadow' : 'hover:text-white'
-                  }`}
-                  title="View raw PDF file"
-                >
-                  <FileCode className="w-3.5 h-3.5" />
-                  <span>Native PDF</span>
-                </button>
-              </div>
-            )}
-
             {/* Zoom Controls */}
-            {(isImageFile || viewMode === 'images') && (
-              <div className="flex items-center bg-slate-800 border border-slate-700 rounded-xl p-1 text-slate-300">
-                <button
-                  onClick={handleZoomOut}
-                  title="Zoom Out"
-                  className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition"
-                >
-                  <ZoomOut className="w-4 h-4" />
-                </button>
-                <span className="text-xs font-mono px-2 text-slate-400">{zoom}%</span>
-                <button
-                  onClick={handleZoomIn}
-                  title="Zoom In"
-                  className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition"
-                >
-                  <ZoomIn className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={handleResetZoom}
-                  title="Reset Size"
-                  className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition border-l border-slate-700 ml-1"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            )}
+            <div className="flex items-center bg-slate-800 border border-slate-700 rounded-xl p-1 text-slate-300">
+              <button
+                onClick={handleZoomOut}
+                title="Zoom Out"
+                className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition"
+              >
+                <ZoomOut className="w-4 h-4" />
+              </button>
+              <span className="text-xs font-mono px-2 text-slate-400">{zoom}%</span>
+              <button
+                onClick={handleZoomIn}
+                title="Zoom In"
+                className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition"
+              >
+                <ZoomIn className="w-4 h-4" />
+              </button>
+              <button
+                onClick={handleResetZoom}
+                title="Reset Size"
+                className="p-1.5 hover:bg-slate-700 hover:text-white rounded-lg transition border-l border-slate-700 ml-1"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            </div>
 
             <button
               onClick={handleDownload}
