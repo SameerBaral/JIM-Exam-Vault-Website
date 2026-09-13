@@ -26,12 +26,15 @@ const Footer = () => {
             </Link>
 
             <p className="text-xs sm:text-sm md:text-base text-slate-400 leading-relaxed max-w-xl">
-              Official student question paper archives for Jagran Institute of Management, Kanpur. Access class test papers (CT-1 & CT-2) and semester question resources organized folder-wise for seamless exam preparation.
+              Official student question paper archives for Jagran Institute of Management, Kanpur. Access class test papers (CT-1 & CT-2) and <strong className="text-slate-300 font-semibold">Last 5 Years AKTU Question Papers</strong> organized folder-wise for seamless exam preparation.
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-2 text-xs sm:text-sm font-semibold">
               <span className="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 px-3 py-1.5 rounded-full text-blue-400">
                 <GraduationCap className="w-4 h-4 shrink-0" /> Kanpur Campus
+              </span>
+              <span className="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 px-3 py-1.5 rounded-full text-amber-400">
+                <BookOpen className="w-4 h-4 shrink-0" /> AKTU 5-Yr Archives
               </span>
               <span className="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 px-3 py-1.5 rounded-full text-emerald-400">
                 <ShieldCheck className="w-4 h-4 shrink-0" /> Verified Question Archives
