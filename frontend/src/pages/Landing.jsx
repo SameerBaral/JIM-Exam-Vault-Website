@@ -77,8 +77,8 @@ const Landing = () => {
           <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-slate-700/80 mb-6 text-xs sm:text-sm font-medium text-blue-400 shadow-xl backdrop-blur-md">
             <GraduationCap className="w-4 h-4 text-indigo-400" />
             <span>Official Student Resource Vault • CT Papers & Last 5 Years AKTU Papers</span>
-            <span className="bg-amber-500/20 text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1">
-              <Sparkles className="w-3 h-3 text-amber-400" /> AKTU 2019-2024
+            <span className="bg-blue-500/20 text-blue-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-blue-500/30 flex items-center gap-1">
+              <Sparkles className="w-3 h-3 text-indigo-400" /> AKTU Papers
             </span>
           </div>
 
@@ -90,7 +90,7 @@ const Landing = () => {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-400 leading-relaxed mb-8">
-            Access class test archives (CT-1 & CT-2) alongside official <strong className="text-slate-200 font-semibold underline decoration-amber-500/60 decoration-2 underline-offset-4">Last 5 Years AKTU Question Papers</strong>.
+            Access class test archives (CT-1 & CT-2) alongside official <strong className="text-slate-200 font-semibold underline decoration-blue-500/60 decoration-2 underline-offset-4">Last 5 Years AKTU Question Papers</strong>.
             Organized folder-wise for seamless exam preparation.
           </p>
 
@@ -138,7 +138,7 @@ const Landing = () => {
                 </div>
                 <div className="h-6 sm:h-8 w-px bg-slate-700/80"></div>
                 <div>
-                  <span className="block text-amber-400 text-sm sm:text-base font-extrabold">CT-1, CT-2 & AKTU 5-Yr</span>
+                  <span className="block text-indigo-400 text-sm sm:text-base font-extrabold">CT-1, CT-2 & AKTU 5-Yr</span>
                   <span className="text-slate-400 text-[10px] sm:text-xs">Exams & Papers Archives</span>
                 </div>
               </div>
@@ -148,22 +148,22 @@ const Landing = () => {
 
         {/* AKTU Papers Feature Highlight Banner */}
         <div className="mt-12 max-w-5xl mx-auto">
-          <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-blue-950/80 via-indigo-950/70 to-slate-900/90 border border-amber-500/40 shadow-2xl shadow-amber-500/10 overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-blue-950/80 via-indigo-950/80 to-slate-900/90 border border-blue-500/40 shadow-2xl shadow-blue-500/10 overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-3 text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase tracking-wider">
-                  <Award className="w-3.5 h-3.5 text-amber-400" /> High Demand Exam Resource
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold uppercase tracking-wider">
+                  <Award className="w-3.5 h-3.5 text-blue-400" /> High Demand Exam Resource
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
                   Last 5 Years AKTU Question Papers Included! 📜
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                  We have integrated complete <span className="text-amber-300 font-semibold">AKTU Previous Year Question Papers (2019 - 2024)</span> for all subjects & semesters. Easily analyze repeat questions, exam patterns, and university scoring trends before your exams.
+                  We have integrated complete <span className="text-blue-400 font-semibold">AKTU Previous Year Question Papers</span> for all subjects & semesters. Easily analyze repeat questions, exam patterns, and university scoring trends before your exams.
                 </p>
                 <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-300 pt-1">
                   <span className="flex items-center gap-1.5 text-emerald-400">
-                    <ShieldCheck className="w-4 h-4" /> 2019 - 2024 End-Sem Papers
+                    <ShieldCheck className="w-4 h-4" /> End-Sem AKTU Question Archives
                   </span>
                   <span className="flex items-center gap-1.5 text-indigo-300">
                     <FolderTree className="w-4 h-4" /> Organized Subject-Wise
@@ -176,7 +176,7 @@ const Landing = () => {
               <div className="shrink-0 w-full md:w-auto">
                 <Link
                   to="/login"
-                  className="w-full md:w-auto px-6 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm rounded-xl shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 transition transform active:scale-95 whitespace-nowrap"
+                  className="w-full md:w-auto px-6 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 transition transform active:scale-95 whitespace-nowrap"
                 >
                   <FileText className="w-4 h-4" />
                   <span>Explore AKTU Papers</span>
@@ -196,11 +196,11 @@ const Landing = () => {
             <span className="text-xs sm:text-sm text-slate-400">Free for Students</span>
           </div>
           <div className="relative">
-            <span className="block text-2xl sm:text-4xl font-extrabold text-amber-400">Last 5 Years</span>
+            <span className="block text-2xl sm:text-4xl font-extrabold text-indigo-400">Last 5 Years</span>
             <span className="text-xs sm:text-sm text-slate-300 font-medium">AKTU Question Papers</span>
           </div>
           <div>
-            <span className="block text-xl sm:text-2xl lg:text-3xl font-extrabold text-indigo-400">CT-1 & CT-2</span>
+            <span className="block text-xl sm:text-2xl lg:text-3xl font-extrabold text-purple-400">CT-1 & CT-2</span>
             <span className="text-xs sm:text-sm text-slate-400">Class Test Papers Included</span>
           </div>
           <div>
@@ -221,16 +221,16 @@ const Landing = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Benefit 1 - AKTU Papers Highlight */}
-          <div className="glass-card p-8 rounded-3xl border border-amber-500/30 relative overflow-hidden bg-gradient-to-b from-amber-500/5 to-transparent">
-            <div className="p-3.5 bg-amber-600/10 text-amber-400 rounded-2xl w-fit mb-6 border border-amber-500/20">
+          <div className="glass-card p-8 rounded-3xl border border-blue-500/30 relative overflow-hidden bg-gradient-to-b from-blue-500/5 to-transparent">
+            <div className="p-3.5 bg-blue-600/10 text-blue-400 rounded-2xl w-fit mb-6 border border-blue-500/20">
               <History className="w-7 h-7" />
             </div>
-            <div className="inline-block px-2.5 py-0.5 mb-2 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider border border-amber-500/30">
+            <div className="inline-block px-2.5 py-0.5 mb-2 rounded-md bg-blue-500/20 text-blue-300 text-[10px] font-bold uppercase tracking-wider border border-blue-500/30">
               Featured Vault
             </div>
             <h3 className="text-xl font-bold text-white mb-2">Last 5 Years AKTU Papers</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Comprehensive collection of AKTU semester exam question papers (2019 - 2024) to help you analyze key topics and scoring patterns.
+              Comprehensive collection of AKTU semester exam question papers to help you analyze key topics and scoring patterns.
             </p>
           </div>
 
@@ -309,11 +309,11 @@ const Landing = () => {
             </p>
           </div>
 
-          <div className="glass-card p-6 rounded-3xl relative border border-amber-500/20">
-            <span className="text-4xl font-black text-amber-500/30 mb-4 block">02</span>
+          <div className="glass-card p-6 rounded-3xl relative border border-indigo-500/20">
+            <span className="text-4xl font-black text-indigo-500/30 mb-4 block">02</span>
             <h3 className="text-lg sm:text-xl font-bold text-white mb-2">Browse Semesters & Folders</h3>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Select your semester and explore folders for CT-1, CT-2 & <strong className="text-amber-300">Last 5 Years AKTU Semester Papers</strong>.
+              Select your semester and explore folders for CT-1, CT-2 & <strong className="text-indigo-300">Last 5 Years AKTU Semester Papers</strong>.
             </p>
           </div>
 

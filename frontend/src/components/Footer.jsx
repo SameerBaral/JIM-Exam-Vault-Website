@@ -33,7 +33,7 @@ const Footer = () => {
               <span className="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 px-3 py-1.5 rounded-full text-blue-400">
                 <GraduationCap className="w-4 h-4 shrink-0" /> Kanpur Campus
               </span>
-              <span className="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 px-3 py-1.5 rounded-full text-amber-400">
+              <span className="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 px-3 py-1.5 rounded-full text-indigo-400">
                 <BookOpen className="w-4 h-4 shrink-0" /> AKTU 5-Yr Archives
               </span>
               <span className="flex items-center gap-1.5 bg-slate-900 border border-slate-700/80 px-3 py-1.5 rounded-full text-emerald-400">
