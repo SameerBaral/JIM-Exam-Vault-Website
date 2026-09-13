@@ -2,7 +2,7 @@ import React from 'react';
 
 const Logo = ({ className = "w-6 h-6 sm:w-7 sm:h-7", containerClassName = "p-2 sm:p-2.5" }) => {
   return (
-    <div className={`${containerClassName} bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 rounded-xl sm:rounded-2xl shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform shrink-0 flex items-center justify-center`}>
+    <div className={`${containerClassName} bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 rounded-xl sm:rounded-2xl shadow-lg shadow-blue-500/25 shrink-0 flex items-center justify-center`}>
       <svg className={`${className} text-white`} viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
         {/* Outer Shield Frame */}
         <path 
