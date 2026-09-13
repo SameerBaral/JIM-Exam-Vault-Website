@@ -12,7 +12,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 mb-10 pb-10 border-b border-slate-800/80 items-start">
           {/* Brand Column */}
           <div className="md:col-span-2 space-y-4">
-            <Link to="/dashboard" className="flex items-center gap-3 group w-fit">
+            <div className="flex items-center gap-3 w-fit">
               <Logo containerClassName="p-2.5 sm:p-3" className="w-6 h-6 sm:w-7 sm:h-7" />
               <div>
                 <h3 className="font-extrabold text-lg sm:text-2xl text-white tracking-wide leading-none">
@@ -22,7 +22,7 @@ const Footer = () => {
                   Jagran Student Resource Vault
                 </p>
               </div>
-            </Link>
+            </div>
 
             <p className="text-xs sm:text-sm md:text-base text-slate-400 leading-relaxed max-w-xl">
               Official student question paper archives for Jagran Institute of Management, Kanpur. Access class test papers (CT-1 & CT-2) and <strong className="text-slate-300 font-semibold">Last 5 Years AKTU Question Papers</strong> organized folder-wise for seamless exam preparation.
