@@ -9,6 +9,7 @@ const {
   updatePaper,
   deletePaper,
   getPaperAnalytics,
+  exportActivityLogs,
   trackView,
   trackDownload,
 } = require('../controllers/paperController');
@@ -25,6 +26,7 @@ router.get('/view/:id', optionalProtect, viewPaper);
 router.post('/track-view/:id', optionalProtect, trackView);
 router.post('/track-download/:id', optionalProtect, trackDownload);
 router.get('/analytics', protect, admin, getPaperAnalytics);
+router.get('/analytics/export-logs', protect, admin, exportActivityLogs);
 
 router.route('/:id')
   .put(protect, admin, updatePaper)

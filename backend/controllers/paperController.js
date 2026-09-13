@@ -456,6 +456,49 @@ const trackDownload = async (req, res) => {
   }
 };
 
+// @desc    Export ALL activity logs as CSV sheet (from inception to present)
+// @route   GET /api/papers/analytics/export-logs
+// @access  Private/Admin
+const exportActivityLogs = async (req, res) => {
+  try {
+    const allLogs = await PaperActivity.find()
+      .populate('paper', 'title subject semester')
+      .populate('user', 'name email username role')
+      .sort({ createdAt: -1 });
+
+    const escapeCsv = (str) => {
+      if (!str) return '""';
+      const clean = String(str).replace(/"/g, '""');
+      return `"${clean}"`;
+    };
+
+    let csvContent = 'Log ID,Timestamp (IST),Student Name,Email Address,Action,Paper Title,Subject,Semester,IP Address\n';
+
+    allLogs.forEach((log, index) => {
+      const logNum = allLogs.length - index;
+      const timestamp = log.timestampIST || new Date(log.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+      const name = log.userName || log.user?.name || 'Guest Student';
+      const email = log.userEmail || log.user?.email || 'N/A';
+      const action = (log.action || 'view').toUpperCase();
+      const paperTitle = log.paper?.title || 'N/A';
+      const subject = log.paper?.subject || 'N/A';
+      const semester = log.paper?.semester || 'N/A';
+      const ip = log.ipAddress || 'N/A';
+
+      csvContent += `${logNum},${escapeCsv(timestamp)},${escapeCsv(name)},${escapeCsv(email)},${escapeCsv(action)},${escapeCsv(paperTitle)},${escapeCsv(subject)},${escapeCsv(semester)},${escapeCsv(ip)}\n`;
+    });
+
+    const filename = `JIM_Exam_Vault_All_Activity_Logs_${new Date().toISOString().slice(0, 10)}.csv`;
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.status(200).send(csvContent);
+  } catch (error) {
+    console.error('Error exporting logs:', error);
+    res.status(500).json({ message: error.message || 'Error exporting logs' });
+  }
+};
+
 module.exports = {
   uploadPaper,
   getPapers,
@@ -467,4 +510,5 @@ module.exports = {
   updatePaper,
   deletePaper,
   getPaperAnalytics,
+  exportActivityLogs,
 };

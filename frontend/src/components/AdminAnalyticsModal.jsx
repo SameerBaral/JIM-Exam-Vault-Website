@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import toast from 'react-hot-toast';
 import API from '../services/api';
 import {
   BarChart3,
@@ -16,6 +17,9 @@ import {
   ChevronRight,
   User,
   LogOut,
+  FileSpreadsheet,
+  Trash2,
+  RotateCcw,
 } from 'lucide-react';
 
 const AdminAnalyticsModal = ({ isOpen, onClose }) => {
@@ -26,6 +30,10 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
   const [activeTab, setActiveTab] = useState('users'); // 'users' | 'paperSummary' | 'logs'
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedStudent, setSelectedStudent] = useState(null);
+  const [exportingLogs, setExportingLogs] = useState(false);
+  const [clearedLogsTime, setClearedLogsTime] = useState(() => {
+    return localStorage.getItem('adminClearedLogsTimestamp') || null;
+  });
 
   const fetchAnalyticsData = async () => {
     setLoading(true);
@@ -45,6 +53,44 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
     }
   };
 
+  const handleDownloadLogSheet = async () => {
+    setExportingLogs(true);
+    try {
+      const response = await API.get('/papers/analytics/export-logs', {
+        responseType: 'blob',
+      });
+      const blob = new Blob([response.data], { type: 'text/csv;charset=utf-8;' });
+      const downloadUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = downloadUrl;
+      const fileName = `JIM_Exam_Vault_All_Activity_Logs_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.setAttribute('download', fileName);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(downloadUrl);
+      toast.success('Full activity log sheet downloaded successfully!');
+    } catch (err) {
+      console.error('Error exporting log sheet:', err);
+      toast.error('Failed to download log sheet');
+    } finally {
+      setExportingLogs(false);
+    }
+  };
+
+  const handleClearFeed = () => {
+    const now = new Date().toISOString();
+    localStorage.setItem('adminClearedLogsTimestamp', now);
+    setClearedLogsTime(now);
+    toast.success('Live feed logs cleared from display.');
+  };
+
+  const handleRestoreFeed = () => {
+    localStorage.removeItem('adminClearedLogsTimestamp');
+    setClearedLogsTime(null);
+    toast.success('All live feed logs restored to display.');
+  };
+
   useEffect(() => {
     if (isOpen) {
       fetchAnalyticsData();
@@ -59,6 +105,11 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
       u.email?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       u.username?.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  const displayLogs = (data.recentLogs || []).filter((log) => {
+    if (!clearedLogsTime) return true;
+    return new Date(log.createdAt) > new Date(clearedLogsTime);
+  });
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-slate-950/90 backdrop-blur-md overflow-y-auto">
@@ -164,7 +215,7 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
               }`}
             >
               <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              <span>Live Logs ({data.recentLogs?.length || 0})</span>
+              <span>Live Logs ({displayLogs.length})</span>
             </button>
           </div>
 
@@ -417,85 +468,138 @@ const AdminAnalyticsModal = ({ isOpen, onClose }) => {
               </div>
             )
           ) : (
-            /* Tab 3: Real-Time Live Logs Stream - Zero Overlap Fix */
-            data.recentLogs.length === 0 ? (
-              <div className="text-center py-12 text-slate-400">
-                <Clock className="w-10 h-10 mx-auto text-slate-600 mb-2" />
-                <p className="text-sm font-medium">No live activity logs recorded yet.</p>
+            /* Tab 3: Real-Time Live Logs Stream */
+            <div className="space-y-3">
+              {/* Action Bar for Live Logs: Download Sheet & Clear Feed */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 bg-slate-900/90 border border-slate-800 rounded-2xl shadow-sm">
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-purple-400 shrink-0" />
+                  <span className="text-xs sm:text-sm font-bold text-white">Live Activity Stream</span>
+                  <span className="text-[11px] text-slate-400 font-mono">({displayLogs.length} shown)</span>
+                </div>
+
+                <div className="flex items-center gap-2 flex-wrap">
+                  {/* Download Complete Master Log Sheet (CSV) */}
+                  <button
+                    type="button"
+                    onClick={handleDownloadLogSheet}
+                    disabled={exportingLogs}
+                    className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white rounded-xl border border-emerald-500/30 text-xs font-semibold transition disabled:opacity-50"
+                    title="Export complete master activity log sheet (CSV) from site inception to present moment"
+                  >
+                    {exportingLogs ? (
+                      <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                    ) : (
+                      <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
+                    )}
+                    <span>{exportingLogs ? 'Exporting...' : 'Download Log Sheet'}</span>
+                  </button>
+
+                  {/* Clear Live Logs from UI view */}
+                  <button
+                    type="button"
+                    onClick={handleClearFeed}
+                    className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-1.5 bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white rounded-xl border border-rose-500/30 text-xs font-semibold transition"
+                    title="Clear live feed logs from display view (Master database archive remains untouched)"
+                  >
+                    <Trash2 className="w-3.5 h-3.5 text-rose-400" />
+                    <span>Clear Live Logs</span>
+                  </button>
+                </div>
               </div>
-            ) : (
-              <div className="space-y-2.5">
-                {data.recentLogs.map((log) => {
-                  let badgeClass = 'bg-blue-500/20 text-blue-400 border-blue-500/30';
-                  let actionLabel = 'VIEWED';
-                  let ActionIcon = Eye;
 
-                  if (log.action === 'download') {
-                    badgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
-                    actionLabel = 'DOWNLOADED';
-                    ActionIcon = Download;
-                  } else if (log.action === 'bookmark_add') {
-                    badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/30';
-                    actionLabel = 'SAVED BOOKMARK';
-                    ActionIcon = Bookmark;
-                  } else if (log.action === 'bookmark_remove') {
-                    badgeClass = 'bg-rose-500/20 text-rose-400 border-rose-500/30';
-                    actionLabel = 'REMOVED BOOKMARK';
-                    ActionIcon = Bookmark;
-                  } else if (log.action === 'login') {
-                    badgeClass = 'bg-purple-500/20 text-purple-300 border-purple-500/30';
-                    actionLabel = 'LOGGED IN';
-                    ActionIcon = UserCheck;
-                  } else if (log.action === 'logout') {
-                    badgeClass = 'bg-slate-700/60 text-slate-300 border-slate-600/50';
-                    actionLabel = 'LOGGED OUT';
-                    ActionIcon = LogOut;
-                  }
-
-                  return (
-                    <div
-                      key={log._id}
-                      className="p-3 sm:p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:border-slate-700 transition shadow-sm"
+              {displayLogs.length === 0 ? (
+                <div className="text-center py-10 bg-slate-900/40 rounded-2xl border border-slate-800/80 p-6 space-y-3">
+                  <Clock className="w-10 h-10 mx-auto text-slate-600" />
+                  <p className="text-sm font-semibold text-slate-200">Live feed logs cleared from view.</p>
+                  <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+                    New real-time student activities will stream in here automatically. All historical logs from site inception are permanently saved in the master database and can be exported anytime via <strong className="text-emerald-400 font-semibold">Download Log Sheet</strong>.
+                  </p>
+                  {clearedLogsTime && (
+                    <button
+                      type="button"
+                      onClick={handleRestoreFeed}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 transition shadow-sm mt-1"
                     >
-                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                        <span className={`p-2 rounded-xl shrink-0 border mt-0.5 ${badgeClass}`}>
-                          <ActionIcon className="w-4 h-4" />
-                        </span>
-                        <div className="min-w-0 flex-1 space-y-1">
-                          {/* Row 1: User Name & Action Badge */}
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-bold text-slate-100">{log.userName}</span>
-                            <span className={`px-2 py-0.5 rounded-md font-extrabold uppercase text-[9px] border ${badgeClass}`}>
-                              {actionLabel}
-                            </span>
+                      <RotateCcw className="w-3.5 h-3.5 text-blue-400" />
+                      <span>Restore Hidden Feed Logs</span>
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-2.5">
+                  {displayLogs.map((log) => {
+                    let badgeClass = 'bg-blue-500/20 text-blue-400 border-blue-500/30';
+                    let actionLabel = 'VIEWED';
+                    let ActionIcon = Eye;
+
+                    if (log.action === 'download') {
+                      badgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+                      actionLabel = 'DOWNLOADED';
+                      ActionIcon = Download;
+                    } else if (log.action === 'bookmark_add') {
+                      badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+                      actionLabel = 'SAVED BOOKMARK';
+                      ActionIcon = Bookmark;
+                    } else if (log.action === 'bookmark_remove') {
+                      badgeClass = 'bg-rose-500/20 text-rose-400 border-rose-500/30';
+                      actionLabel = 'REMOVED BOOKMARK';
+                      ActionIcon = Bookmark;
+                    } else if (log.action === 'login') {
+                      badgeClass = 'bg-purple-500/20 text-purple-300 border-purple-500/30';
+                      actionLabel = 'LOGGED IN';
+                      ActionIcon = UserCheck;
+                    } else if (log.action === 'logout') {
+                      badgeClass = 'bg-slate-700/60 text-slate-300 border-slate-600/50';
+                      actionLabel = 'LOGGED OUT';
+                      ActionIcon = LogOut;
+                    }
+
+                    return (
+                      <div
+                        key={log._id}
+                        className="p-3 sm:p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:border-slate-700 transition shadow-sm"
+                      >
+                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                          <span className={`p-2 rounded-xl shrink-0 border mt-0.5 ${badgeClass}`}>
+                            <ActionIcon className="w-4 h-4" />
+                          </span>
+                          <div className="min-w-0 flex-1 space-y-1">
+                            {/* Row 1: User Name & Action Badge */}
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className="font-bold text-slate-100">{log.userName}</span>
+                              <span className={`px-2 py-0.5 rounded-md font-extrabold uppercase text-[9px] border ${badgeClass}`}>
+                                {actionLabel}
+                              </span>
+                            </div>
+
+                            {/* Row 2: User Email (if present) */}
+                            {log.userEmail && (
+                              <div className="text-[11px] text-slate-400 font-mono break-all">
+                                {log.userEmail}
+                              </div>
+                            )}
+
+                            {/* Row 3: Paper Name (if present) */}
+                            {log.paper?.title && (
+                              <div className="text-[11px] text-slate-300 break-words leading-snug">
+                                Paper: <span className="text-indigo-300 font-semibold">{log.paper.title}</span>
+                                {log.paper.subject && <span className="text-slate-400"> ({log.paper.subject})</span>}
+                              </div>
+                            )}
                           </div>
+                        </div>
 
-                          {/* Row 2: User Email (if present) */}
-                          {log.userEmail && (
-                            <div className="text-[11px] text-slate-400 font-mono break-all">
-                              {log.userEmail}
-                            </div>
-                          )}
-
-                          {/* Row 3: Paper Name (if present) */}
-                          {log.paper?.title && (
-                            <div className="text-[11px] text-slate-300 break-words leading-snug">
-                              Paper: <span className="text-indigo-300 font-semibold">{log.paper.title}</span>
-                              {log.paper.subject && <span className="text-slate-400"> ({log.paper.subject})</span>}
-                            </div>
-                          )}
+                        {/* Timestamp Row (bottom on mobile, right on desktop) */}
+                        <div className="text-[10px] sm:text-[11px] text-slate-400 font-mono shrink-0 pt-1 sm:pt-0 border-t border-slate-800/80 sm:border-0 text-right sm:text-left self-end sm:self-auto">
+                          {log.timestampIST || new Date(log.createdAt).toLocaleString()}
                         </div>
                       </div>
-
-                      {/* Timestamp Row (bottom on mobile, right on desktop) */}
-                      <div className="text-[10px] sm:text-[11px] text-slate-400 font-mono shrink-0 pt-1 sm:pt-0 border-t border-slate-800/80 sm:border-0 text-right sm:text-left self-end sm:self-auto">
-                        {log.timestampIST || new Date(log.createdAt).toLocaleString()}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           )}
         </div>
       </div>
