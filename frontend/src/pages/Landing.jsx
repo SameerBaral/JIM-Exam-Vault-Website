@@ -3,8 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import ContactForm from '../components/ContactForm';
 import Footer from '../components/Footer';
+import Logo from '../components/Logo';
 import {
-  BookOpen,
   FolderTree,
   Eye,
   Download,
@@ -35,9 +35,7 @@ const Landing = () => {
       <header className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-xl border-b border-slate-800 px-3 sm:px-8 py-3 sm:py-4 shadow-xl">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           <Link to="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
-            <div className="p-2 sm:p-2.5 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-xl sm:rounded-2xl shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
-              <BookOpen className="w-4.5 h-4.5 sm:w-6 sm:h-6 text-white" />
-            </div>
+            <Logo />
             <div>
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <h1 className="font-extrabold text-sm sm:text-xl text-white tracking-wide leading-none">JIM Exam Vault</h1>

@@ -6,7 +6,8 @@ import API from '../services/api';
 import AdminQueriesModal from './AdminQueriesModal';
 import AdminAnalyticsModal from './AdminAnalyticsModal';
 import ContactModal from './ContactModal';
-import { BookOpen, LogOut, User, ShieldCheck, Mail, HelpCircle, Menu, X, BarChart3 } from 'lucide-react';
+import Logo from './Logo';
+import { LogOut, User, ShieldCheck, Mail, HelpCircle, Menu, X, BarChart3 } from 'lucide-react';
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
@@ -62,9 +63,7 @@ const Navbar = () => {
       <nav className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-xl border-b border-slate-800 px-3 sm:px-6 py-3 sm:py-4 shadow-xl">
         <div className="max-w-7xl mx-auto flex justify-between items-center gap-2 sm:gap-3">
           <Link to="/dashboard" className="flex items-center gap-2 sm:gap-3 group shrink-0">
-            <div className="p-2 sm:p-2.5 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-xl sm:rounded-2xl shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
-              <BookOpen className="w-4.5 h-4.5 sm:w-6 sm:h-6 text-white" />
-            </div>
+            <Logo />
             <div>
               <h1 className="font-extrabold text-sm sm:text-xl text-white tracking-wide leading-none">JIM Exam Vault</h1>
               <p className="hidden sm:block text-xs text-slate-400 mt-1 whitespace-nowrap">Jagran Student Resource Vault</p>

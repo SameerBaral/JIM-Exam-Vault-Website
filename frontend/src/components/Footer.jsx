@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BookOpen, GraduationCap, ShieldCheck, MapPin } from 'lucide-react';
+import Logo from './Logo';
 
 const Footer = () => {
   return (
@@ -12,9 +13,7 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="md:col-span-2 space-y-4">
             <Link to="/dashboard" className="flex items-center gap-3 group w-fit">
-              <div className="p-2.5 sm:p-3 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl shadow-xl shadow-blue-500/20 group-hover:scale-105 transition-transform">
-                <BookOpen className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
-              </div>
+              <Logo containerClassName="p-2.5 sm:p-3" className="w-6 h-6 sm:w-7 sm:h-7" />
               <div>
                 <h3 className="font-extrabold text-lg sm:text-2xl text-white tracking-wide leading-none">
                   JIM Exam Vault

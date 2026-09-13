@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { GoogleLogin } from '@react-oauth/google';
 import { AuthContext } from '../context/AuthContext';
-import { BookOpen, User, Mail, Lock, UserPlus, Eye, EyeOff } from 'lucide-react';
+import Logo from '../components/Logo';
+import { User, Mail, Lock, UserPlus, Eye, EyeOff } from 'lucide-react';
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -69,10 +70,10 @@ const Register = () => {
       <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="w-full max-w-md glass-panel p-8 rounded-3xl shadow-2xl relative z-10 border border-slate-700/60">
-        <div className="text-center mb-8">
-          <div className="inline-flex p-3 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl shadow-xl shadow-blue-500/20 mb-3">
-            <BookOpen className="w-8 h-8 text-white" />
-          </div>
+        <div className="text-center mb-8 flex flex-col items-center">
+          <Link to="/" className="inline-flex mb-3 group">
+            <Logo containerClassName="p-3 sm:p-3.5" className="w-8 h-8 sm:w-9 sm:h-9" />
+          </Link>
           <h2 className="text-2xl font-bold text-white tracking-wide">Create Account</h2>
           <p className="text-sm text-slate-400 mt-1">Join JIM Exam Vault to access papers</p>
         </div>

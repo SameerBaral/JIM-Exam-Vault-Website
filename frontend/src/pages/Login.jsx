@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { GoogleLogin } from '@react-oauth/google';
 import { AuthContext } from '../context/AuthContext';
-import { BookOpen, GraduationCap, ArrowLeft } from 'lucide-react';
+import Logo from '../components/Logo';
+import { GraduationCap, ArrowLeft } from 'lucide-react';
 
 const Login = () => {
   const { googleLogin } = useContext(AuthContext);
@@ -34,9 +35,9 @@ const Login = () => {
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
-      <div className="w-full max-w-md glass-panel p-6 sm:p-8 rounded-3xl shadow-2xl relative z-10 border border-slate-700/60 text-center">
-        <Link to="/" className="inline-flex p-3.5 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl shadow-xl shadow-blue-500/20 mb-4 group hover:scale-105 transition-transform">
-          <BookOpen className="w-8 h-8 text-white" />
+      <div className="w-full max-w-md glass-panel p-6 sm:p-8 rounded-3xl shadow-2xl relative z-10 border border-slate-700/60 text-center flex flex-col items-center">
+        <Link to="/" className="inline-flex mb-4 group">
+          <Logo containerClassName="p-3 sm:p-3.5" className="w-8 h-8 sm:w-9 sm:h-9" />
         </Link>
         <h2 className="text-2xl font-black text-white tracking-wide">JIM Exam Vault</h2>
         <p className="text-xs sm:text-sm text-slate-400 mt-1 mb-6">Student Resource & Paper Vault</p>
