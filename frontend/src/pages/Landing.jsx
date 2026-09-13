@@ -138,13 +138,10 @@ const Landing = () => {
         <div className="relative max-w-5xl mx-auto">
           <div className="glass-panel p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl border border-slate-700/60 shadow-2xl overflow-hidden relative group">
             <img
-              src="https://www.collegebatch.com/static/clg-gallery/jagran-institute-of-management-kanpur-275465.webp"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = '/hero-campus.jpg';
-              }}
+              src="/hero-campus.jpg"
               alt="JIM Exam Vault - Jagran Institute of Management Kanpur Campus"
               className="w-full h-[280px] sm:h-[480px] object-cover rounded-xl sm:rounded-2xl group-hover:scale-105 transition-transform duration-700"
+              loading="eager"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent rounded-xl sm:rounded-2xl pointer-events-none"></div>
 
