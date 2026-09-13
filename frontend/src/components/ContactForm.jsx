@@ -2,7 +2,7 @@ import { useState, useContext, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { AuthContext } from '../context/AuthContext';
 import API from '../services/api';
-import { Mail, Phone, User, MessageSquare, Send, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Mail, Phone, User, MessageSquare, Send, AlertCircle } from 'lucide-react';
 
 const ContactForm = ({ onClose }) => {
   const { user } = useContext(AuthContext);
@@ -24,7 +24,6 @@ const ContactForm = ({ onClose }) => {
   }, [user]);
 
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
 
   const handleChange = (e) => {
@@ -42,7 +41,6 @@ const ContactForm = ({ onClose }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
-    setSuccess('');
 
     if (formData.mobile.length !== 10) {
       const errMsg = 'Mobile number must be exactly 10 digits.';
@@ -61,9 +59,7 @@ const ContactForm = ({ onClose }) => {
     setLoading(true);
 
     try {
-      const { data } = await API.post('/contact', formData);
-      const successMsg = data.message || 'Your query has been submitted successfully!';
-      setSuccess(successMsg);
+      await API.post('/contact', formData);
       toast.success('Query sent to Admin successfully!');
 
       // Notify Navbar in real-time to increment unread counter for Admin
@@ -77,9 +73,7 @@ const ContactForm = ({ onClose }) => {
       });
 
       if (onClose) {
-        setTimeout(() => {
-          onClose();
-        }, 1500);
+        onClose();
       }
     } catch (err) {
       const errMsg = err.response?.data?.message || 'Failed to submit query. Please try again.';
@@ -101,13 +95,6 @@ const ContactForm = ({ onClose }) => {
           Fill out the form below with your name, 10-digit mobile number, and query. Admin will review your message.
         </p>
       </div>
-
-      {success && (
-        <div className="mb-6 p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-center gap-3 text-emerald-400 text-sm animate-fade-in">
-          <CheckCircle2 className="w-5 h-5 shrink-0" />
-          <span>{success}</span>
-        </div>
-      )}
 
       {error && (
         <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-2xl flex items-center gap-3 text-red-400 text-sm animate-pulse">
