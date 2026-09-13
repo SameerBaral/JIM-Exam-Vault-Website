@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import API from '../services/api';
-import { X, Download, ZoomIn, ZoomOut, RotateCcw, FileText, Image as ImageIcon, ExternalLink, Layers, FileCode } from 'lucide-react';
+import { X, Download, ZoomIn, ZoomOut, RotateCcw, FileText, Image as ImageIcon, Layers, FileCode } from 'lucide-react';
 
 const getCloudinaryPageUrl = (fileUrl, pageNum = 1) => {
   if (!fileUrl || typeof fileUrl !== 'string') return fileUrl;
@@ -65,18 +65,6 @@ const PdfPreviewModal = ({ paper, onClose }) => {
   const handleZoomOut = () => setZoom((prev) => Math.max(prev - 25, 50));
   const handleResetZoom = () => setZoom(100);
 
-  const handleOpenFile = () => {
-    if (paper && paper._id) {
-      API.post(`/papers/track-download/${paper._id}`).catch((err) => {
-        console.warn('Track download error:', err.message);
-      });
-    }
-    const targetUrl = paper._id
-      ? `/api/papers/view/${paper._id}?download=true${token ? `&token=${encodeURIComponent(token)}` : ''}`
-      : paper.fileUrl;
-    window.open(targetUrl, '_blank');
-  };
-
   const handleDownload = async () => {
     setDownloading(true);
     if (paper && paper._id) {
@@ -102,7 +90,7 @@ const PdfPreviewModal = ({ paper, onClose }) => {
       window.URL.revokeObjectURL(downloadUrl);
     } catch (err) {
       console.error('Download error:', err);
-      handleOpenFile();
+      window.open(viewUrl, '_blank');
     } finally {
       setDownloading(false);
     }
@@ -192,15 +180,6 @@ const PdfPreviewModal = ({ paper, onClose }) => {
                 </button>
               </div>
             )}
-
-            <button
-              onClick={handleOpenFile}
-              className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold rounded-xl border border-slate-700 transition"
-              title="Open document directly in new browser tab"
-            >
-              <ExternalLink className="w-4 h-4 text-blue-400" />
-              <span className="hidden sm:inline">Open File</span>
-            </button>
 
             <button
               onClick={handleDownload}
