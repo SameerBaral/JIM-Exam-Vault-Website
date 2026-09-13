@@ -1,0 +1,21 @@
+{
+  "name": "JIM Exam Vault",
+  "short_name": "JIM Vault",
+  "description": "Jagran Institute of Management Question Papers & CT Vault",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

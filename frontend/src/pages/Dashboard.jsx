@@ -5,7 +5,9 @@ import { AuthContext } from '../context/AuthContext';
 import API from '../services/api';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import CreateFolderModal from '../components/CreateFolderModal';
+
 import UploadPaperModal from '../components/UploadPaperModal';
 import PdfPreviewModal from '../components/PdfPreviewModal';
 import EditModal from '../components/EditModal';
@@ -292,7 +294,13 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+      <SEO
+        title="Dashboard Library | JIM Exam Vault - Jagran Institute of Management"
+        description="Access Class Test Papers (CT-1 & CT-2) and AKTU Previous Year Question Papers for Jagran Institute of Management."
+        canonical="https://jim-exam-vault.vercel.app/dashboard"
+      />
       <Navbar />
+
 
       <main className="flex-1 max-w-7xl w-full mx-auto p-3.5 sm:p-6 lg:p-8">
         {/* Header & Search */}

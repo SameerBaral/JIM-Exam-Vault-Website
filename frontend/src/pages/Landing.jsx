@@ -1,9 +1,10 @@
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import ContactForm from '../components/ContactForm';
 import Footer from '../components/Footer';
 import Logo from '../components/Logo';
+import SEO from '../components/SEO';
 import {
   FolderTree,
   Eye,
@@ -18,14 +19,44 @@ import {
   History,
   Award,
   FileText,
+  HelpCircle,
+  ChevronDown,
 } from 'lucide-react';
+
 
 const Landing = () => {
   const { user } = useContext(AuthContext);
   const navigate = useNavigate();
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+
+  const faqs = [
+    {
+      q: "What is JIM Exam Vault?",
+      a: "JIM Exam Vault (Jagran Institute of Management Exam Vault) is the official online question paper repository for Jagran Institute of Management, Kanpur. It provides organized access to Class Test papers (CT-1 & CT-2) and Last 5 Years AKTU Previous Year Question Papers for MCA, BCA, MBA, and PGDM courses."
+    },
+    {
+      q: "How can I search and download question papers on JIM Exam Vault?",
+      a: "Students can log in using their Google account, navigate to their respective semester folders, and preview papers directly or download high-quality PDF files for CT tests and AKTU university exams with 1-click."
+    },
+    {
+      q: "Are AKTU Last 5 Years Previous Question Papers available on JIM Exam Vault?",
+      a: "Yes! JIM Exam Vault contains complete semester-wise archives of AKTU previous year question papers for all key subjects to help students analyze exam trends and score higher."
+    },
+    {
+      q: "Is JIM Exam Vault free for Jagran Institute of Management students?",
+      a: "Yes, JIM Exam Vault is 100% free and open for all students of Jagran Institute of Management, Kanpur."
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-blue-500 selection:text-white relative overflow-x-clip">
+      {/* SEO Dynamic Meta Tags */}
+      <SEO
+        title="JIM Exam Vault | Jagran Institute of Management Question Papers & CT Vault"
+        description="JIM Exam Vault is the official student resource vault for Jagran Institute of Management, Kanpur. Access CT-1, CT-2 class test papers & last 5 years AKTU question papers."
+        keywords="jim exam vault, JIM Exam Vault, jim exam vault kanpur, jagran institute of management exam vault, jim kanpur question papers, jim vault, jim aktu papers, jagran institute of management kanpur"
+      />
+
       {/* Background Glow Orbs */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-b from-blue-600/15 via-indigo-600/10 to-transparent blur-3xl pointer-events-none"></div>
       <div className="absolute top-1/3 -left-48 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -83,13 +114,13 @@ const Landing = () => {
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.18] mb-6">
             Prepare Smartly For Exams With <br className="hidden sm:inline" />
             <span className="block mt-1 sm:mt-2 bg-gradient-to-r from-blue-400 via-indigo-300 to-purple-400 bg-clip-text text-transparent">
-              CT & Last 5 Years AKTU Papers
+              JIM Exam Vault & AKTU Papers
             </span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-400 leading-relaxed mb-8">
             Access class test archives (CT-1 & CT-2) alongside official <strong className="text-slate-200 font-semibold">Last 5 Years AKTU Question Papers</strong>.
-            Organized folder-wise for seamless exam preparation.
+            Organized folder-wise for seamless exam preparation at Jagran Institute of Management, Kanpur.
           </p>
 
           <div className="flex items-center justify-center">
@@ -112,7 +143,7 @@ const Landing = () => {
                 e.target.onerror = null;
                 e.target.src = '/hero-campus.jpg';
               }}
-              alt="Jagran Institute of Management Kanpur Campus"
+              alt="JIM Exam Vault - Jagran Institute of Management Kanpur Campus"
               className="w-full h-[280px] sm:h-[480px] object-cover rounded-xl sm:rounded-2xl group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/30 to-transparent rounded-xl sm:rounded-2xl pointer-events-none"></div>
@@ -125,7 +156,7 @@ const Landing = () => {
                 </div>
                 <div>
                   <h3 className="font-bold text-white text-xs sm:text-lg leading-tight">Jagran Institute of Management, Kanpur</h3>
-                  <p className="text-[11px] sm:text-xs text-slate-300">Department of Computer Applications (MCA)</p>
+                  <p className="text-[11px] sm:text-xs text-slate-300">Department of Computer Applications (MCA) & Management</p>
                 </div>
               </div>
 
@@ -157,7 +188,7 @@ const Landing = () => {
                   Last 5 Years AKTU Question Papers Included! 📜
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
-                  We have integrated complete <span className="text-blue-400 font-semibold">AKTU Previous Year Question Papers</span> for all subjects & semesters. Easily analyze repeat questions, exam patterns, and university scoring trends before your exams.
+                  We have integrated complete <span className="text-blue-400 font-semibold">AKTU Previous Year Question Papers</span> on JIM Exam Vault for all subjects & semesters. Easily analyze repeat questions, exam patterns, and university scoring trends before your exams.
                 </p>
                 <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-300 pt-1">
                   <span className="flex items-center gap-1.5 text-emerald-400">
@@ -239,7 +270,7 @@ const Landing = () => {
             </div>
             <h3 className="text-xl font-bold text-white mb-2">Folder-Wise Organization</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Papers organized neatly by semester, CT test series, and AKTU semester archives (e.g. 1st Sem &gt; AKTU Papers &gt; Programming in C).
+              Papers organized neatly by semester, CT test series, and AKTU semester archives on JIM Exam Vault.
             </p>
           </div>
 
@@ -325,6 +356,47 @@ const Landing = () => {
         </div>
       </section>
 
+      {/* SEO FAQ Accordion Section with FAQ Schema for Search Engine Snippets */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full border-t border-slate-800/80">
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-bold uppercase tracking-wider mb-3">
+            <HelpCircle className="w-4 h-4 text-blue-400" /> Frequently Asked Questions
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+            Frequently Asked Questions about JIM Exam Vault
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-400 mt-2">
+            Everything you need to know about Jagran Institute of Management exam vault portal.
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {faqs.map((faq, idx) => (
+            <div
+              key={idx}
+              className="glass-card rounded-2xl border border-slate-800 overflow-hidden transition-all duration-200"
+            >
+              <button
+                onClick={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
+                className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-slate-100 hover:text-blue-400 transition"
+              >
+                <span>{faq.q}</span>
+                <ChevronDown
+                  className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${
+                    openFaqIndex === idx ? 'rotate-180 text-blue-400' : ''
+                  }`}
+                />
+              </button>
+              {openFaqIndex === idx && (
+                <div className="px-5 sm:px-6 pb-6 pt-0 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-800/60 mt-1">
+                  <p className="pt-3">{faq.a}</p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Student Contact Query Form - Placed at the VERY BOTTOM before Footer */}
       <section className="py-16 px-4 border-t border-slate-800/80">
         <ContactForm />
@@ -337,3 +409,4 @@ const Landing = () => {
 };
 
 export default Landing;
+
