@@ -4,7 +4,7 @@ const Logo = ({ className = "w-6 h-6 sm:w-7 sm:h-7", containerClassName = "p-2 s
   return (
     <div className={`${containerClassName} bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 rounded-xl sm:rounded-2xl shadow-lg shadow-blue-500/25 group-hover:scale-105 transition-transform shrink-0 flex items-center justify-center`}>
       <svg className={`${className} text-white`} viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Outer Shield Frame - Rescaled to fill canvas */}
+        {/* Outer Shield Frame */}
         <path 
           d="M64 48 H448 V368 C448 440 256 488 256 488 C256 488 64 440 64 368 V48 Z" 
           fill="white" 
@@ -45,12 +45,6 @@ const Logo = ({ className = "w-6 h-6 sm:w-7 sm:h-7", containerClassName = "p-2 s
 
         {/* Center Book Spine Line */}
         <path d="M256 284 V436" stroke="white" strokeWidth="16" strokeLinecap="round"/>
-
-        {/* Academic Excellence Star (Bottom Center) */}
-        <polygon 
-          points="256,412 266,434 290,434 270,448 277,470 256,456 235,470 242,448 222,434 246,434" 
-          fill="white" 
-        />
       </svg>
     </div>
   );
