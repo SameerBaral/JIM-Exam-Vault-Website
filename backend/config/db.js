@@ -8,10 +8,12 @@ const connectDB = async () => {
     return;
   }
 
-  const mongoUri = process.env.MONGO_URI || 'mongodb+srv://baralsameer70_db_user:VBZlP8fjB5OdSaz7@cluster0.b4nbmn9.mongodb.net/mca-exam-portal?retryWrites=true&w=majority';
+  if (!process.env.MONGO_URI) {
+    throw new Error('MONGO_URI environment variable is missing on server');
+  }
 
   try {
-    const conn = await mongoose.connect(mongoUri, {
+    const conn = await mongoose.connect(process.env.MONGO_URI, {
       serverSelectionTimeoutMS: 10000,
     });
     isConnected = conn.connections[0].readyState;
